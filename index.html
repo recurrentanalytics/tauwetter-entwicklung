@@ -582,7 +582,7 @@ function reiter(){
 function kapitelfuss(){
   const K=KAPITEL(), titel=s=>s.querySelector("h2")?.textContent||s.id;
   K.forEach((s,i)=>{ s.querySelector(".kapitelfuss")?.remove();
-    const f=neu("nav",{className:"kapitelfuss","aria-label":"Kapitel"});
+    const f=neu("div",{className:"kapitelfuss",role:"navigation","aria-label":"Kapitel"});
     if(i>0) f.append(neu("a",{href:"#"+K[i-1].id},neu("small",{textContent:"← vorheriges Kapitel"}),titel(K[i-1])));
     f.append(neu("a",{className:"mitte",href:"#start",textContent:"Übersicht"}));
     if(i<K.length-1) f.append(neu("a",{className:"weiter",href:"#"+K[i+1].id},neu("small",{textContent:"nächstes Kapitel →"}),titel(K[i+1])));

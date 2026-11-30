@@ -1,0 +1,43 @@
+# Holt stündlich den Stand des öffentlichen Spiel-Repos und erneuert die Daten der Seite.
+# Liest das Spiel nur (öffentlicher Checkout), braucht keine Geheimnisse.
+name: Aktualisieren
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['werkzeug/**', 'daten/themen.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aktualisieren
+  cancel-in-progress: false
+
+jobs:
+  daten:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: recurrentanalytics/Hockey
+          ref: claude/inline-hockey-game-v0a0yo
+          fetch-depth: 0
+          path: spiel
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node werkzeug/aktualisieren.mjs --spiel spiel
+      - name: Änderungen festhalten
+        run: |
+          git config user.name "Tauwetter-Werkstatt"
+          git config user.email "actions@users.noreply.github.com"
+          git add daten bilder
+          if git diff --cached --quiet; then echo "nichts Neues"; exit 0; fi
+          git commit -m "Daten aus dem Spiel-Repo erneuert"
+          git push

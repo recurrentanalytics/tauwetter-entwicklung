@@ -1,0 +1,101 @@
+{
+ "hinweis": "Entwürfe, zusammengestellt aus den eigenen Texten des Entwicklers (Spieldesign, Weltbibel, Story, Klangvision im Spiel-Repo). Vor der Veröffentlichung vom Besitzer zu prüfen.",
+ "artikel": [
+  {
+   "id": "platz",
+   "titel": "Ein Platz unter großen Bäumen",
+   "zeile": "Warum alles am Bonifatiusplatz beginnt",
+   "foto": "hintergrund/fotos/boni-platz.jpg",
+   "foto_alt": "Der Bonifatiusplatz in Hannover-List: Bänke, Kreisel und hohe Bäume über rotem Pflaster",
+   "zweitfoto": "hintergrund/fotos/boni-spielplatz.jpg",
+   "zweitfoto_alt": "Der Spielplatz am Bonifatiusplatz mit dem Holz-Nilpferd im Sand",
+   "sprite": "world.bonifatiusplatz.hippo",
+   "sprite_text": "Das Holz-Nilpferd im Spiel",
+   "text": "Der Boni ist unser Revier: ein kleiner Platz in der List, Asphalt unter großen Bäumen, daneben die große Stahlschale und der Sandkasten mit dem Holz-Nilpferd. Hier spielen die Boni Borstentiere Inlinehockey, mit Kindern und mit den Großen, die sich Balding Borstis nennen.\n\nDeshalb fängt das Spiel genau hier an und nicht in einer erfundenen Arena. Die Häuser, Bäume, Laternen, Bänke und Fahrradbügel stehen dort, wo sie wirklich stehen; sie kommen aus offenen Daten des Landes und aus OpenStreetMap. Alles Lebendige dagegen ist Pixelart: die Kinder, der Ball, Bonny, die Tauben. Diese Trennung ist der Stil des Spiels.\n\nMein Grundsatz dabei: erst ein Ort, und der richtig gut. Der Boni soll zum Vorbild werden, bevor irgendein zweiter Ort dazukommt.",
+   "quellen": [
+    "docs/GAME_DESIGN.md",
+    "docs/BONI_ORT.md"
+   ]
+  },
+  {
+   "id": "weiss",
+   "titel": "Warum die Stadt weiß ist",
+   "zeile": "Die Großen hatten keine Zeit mehr zum Spielen",
+   "foto": "hintergrund/fotos/boni-schale.jpg",
+   "foto_alt": "Die Stahlschale auf dem Bonifatiusplatz im Sonnenlicht, dahinter der Zaun des Bolzplatzes",
+   "text": "Am Anfang fliegt man aus dem Weltall auf eine kleine blaue Kugel zu, auf ein Land, auf eine Stadt. Hannover ist da, ganz genau so, wie es ist, jede Straße und jedes Haus. Nur still und weiß, wie ein Architekturmodell.\n\n> „Hier wohnen die Großen. Sie haben Termine, Sitzungen, Formulare und Staus. Irgendwann hatten sie keine Zeit mehr zum Spielen. Da wurde ihre Stadt weiß.“\n\nDas soll traurig klingen und ein bisschen komisch, aber nicht anklagend. Die Großen sind nicht böse, nur festgefahren. Unter dem Schnee auf dem Platz pocht etwas, rot und warm wie ein kleines Herz: ein Puck, so groß wie eine Kinderhand. Die Legende sagt: Wenn unerschrockene Kinder ihn wieder ins Spiel bringen, wacht die Stadt auf.\n\nDaher der Titel. Tauwetter erzählt, wie der Schnee schmilzt und die graue Stadt auftaut. Die Borstentiere bringen die Farbe zurück.",
+   "quellen": [
+    "docs/bibel/STORY.md",
+    "docs/bibel/WELTBIBEL.md"
+   ]
+  },
+  {
+   "id": "lebenswege",
+   "titel": "Lebenswege statt Karriereleiter",
+   "zeile": "Kein Endziel, keine Rangliste, kein Game over",
+   "foto": "hintergrund/fotos/boni-spielplatz.jpg",
+   "foto_alt": "Bank und Spielgeräte am Bonifatiusplatz im Herbstlaub",
+   "text": "Viele Sportspiele sind eine Leiter: unten anfangen, aufsteigen, oben wartet das eigentliche Spiel. Das will ich nicht.\n\nDie NHL ist bei uns eine mögliche Geschichte, kein Ziel. Ein Abend in der Freizeitliga, Street Hockey vor der Haustür und ein Endspiel im Verein zählen gleich viel. Vereinswechsel, Pausen und neue Interessen sind keine Niederlagen; wer ein Jahr nicht spielt und dann zurückkommt, hat etwas erlebt und nichts verloren.\n\nFortschritt ist deshalb kein Stufenmodell, sondern ein Netz aus Orten, Fertigkeiten und Begegnungen. Gesammelt werden Erlebnisse: der erste Sturz, ein neuer Freund im Team, ein verregnetes Training, ein Ausflug, ein Abschied. Sieg und Niederlage sind gleichwertig, und gelobt wird der Regentag mit Freunden genauso wie der Turniersieg.",
+   "quellen": [
+    "docs/GAME_DESIGN.md"
+   ]
+  },
+  {
+   "id": "wetter",
+   "titel": "Die Welt spielt mit",
+   "zeile": "Was man sieht, soll man spüren",
+   "foto": "hintergrund/fotos/boni-suedseite.jpg",
+   "foto_alt": "Die Südostecke des Bonifatiusplatzes: eine große Platane, Laterne, Fahrradbügel und das kleine Haus mit rotem Dach",
+   "sprite_text": "Die Platane im Spiel, mit Bildern für jede Jahreszeit",
+   "text": "Draußen ist kein Platz wie der andere. Nach Regen ist der Asphalt rutschig, im Herbst liegt Laub, Wind trägt den Ball, und im Winter frieren einem die Finger.\n\nIm Spiel ist das nicht nur Kulisse. Das Wetter kommt auf Wunsch live für den echten Platz, die Sonne steht dort, wo sie zu dieser Stunde wirklich steht, und die Bäume werfen ihre echten Schatten. Nässe und Laub verändern Grip, Tempo und Bremsweg. Jeder Baum hat ein Bild für jede Jahreszeit und wechselt sanft hinüber.\n\nWichtig ist mir dabei: wild, aber steuerbar. Kindgerecht, chaotisch im guten Sinn, nie frustrierend. Stürze sind lustig, nicht strafend.",
+   "quellen": [
+    "docs/GAME_DESIGN.md",
+    "docs/ENVIRONMENT_SYSTEM.md"
+   ],
+   "sprite": "world.bonifatiusplatz.plane-tree"
+  },
+  {
+   "id": "herz",
+   "titel": "Ein Herz, das man hören kann",
+   "zeile": "Die Musik wächst aus dem Puls des roten Pucks",
+   "text": "Die Musik soll die Geschichte erzählen, ohne ein Wort. Sie wächst aus einem einzigen Klang: dem Herzschlag des roten Pucks, ba-dumm … ba-dumm.\n\nIn der grauen Stadt spielt nur eine leicht verstimmte Spieluhr, gedämpft wie hinter Schnee, darunter der Puls. Wenn der Boni auftaut, findet die Spieluhr ihren Ton, gezupfte Saiten und eine Kalimba kommen dazu. In einem lebendigen Viertel spielt dann das ganze kleine Orchester: Melodica, Glockenspiel, Bass und ein Schlagzeug aus Hockeygeräuschen.\n\nDie Kinder holen also nicht nur Farben zurück, sondern auch Instrumente. Das versteht schon ein fünfjähriges Kind: „Jetzt spielt die Trommel wieder mit!“",
+   "quellen": [
+    "docs/audio/AUDIO_VISION.md"
+   ]
+  }
+ ],
+ "fotos": {
+  "boni-platz.jpg": {
+   "urheber": "Axel Hindemith",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0/deed.de",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Bonifatiusplatz_Hannover_Spielgeräte.jpg",
+   "aufnahme": "August 2021",
+   "hinweis": "verkleinert"
+  },
+  "boni-schale.jpg": {
+   "urheber": "Axel Hindemith",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0/deed.de",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Bonifatiusplatz_Hannover_Spielgerät_Schale.jpg",
+   "aufnahme": "August 2021",
+   "hinweis": "verkleinert"
+  },
+  "boni-spielplatz.jpg": {
+   "urheber": "Axel Hindemith",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0/deed.de",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Bonifatiusplatz_Hannover_Spielplatz.jpg",
+   "aufnahme": "August 2021",
+   "hinweis": "verkleinert"
+  },
+  "boni-suedseite.jpg": {
+   "urheber": "Axel Hindemith",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0/deed.de",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Bonifatiusplatz_Hannover_Südseite_Ostseite.jpg",
+   "aufnahme": "August 2021",
+   "hinweis": "verkleinert"
+  }
+ }
+}

@@ -62,6 +62,9 @@ nav a.k{font:500 14px var(--f-pixel);text-decoration:none;color:var(--nachtmuted
 @media (max-width:820px){.hero .inner{grid-template-columns:minmax(0,1fr);padding-block:80px 110px}}
 .hero .logo{width:min(640px,100%);image-rendering:pixelated;display:block;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
 .hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin:18px 0 22px;color:var(--nachtmuted)}
+.hero .inner>div{position:relative}
+.hero .inner>div::before{content:"";position:absolute;inset:-40px -60px -30px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(7,12,22,.82),rgba(7,12,22,.55) 60%,transparent);pointer-events:none}
+.hero p.lead{color:#c3d1de;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .hero p.lead b{color:var(--nachtink)}
 .hero .reihe{display:flex;flex-wrap:wrap;gap:12px}
 .bonny{justify-self:center;width:min(300px,70%);image-rendering:pixelated;filter:drop-shadow(0 0 40px rgba(255,120,60,.35))}
@@ -97,6 +100,7 @@ section.band{padding-block:84px}
 .bild .pixel{position:absolute;left:14px;bottom:14px;display:grid;gap:6px;justify-items:start;padding:10px 12px;background:color-mix(in srgb,var(--nacht) 82%,transparent);border-radius:6px;color:var(--nachtink);font:600 12px var(--f-pixel);letter-spacing:.04em}
 .art:nth-child(even) .bild .pixel{left:auto;right:14px;justify-items:end}
 .bild figcaption.quelle{font:11px var(--f-mono);color:var(--muted);margin-top:8px}
+.bild.mit-zweit figcaption.quelle{margin-top:40px}
 .art .text{display:grid;gap:12px;min-width:0}
 .art h3{font:800 clamp(28px,3.4vw,44px)/1 var(--f-display);letter-spacing:-.02em;text-wrap:balance}
 .art .zeile{font:600 14px var(--f-pixel);letter-spacing:.06em;color:var(--puck);text-transform:uppercase}
@@ -477,7 +481,7 @@ function artikel({artikel:A,fotos:F={}}){
   for(const a of A){
     const art=neu("article",{className:"art kalt"+(a.foto?"":" nurtext"),id:"artikel-"+a.id});
     if(a.foto){
-      const fig=neu("figure",{className:"bild"},neu("img",{className:"foto",src:a.foto,alt:a.foto_alt,loading:"lazy"}));
+      const fig=neu("figure",{className:"bild"+(a.zweitfoto?" mit-zweit":"")},neu("img",{className:"foto",src:a.foto,alt:a.foto_alt,loading:"lazy"}));
       if(a.zweitfoto) fig.append(neu("img",{className:"zweit",src:a.zweitfoto,alt:a.zweitfoto_alt,loading:"lazy"}));
       const sp=a.sprite&&G.find(g=>g.id===a.sprite);
       if(sp){ const s=Math.max(1,Math.min(3,Math.floor(90/Math.max(sp.w,sp.h)))); const el=sprite(sp,s,"sprite"+(sp.frames>1?" lauf":"")); fig.append(neu("div",{className:"pixel"},el,neu("span",{textContent:a.sprite_text||"im Spiel"}))); }

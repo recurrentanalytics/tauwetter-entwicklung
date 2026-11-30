@@ -1,0 +1,74 @@
+{
+ "gruppen": [
+  {
+   "id": "seife-grip",
+   "titel": "Seife gegen Grip",
+   "text": "Dasselbe Spiel in der Halle an zwei Ständen, dieselbe Tastenfolge: am 26.11. rutschen die Figuren in jeder Kurve nach außen wie auf Seife, seit dem 27.11. greift eine seitliche Haftung und die Kurven beißen.",
+   "videos": [
+    {
+     "datei": "videos/seife-1733f5b.mp4",
+     "poster": "videos/seife-1733f5b.jpg",
+     "titel": "Wie auf Seife",
+     "stand": "26.11., Abend",
+     "commit": "1733f5b"
+    },
+    {
+     "datei": "videos/grip-3e2608f.mp4",
+     "poster": "videos/grip-3e2608f.jpg",
+     "titel": "Mit seitlicher Haftung",
+     "stand": "27.11., Nacht",
+     "commit": "3e2608f"
+    }
+   ]
+  },
+  {
+   "id": "wetter",
+   "titel": "Wetter-Duell auf dem Boni",
+   "text": "Viermal dasselbe Spiel auf dem Boni-Platz, nur das Wetter ist anders eingestellt: Sommersonne, Herbstregen, Winterschnee und Herbstlaub unter Wolken.",
+   "videos": [
+    {
+     "datei": "videos/wetter-sonne.mp4",
+     "poster": "videos/wetter-sonne.jpg",
+     "titel": "Sonne, Sommer, 15 Uhr",
+     "stand": "Stand 158 (30.11.)",
+     "commit": "a640f58"
+    },
+    {
+     "datei": "videos/wetter-regen.mp4",
+     "poster": "videos/wetter-regen.jpg",
+     "titel": "Regen im Herbst",
+     "stand": "Stand 158 (30.11.)",
+     "commit": "a640f58"
+    },
+    {
+     "datei": "videos/wetter-schnee.mp4",
+     "poster": "videos/wetter-schnee.jpg",
+     "titel": "Schnee im Winter",
+     "stand": "Stand 158 (30.11.)",
+     "commit": "a640f58"
+    },
+    {
+     "datei": "videos/wetter-laub.mp4",
+     "poster": "videos/wetter-laub.jpg",
+     "titel": "Laub unter Wolken, Herbst",
+     "stand": "Stand 158 (30.11.)",
+     "commit": "a640f58"
+    }
+   ]
+  },
+  {
+   "id": "anflug",
+   "titel": "Anflug",
+   "text": "Der Anflug aus dem All über die graue, verschneite Stadt bis zum Viertel um den Boni.",
+   "videos": [
+    {
+     "datei": "videos/anflug.mp4",
+     "poster": "videos/anflug.jpg",
+     "titel": "Anflug über die graue Stadt",
+     "stand": "Stand 158 (30.11.)",
+     "commit": "a640f58"
+    }
+   ]
+  }
+ ]
+}

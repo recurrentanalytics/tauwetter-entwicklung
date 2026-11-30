@@ -300,6 +300,18 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .lauf-k span{font-size:14px;color:var(--muted)}
 .lauf-k a{font:600 14px var(--f-pixel)}
 .punkt-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5cc28a;box-shadow:0 0 8px #5cc28a;margin-right:6px}
+#filme{margin-top:30px;display:grid;gap:22px}
+.filmgruppe{display:grid;gap:10px}
+.filmgruppe h3{font:800 26px/1.1 var(--f-display)}
+.filmgruppe p{margin:0;color:var(--muted);max-width:70ch}
+.filmraster{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.filmraster{grid-template-columns:minmax(0,1fr)}}
+.film{position:relative;margin:0;border-radius:8px;overflow:hidden;background:#05080e;aspect-ratio:16/9;border:1px solid var(--rule)}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film figcaption{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.film figcaption i{font:600 12px var(--f-pixel);font-style:normal;padding:4px 9px;border-radius:3px;background:rgba(5,8,14,.75);color:#fff}
+.film figcaption i.heiss{background:var(--puck)}
+.filmgruppe .knopf{justify-self:start}
 /* werkstatt */
 .fluss{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:s;position:relative}
 .fluss::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:3px;background:linear-gradient(90deg,var(--ice),var(--thaw),var(--puck))}
@@ -454,6 +466,8 @@ footer a{color:var(--nachtink)}
       <p class="quelle">Rechnet mit <a href="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/src/game/surface.js">src/game/surface.js</a> aus dem Spiel und denselben Formeln wie <a href="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/src/world/skater.js">src/world/skater.js</a>: seitliche Drift klingt mit <code>exp(−grip·dt)</code> ab, Ausrollen mit <code>exp(−brakeDrag·dt)</code>.</p>
     </div>
   </div>
+
+  <div id="filme" hidden></div>
 
   <div class="diagramme">
     <div class="karte diagramm"><h3>Tore pro Spiel über die Entwicklung</h3><p id="balMethode"></p><svg id="balKurve" viewBox="0 0 640 315" role="img" aria-label="Tore pro Spiel je Stand mit Fehlerbalken"></svg><div class="quelle" id="balQuelle"></div></div>
@@ -796,6 +810,21 @@ function kacheln(ch,ga,sh,ar){
     a.append(neu("b",{className:k.heiss?"zahl-heiss":"",textContent:k.zahl}),neu("span",{textContent:k.titel}),neu("small",{textContent:k.klein})); box.append(a); }
 }
 
+/* ---------- videos from the game, played in sync per group ---------- */
+function filme(VD){
+  if(!VD?.gruppen?.length) return; const box=document.getElementById("filme"); box.hidden=false;
+  for(const g of VD.gruppen){ if(!g.videos?.length) continue;
+    const vids=g.videos.map((v,i)=>{ const el=neu("video",{muted:true,loop:true,playsInline:true,preload:"none",poster:v.poster||""}); el.setAttribute("muted",""); el.setAttribute("playsinline","");
+      el.append(neu("source",{src:v.datei,type:v.datei.endsWith(".webm")?"video/webm":"video/mp4"})); if(ruhig) el.controls=true;
+      return neu("figure",{className:"film"},el,neu("figcaption",{},neu("i",{className:i===g.videos.length-1&&g.id==="seife-grip"?"heiss":"",textContent:v.titel}),...(v.stand?[neu("i",{textContent:v.stand})]:[]))); });
+    const synchron=()=>vids.forEach(f=>{ const v=f.querySelector("video"); v.currentTime=0; v.play().catch(()=>{}); });
+    const knopf=neu("button",{className:"knopf",type:"button",textContent:"↺ Gleichzeitig neu starten"}); knopf.onclick=synchron;
+    const raster=neu("div",{className:"filmraster"},...vids);
+    box.append(neu("div",{className:"filmgruppe"},neu("h3",{textContent:g.titel}),neu("p",{textContent:g.text}),raster,knopf));
+    if(!ruhig) new IntersectionObserver(e=>{ vids.forEach(f=>{ const v=f.querySelector("video"); e[0].isIntersecting?v.play().catch(()=>{}):v.pause(); }); },{threshold:.35}).observe(raster);
+  }
+}
+
 /* ---------- Technik: driving lab, balance, performance, photos ---------- */
 async function technik(TK){
   if(!TK) return;
@@ -950,10 +979,10 @@ const tauen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e
 document.querySelectorAll(".taut").forEach(s=>ruhig?s.classList.remove("kalt"):tauen.observe(s));
 
 /* ---------- start ---------- */
-Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null),lade("daten/technik.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,ben,tk])=>{
+Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null),lade("daten/technik.json").catch(()=>null),lade("daten/videos.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,ben,tk,vd])=>{
   BEN=ben;
   T=ch.themen; C=ch.commits.map(([h,t,th,stand,wer,s])=>({h,t,th,stand,wer,s})).sort((a,b)=>a.t-b.t); G=ga; sel=C.at(-1);
-  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk); ticker();
+  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk); filme(vd); ticker();
   document.getElementById("stand").textContent=`Stand der Daten: ${new Date(ch.erzeugt).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · Spiel-Commit ${ch.spielstand}`;
   addEventListener("resize",()=>{ clearTimeout(parade.t); parade.t=setTimeout(parade,200); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",zeichne);

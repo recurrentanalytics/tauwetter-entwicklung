@@ -56,6 +56,10 @@ for (const t of ['tauwetter', 'bonny', 'bonny-jubel', 'bonny_jubel']) { // Logo 
   try { fs.writeFileSync(path.join(HIER, 'bilder', `titel-${t.replace('_', '-')}.png`), execFileSync('git', ['-C', SPIEL, 'show', `${ref}:assets/pixel/${t}.png`], { stdio: ['ignore', 'pipe', 'ignore'] })); } catch { /* name changed or missing */ }
 }
 
+// ---- die Wetterphysik des Spiels, unverändert, für das Fahrlabor (technik/)
+fs.mkdirSync(path.join(HIER, 'technik'), { recursive: true });
+fs.writeFileSync(path.join(HIER, 'technik/surface.js'), zeige('src/game/surface.js'));
+
 // ---- Roadmap und Entscheidungen: die Texte aus dem Spiel-Repo, unverändert
 fs.writeFileSync(path.join(HIER, 'daten/roadmap.md'), zeige('docs/ROADMAP.md'));
 fs.writeFileSync(path.join(HIER, 'daten/entscheidungen.md'), zeige('docs/bibel/ENTSCHEIDUNGEN.md'));

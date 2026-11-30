@@ -34,7 +34,7 @@ for (const [name, opts] of [['desktop-hell', { viewport: { width: 1440, height: 
   const zahlen = await seite.evaluate(() => ({ kacheln: document.querySelectorAll('.kachel-ue').length, artikel: document.querySelectorAll('.artkarte').length, dias: document.querySelectorAll('.dia').length,
     regale: document.querySelectorAll('.regal').length, entscheidungen: document.querySelectorAll('.entkarte').length, phasen: document.querySelectorAll('.phase').length,
     ueberlauf: document.documentElement.scrollWidth - innerWidth }));
-  for (const id of ['start', 'ueberblick', 'hintergrund', 'bilderbogen', 'chronik', 'galerie', 'plan', 'werkstatt']) {
+  for (const id of ['start', 'ueberblick', 'hintergrund', 'bilderbogen', 'chronik', 'galerie', 'plan', 'technik', 'werkstatt']) {
     await seite.evaluate((i) => document.getElementById(i)?.scrollIntoView({ block: 'start' }), id); await seite.waitForTimeout(250);
     await seite.screenshot({ path: path.join(AUS, `${name}-${id}.jpg`), quality: 70 });
   }

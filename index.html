@@ -226,6 +226,56 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .balken{height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
 .balken i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--thaw),var(--puck))}
 .phase small{font:12px var(--f-mono);color:var(--muted)}
+
+/* technik: a dark lab with a blueprint grid */
+#technik{background:var(--nacht) linear-gradient(rgba(120,170,230,.06) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(120,170,230,.06) 1px,transparent 1px) 0 0/28px 28px;background-color:var(--nacht)}
+.labor{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:980px){.labor{grid-template-columns:minmax(0,1fr)}}
+.bahn{position:relative;border-radius:10px;overflow:hidden;background:#0d1626;border:1px solid var(--rule)}
+.bahn canvas{display:block;width:100%;height:auto;aspect-ratio:2/1}
+.bahn .anzeige{position:absolute;left:12px;top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.bahn .anzeige span{font:600 12px var(--f-mono);padding:4px 8px;border-radius:3px;background:rgba(5,8,14,.75);color:#fff}
+.bahn .anzeige b{color:var(--thaw)}
+.regler{display:grid;gap:14px;padding:18px}
+.regler h3{font:700 18px var(--f-pixel)}
+.regler label{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;font:13px var(--f-mono);color:var(--muted)}
+.regler input[type=range]{width:100%;accent-color:var(--thaw)}
+.regler output{font:600 13px var(--f-mono);color:var(--ink);text-align:right}
+.faktoren{display:grid;gap:7px}
+.faktor{display:grid;grid-template-columns:120px minmax(0,1fr) 48px;gap:10px;align-items:center;font:12.5px var(--f-mono);color:var(--muted)}
+.faktor .spur1{position:relative;height:10px;border-radius:5px;background:var(--band)}
+.faktor .spur1 i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--ice),var(--thaw))}
+.faktor .spur1 i.schlecht{background:linear-gradient(90deg,var(--thaw),var(--puck))}
+.faktor .spur1::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.faktor b{font-weight:600;color:var(--ink);text-align:right}
+.etikett{font:700 16px var(--f-pixel);color:var(--thaw);min-height:1.2em}
+.diagramme{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:22px}
+@media (max-width:980px){.diagramme{grid-template-columns:minmax(0,1fr)}}
+.diagramm{padding:18px 18px 12px;display:grid;gap:8px;min-width:0}
+.diagramm h3{font:700 19px var(--f-pixel)}
+.diagramm p{margin:0;font-size:14px;color:var(--muted)}
+.diagramm svg{width:100%;height:auto;display:block;overflow:visible}
+.diagramm .quelle a{color:var(--link)}
+.duell{display:grid;gap:12px}
+.duell .zeile{display:grid;gap:4px}
+.duell .zeile span{font:13px var(--f-mono);color:var(--muted)}
+.duell .balken2{display:grid;grid-template-columns:70px minmax(0,1fr) 72px;gap:8px;align-items:center;font:12px var(--f-mono)}
+.duell .balken2 i{display:block;height:12px;border-radius:6px}
+.duell .c i{background:#7d8fa3} .duell .t i{background:linear-gradient(90deg,var(--thaw),var(--puck))}
+.duell .balken2 b{text-align:right;color:var(--ink)}
+#fotospur{--spalte:minmax(260px,30%)}
+.foto-k{margin:0;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--rule);display:grid;grid-template-rows:auto 1fr}
+.foto-k img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.foto-k figcaption{padding:12px 14px;display:grid;gap:6px}
+.foto-k b{font:700 16px var(--f-display)}
+.foto-k span{font-size:14px;color:var(--muted)}
+.foto-k small{font:11px var(--f-mono);color:var(--muted)}
+.laufend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:22px}
+.lauf-k{padding:16px 18px;display:grid;gap:8px;align-content:start;border-left:4px solid var(--thaw)}
+.lauf-k b{font:700 17px var(--f-pixel)}
+.lauf-k span{font-size:14px;color:var(--muted)}
+.lauf-k a{font:600 14px var(--f-pixel)}
+.punkt-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5cc28a;box-shadow:0 0 8px #5cc28a;margin-right:6px}
 /* werkstatt */
 .fluss{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:s;position:relative}
 .fluss::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:3px;background:linear-gradient(90deg,var(--ice),var(--thaw),var(--puck))}
@@ -273,7 +323,7 @@ footer a{color:var(--nachtink)}
 <nav class="gutter" aria-label="Bereiche"><div class="inner">
   <a class="marke" href="#start"><i aria-hidden="true"></i>Tauwetter-Werkstatt</a>
   <div class="links" id="navlinks">
-    <a class="k" href="#hintergrund">Hintergrund</a><a class="k" href="#bilderbogen">Bilder</a><a class="k" href="#chronik">Chronik</a><a class="k" href="#galerie">Galerie</a><a class="k" href="#plan">Plan</a><a class="k" href="#werkstatt">Wie wir bauen</a>
+    <a class="k" href="#hintergrund">Hintergrund</a><a class="k" href="#bilderbogen">Bilder</a><a class="k" href="#chronik">Chronik</a><a class="k" href="#galerie">Galerie</a><a class="k" href="#plan">Plan</a><a class="k" href="#technik">Technik</a><a class="k" href="#werkstatt">Wie wir bauen</a>
   </div>
   <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html?ohneanflug">Spielen ▸</a>
 </div><div class="taumeter" id="taumeter" aria-hidden="true"></div></nav>
@@ -353,6 +403,49 @@ footer a{color:var(--nachtink)}
   <div class="karussell"><div class="spur" id="entspur"></div><div class="punkte" data-fuer="entspur"></div></div>
   <div class="kopfzeile" style="margin-top:40px;margin-bottom:0"><h3 style="font:800 28px/1.1 var(--f-display)">Roadmap in Phasen</h3><button class="knopf" type="button" id="roadmapVoll">Ganze Roadmap lesen</button></div>
   <div class="phasen" id="phasen"></div>
+</div></section>
+
+<section class="band nacht gutter" id="technik"><div class="inner">
+  <div class="kopf" style="margin-bottom:24px"><div class="eyebrow">Technik</div><h2>Unter der Haube: Experimente am Spielgefühl</h2>
+    <p>Wie fühlt sich Inlinehockey auf nassem Asphalt an, warum fielen plötzlich weniger Tore, und wie wurde aus 5 Bildern pro Sekunde 110? Hier sind die echten Experimente, mit den Formeln und Messwerten aus dem Spiel.</p></div>
+
+  <div class="labor">
+    <div class="bahn karte"><canvas id="labor" width="1200" height="600" aria-label="Fahrlabor: ein Skater fährt Slalom um Hütchen"></canvas>
+      <div class="anzeige" aria-live="polite"><span>Tempo <b id="lTempo">0,0</b> m/s</span><span>Bremsweg <b id="lBrems">–</b></span><span id="lStatus">Slalom</span></div></div>
+    <div class="karte regler">
+      <h3>Fahrlabor</h3>
+      <div class="etikett" id="lEtikett">trockener Platz</div>
+      <div class="chips" id="lWerte" role="group" aria-label="Fahrwerte"></div>
+      <div class="chips" id="lWetter" role="group" aria-label="Wetter"></div>
+      <label>Temperatur <input id="lTemp" type="range" min="-10" max="35" step="1" value="15"><output id="oTemp">15 °C</output></label>
+      <label>Niederschlag <input id="lMenge" type="range" min="0" max="5" step="0.5" value="1"><output id="oMenge">1 mm/h</output></label>
+      <label>Laub <input id="lLaub" type="range" min="0" max="1" step="0.05" value="0"><output id="oLaub">0 %</output></label>
+      <label>Wind <input id="lWind" type="range" min="0" max="16" step="1" value="0"><output id="oWind">0 m/s</output></label>
+      <div class="faktoren" id="lFaktoren"></div>
+      <div class="reihe" style="display:flex;gap:10px;flex-wrap:wrap"><button class="knopf heiss" type="button" id="lBremse">Vollbremsung</button><button class="knopf" type="button" id="lNeu">Neu starten</button></div>
+      <p class="quelle">Rechnet mit <a href="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/src/game/surface.js">src/game/surface.js</a> aus dem Spiel und denselben Formeln wie <a href="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/src/world/skater.js">src/world/skater.js</a>: seitliche Drift klingt mit <code>exp(−grip·dt)</code> ab, Ausrollen mit <code>exp(−brakeDrag·dt)</code>.</p>
+    </div>
+  </div>
+
+  <div class="diagramme">
+    <div class="karte diagramm"><h3>Tore pro Spiel über die Entwicklung</h3><p id="balMethode"></p><svg id="balKurve" viewBox="0 0 640 315" role="img" aria-label="Tore pro Spiel je Stand mit Fehlerbalken"></svg><div class="quelle" id="balQuelle"></div></div>
+    <div class="karte diagramm"><h3>Aus der Ferne trifft keiner</h3><p>Trefferquote nach Schussentfernung in 36 simulierten Spielen.</p><svg id="balWeite" viewBox="0 0 400 260" role="img" aria-label="Trefferquote nach Schussentfernung"></svg><div class="quelle" id="weiteQuelle"></div></div>
+  </div>
+  <div class="diagramme">
+    <div class="karte diagramm"><h3>Der Umzug: CesiumJS gegen Three.js</h3><p id="leiQuelleText"></p><div class="duell" id="duell"></div></div>
+    <div class="karte diagramm"><h3>Bilder pro Sekunde, Stand für Stand</h3><p>Höher ist flüssiger. Die Handy-Messung von Stand 87 ist auf 60 begrenzt.</p><svg id="leiVerlauf" viewBox="0 0 400 260" role="img" aria-label="Bilder pro Sekunde je Stand"></svg><div class="quelle" id="leiQuelle"></div></div>
+  </div>
+
+  <div class="kopfzeile" style="margin-top:44px"><div class="kopf"><h3 style="font:800 30px/1.1 var(--f-display)">Das Vorbild: echtes Inlinehockey</h3><p>Was das Spiel nachbildet, in echt. Fotos von Wikimedia Commons.</p></div><div class="pfeile" data-fuer="fotospur"></div></div>
+  <div class="karussell"><div class="spur" id="fotospur"></div><div class="punkte" data-fuer="fotospur"></div></div>
+
+  <h3 style="font:800 30px/1.1 var(--f-display);margin-top:44px">Laufende Experimente</h3>
+  <div class="laufend">
+    <div class="karte lauf-k"><b><span class="punkt-live"></span>Klanglabor</b><span>Die Musik wächst aus dem Herzschlag des Pucks: jede Farbe, die zurückkommt, bringt ein Instrument zurück. Zum Ausprobieren im Browser.</span><a href="https://recurrentanalytics.github.io/Hockey/labor/klang.html">Klanglabor öffnen ›</a></div>
+    <div class="karte lauf-k"><b><span class="punkt-live"></span>Leistungsprüfung bei jedem Push</b><span>Eine feste Kamerafahrt misst Bildzeiten; wird die Welt zu langsam, schlägt die CI an.</span><a href="https://github.com/recurrentanalytics/Hockey/actions">GitHub Actions ›</a></div>
+    <div class="karte lauf-k"><b><span class="punkt-live"></span>Wetter-Sonden</b><span>Deterministische Tests fahren jede Wetterlage ab und vergleichen Grip, Tempo und Bremsweg mit Referenzwerten.</span><a href="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/tests/wetter.test.mjs">tests/wetter.test.mjs ›</a></div>
+    <div class="karte lauf-k"><b><span class="punkt-live"></span>KI-Balance</b><span>36 Spiele KI gegen KI mit festen Seeds bei jedem Test: Die Tore pro Spiel müssen in einem Korridor bleiben.</span><a href="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/tests/simulation.test.mjs">tests/simulation.test.mjs ›</a></div>
+  </div>
 </div></section>
 
 <section class="band gutter taut kalt" id="werkstatt"><div class="inner">
@@ -641,7 +734,8 @@ function kacheln(ch,ga,sh,ar){
     {href:"#hintergrund",img:ar?.artikel?.[0]?.foto,zahl:ar?.artikel?.length||0,titel:"Gedanken",klein:"Warum es Tauwetter gibt"},
     {href:"#galerie",sprite:skater,zahl:BEN?G.filter(a=>BEN.geladen?.[a.id]).length:G.length,titel:BEN?"Grafiken im Spiel":"freigegebene Grafiken",klein:"Figuren, Bäume, Möbel"},
     {href:"#plan",klasse:"breit",img:sh?.find(b=>b.datei.includes("weisse-stadt"))?.datei,zahl:E.length,titel:"Entscheidungen",klein:`${offen} noch offen · Roadmap in Phasen`},
-    {href:"#werkstatt",klasse:"breit",img:sh?.find(b=>b.datei.includes("halle-tor"))?.datei,zahl:6,titel:"Schritte bis ins Spiel",klein:"Mensch, Agenten, Regeln"},
+    {href:"#technik",img:"technik/breaksituation-beim-inline-skaterhockey.jpg",zahl:"110",heiss:true,titel:"Bilder/s nach dem Umzug",klein:"Fahrlabor, Balance, Leistung"},
+    {href:"#werkstatt",img:sh?.find(b=>b.datei.includes("halle-tor"))?.datei,zahl:6,titel:"Schritte bis ins Spiel",klein:"Mensch, Agenten, Regeln"},
   ];
   const box=document.getElementById("kacheln"); box.textContent="";
   for(const k of K){ if(k.nur===false) continue; const a=neu("a",{className:"kachel-ue "+(k.klasse||""),href:k.href});
@@ -651,15 +745,120 @@ function kacheln(ch,ga,sh,ar){
     a.append(neu("b",{className:k.heiss?"zahl-heiss":"",textContent:k.zahl}),neu("span",{textContent:k.titel}),neu("small",{textContent:k.klein})); box.append(a); }
 }
 
+/* ---------- Technik: driving lab, balance, performance, photos ---------- */
+async function technik(TK){
+  if(!TK) return;
+  let surfaceFor=null; try{ ({surfaceFor}=await import("./technik/surface.js")); }catch(e){ console.warn("surface.js",e); }
+  const W=TK.fahrwerte, wahl={werte:"boni",look:"sun"}, cv=document.getElementById("labor"), x=cv.getContext("2d");
+  const LOOKS=[["sun","Sonne"],["clouds","Wolken"],["rain","Regen"],["fog","Nebel"],["snow","Schnee"]];
+  const chip=(box,liste,key,cb)=>{ box.textContent=""; for(const [k,n] of liste){ const b=neu("button",{type:"button",textContent:n}); b.setAttribute("aria-pressed",String(wahl[key]===k)); b.onclick=()=>{wahl[key]=k;chip(box,liste,key,cb);cb();}; box.append(b);} };
+  const R=id=>document.getElementById(id);
+  let SURF={grip:1,accel:1,speed:1,glide:1,brake:1,slip:0,label:"trockener Platz",wind:{x:0,y:0}};
+  const FAK=[["grip","Kurvenhaftung"],["accel","Antritt"],["speed","Höchsttempo"],["glide","Rollwiderstand",true],["brake","Ausrollen"],["slip","Sturzgefahr",true]];
+  function rechne(){
+    const temp=+R("lTemp").value, amount=+R("lMenge").value, leaves=+R("lLaub").value, wind=+R("lWind").value;
+    R("oTemp").textContent=temp+" °C"; R("oMenge").textContent=String(amount).replace(".",",")+" mm/h"; R("oLaub").textContent=Math.round(leaves*100)+" %"; R("oWind").textContent=wind+" m/s";
+    if(surfaceFor) SURF=surfaceFor({look:wahl.look,temp,wind,windTo:{x:0,y:1},leaves,amount});
+    R("lEtikett").textContent=SURF.label;
+    const box=R("lFaktoren"); box.textContent="";
+    for(const [k,n,umgekehrt] of FAK){ const v=SURF[k]; const anteil=k==="slip"?Math.min(1,v):Math.min(1,v/2); const schlecht=umgekehrt?(k==="slip"?v>0.15:v>1.05):v<0.95;
+      box.append(neu("div",{className:"faktor"},neu("span",{textContent:n}),neu("div",{className:"spur1"},neu("i",{className:schlecht?"schlecht":"",style:{width:(anteil*100)+"%"}})),neu("b",{textContent:k==="slip"?Math.round(v*100)+" %":"× "+v.toFixed(2).replace(".",",")}))); }
+    const s=W[wahl.werte], v=s.maxSpeed*SURF.speed, k=s.brakeDrag*SURF.brake; R("lBrems").textContent=(v/k).toFixed(1).replace(".",",")+" m";
+  }
+  chip(R("lWerte"),[["vorher","Vor 27.11. (Seife)"],["halle","Halle"],["boni","Boni"]],"werte",rechne);
+  chip(R("lWetter"),LOOKS,"look",rechne);
+  ["lTemp","lMenge","lLaub","lWind"].forEach(i=>R(i).addEventListener("input",rechne)); rechne();
+  // the court: 30 × 15 m, cones in a slalom; 40 px per metre on the 1200 × 600 canvas
+  const M=40, KEGEL=[[7,6.5],[11,6.5],[15,6.5],[19,6.5],[23,6.5]], ROUTE=[[3,6.5],...KEGEL.map(([cx,cy],i)=>[cx,cy+(i%2?2.4:-2.4)]),[27,6.5],[27.5,11.5],[15,13],[3,11.5]];
+  let pos,vel,ziel,spur,bremse=0,bremsStart=null,sturz=0;
+  const neuStart=()=>{ pos={x:3,y:7.5}; vel={x:0,y:0}; ziel=1; spur=[]; bremse=0; bremsStart=null; sturz=0; R("lStatus").textContent="Slalom"; };
+  neuStart(); R("lNeu").onclick=neuStart;
+  R("lBremse").onclick=()=>{ bremse=2.6; bremsStart={...pos}; R("lStatus").textContent="Vollbremsung …"; };
+  function schritt(dt){
+    const s=W[wahl.werte]; let move={x:0,y:0};
+    if(sturz>0){ sturz-=dt; vel.x*=Math.exp(-6*dt); vel.y*=Math.exp(-6*dt); }
+    else if(bremse>0){ bremse-=dt; if(Math.hypot(vel.x,vel.y)<0.05||bremse<=0){ if(bremsStart){ R("lStatus").textContent="gestoppt nach "+Math.hypot(pos.x-bremsStart.x,pos.y-bremsStart.y).toFixed(1).replace(".",",")+" m"; bremsStart=null; } if(bremse<=0) R("lStatus").textContent="Slalom"; } }
+    else { const [tx,ty]=ROUTE[ziel]; const dx=tx-pos.x, dy=ty-pos.y, d=Math.hypot(dx,dy); if(d<1.1) ziel=(ziel+1)%ROUTE.length; move={x:dx/d,y:dy/d}; }
+    const ml=Math.hypot(move.x,move.y), max=s.maxSpeed*SURF.speed;
+    if(ml>0.05){ const a=s.accel*SURF.accel; vel.x+=move.x*a*dt; vel.y+=move.y*a*dt;
+      const along=vel.x*move.x+vel.y*move.y, sp0=Math.hypot(vel.x,vel.y);
+      if(SURF.slip>0&&sp0>max*0.6){ const turn=1-along/sp0; if(turn>0.7&&Math.random()<SURF.slip*(turn-0.6)*1.2*(sp0/s.maxSpeed)**2*dt){ sturz=0.9; R("lStatus").textContent="Hingefallen!"; setTimeout(()=>{ if(sturz<=0&&!bremse) R("lStatus").textContent="Slalom"; },1200); } }
+      const g=Math.exp(-s.grip*SURF.grip*dt); vel.x=along*move.x+(vel.x-along*move.x)*g; vel.y=along*move.y+(vel.y-along*move.y)*g; }
+    const drag=ml>0.05?s.glideDrag*SURF.glide:s.brakeDrag*SURF.brake, kk=Math.exp(-drag*dt); vel.x*=kk; vel.y*=kk;
+    const sp=Math.hypot(vel.x,vel.y); if(sp>max){ const t=Math.max(max,sp-12*dt); vel.x*=t/sp; vel.y*=t/sp; }
+    pos.x+=vel.x*dt; pos.y+=vel.y*dt;
+    if(pos.x<0.5||pos.x>29.5){ vel.x*=-0.25; pos.x=Math.min(29.5,Math.max(0.5,pos.x)); } if(pos.y<0.5||pos.y>14.5){ vel.y*=-0.25; pos.y=Math.min(14.5,Math.max(0.5,pos.y)); }
+    spur.push([pos.x,pos.y,Math.hypot(vel.x,vel.y)/W.halle.maxSpeed]); if(spur.length>520) spur.shift();
+  }
+  function male(){
+    x.fillStyle=wahl.look==="snow"?"#dfe8f1":wahl.look==="rain"?"#2a3442":"#39404b"; x.fillRect(0,0,1200,600);
+    if(wahl.look==="snow"){ x.fillStyle="rgba(255,255,255,.6)"; for(let i=0;i<90;i++) x.fillRect((i*137)%1200,(i*89+performance.now()/12)%600,3,3); }
+    if(+R("lLaub").value>0){ x.fillStyle="rgba(196,120,40,.55)"; for(let i=0;i<Math.round(+R("lLaub").value*160);i++) x.fillRect((i*211)%1200,(i*97)%600,7,4); }
+    if(wahl.look==="rain"){ x.strokeStyle="rgba(170,200,230,.35)"; x.lineWidth=1.5; for(let i=0;i<60;i++){ const px=(i*173+performance.now()/3)%1200, py=(i*71+performance.now()/2)%600; x.beginPath(); x.moveTo(px,py); x.lineTo(px-4,py+14); x.stroke(); } }
+    x.strokeStyle="rgba(255,255,255,.55)"; x.lineWidth=4; x.strokeRect(10,10,1180,580); x.beginPath(); x.moveTo(600,10); x.lineTo(600,590); x.stroke();
+    x.strokeStyle="rgba(214,55,31,.7)"; x.beginPath(); x.arc(600,300,90,0,7); x.stroke();
+    for(const [cx,cy] of KEGEL){ x.fillStyle="#ff7a1a"; x.beginPath(); x.moveTo(cx*M,cy*M-14); x.lineTo(cx*M+10,cy*M+8); x.lineTo(cx*M-10,cy*M+8); x.fill(); }
+    for(let i=1;i<spur.length;i++){ const [ax,ay]=spur[i-1],[bx,by,v]=spur[i]; x.strokeStyle=farbe(Math.min(1,v)); x.globalAlpha=0.25+0.75*i/spur.length; x.lineWidth=5; x.beginPath(); x.moveTo(ax*M,ay*M); x.lineTo(bx*M,by*M); x.stroke(); }
+    x.globalAlpha=1; x.fillStyle=sturz>0?"#ffd24a":"#e0341c"; x.beginPath(); x.arc(pos.x*M,pos.y*M,13,0,7); x.fill(); x.strokeStyle="#fff"; x.lineWidth=3; x.stroke();
+    R("lTempo").textContent=Math.hypot(vel.x,vel.y).toFixed(1).replace(".",",");
+  }
+  let last=performance.now(), sicht=false; new IntersectionObserver(e=>{sicht=e[0].isIntersecting;}).observe(cv);
+  const loop=t=>{ const dt=Math.min(0.05,(t-last)/1000); last=t; if(sicht){ for(let i=0;i<2;i++) schritt(dt/2); male(); } requestAnimationFrame(loop); };
+  if(ruhig){ for(let i=0;i<600;i++) schritt(1/60); male(); } else requestAnimationFrame(loop);
+
+  // balance: goals per game with error bars
+  const B=TK.balance, sv=R("balKurve"); R("balMethode").textContent=B.methode;
+  R("balQuelle").append("Quelle: ",neu("a",{href:B.quelle,textContent:"docs/BALANCE_ANALYSE.md"}));
+  const el=(p,n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+  const P=B.punkte, X0=40,X1=620,Y0=250,Y1=20, xs=i=>X0+(i+.5)*(X1-X0)/P.length, ys=v=>Y0-(v/9)*(Y0-Y1);
+  for(const v of [0,3,6,9]){ el(sv,"line",{x1:X0,x2:X1,y1:ys(v),y2:ys(v),stroke:css("--rule",R("technik"))}); el(sv,"text",{x:X0-8,y:ys(v)+4,"text-anchor":"end","font-size":11}).textContent=v; }
+  let pfad=""; P.forEach((p,i)=>{ pfad+=(i?"L":"M")+xs(i)+","+ys(p.tore); });
+  el(sv,"path",{d:pfad,fill:"none",stroke:"url(#tauBal)","stroke-width":3});
+  const gr=el(el(sv,"defs"),"linearGradient",{id:"tauBal",x1:"0",x2:"1",y1:"0",y2:"0"}); [["0",css("--ice")],["0.5",css("--thaw")],["1",css("--puck")]].forEach(([o,c])=>el(gr,"stop",{offset:o,"stop-color":c}));
+  P.forEach((p,i)=>{ const cx=xs(i); el(sv,"line",{x1:cx,x2:cx,y1:ys(p.tore-p.se),y2:ys(p.tore+p.se),stroke:css("--muted",R("technik")),"stroke-width":2});
+    const c=el(sv,"circle",{cx,cy:ys(p.tore),r:p.marke?8:6,fill:p.marke?css("--puck"):css("--thaw"),stroke:"#fff","stroke-width":2}); el(c,"title").textContent=`${p.zeit} · ${p.commit} · ${p.was}: ${String(p.tore).replace(".",",")} Tore ± ${String(p.se).replace(".",",")}`;
+    el(sv,"text",{x:cx,y:ys(p.tore)-14,"text-anchor":"middle","font-size":12,fill:css("--ink",R("technik"))}).textContent=String(p.tore).replace(".",",");
+    el(sv,"text",{x:cx,y:Y0+16,"text-anchor":"middle","font-size":10}).textContent=p.zeit.slice(0,6); el(sv,"text",{x:cx,y:Y0+29,"text-anchor":"middle","font-size":9.5}).textContent=p.zeit.slice(7);
+    if(p.marke){ el(sv,"line",{x1:cx,x2:cx,y1:ys(p.tore)+10,y2:Y0-26,stroke:css("--puck"),"stroke-dasharray":"3 3"}); el(sv,"text",{x:cx+6,y:Y0-12,"font-size":12,fill:css("--puck"),"font-weight":700}).textContent=p.was; } });
+  // distance
+  const sw=R("balWeite"), E=B.entfernung, bw=380/E.length; R("weiteQuelle").textContent=B.entfernung_quelle;
+  E.forEach((e,i)=>{ const q=e.tore/e.schuesse, hgt=q/0.16*190; const x0=14+i*bw;
+    el(sw,"rect",{x:x0,y:215-hgt,width:bw-22,height:Math.max(2,hgt),rx:4,fill:q>0.05?css("--thaw"):"#7d8fa3"});
+    el(sw,"text",{x:x0+(bw-22)/2,y:207-hgt,"text-anchor":"middle","font-size":13,fill:css("--ink",R("technik")),"font-weight":700}).textContent=(q*100).toFixed(1).replace(".",",")+" %";
+    el(sw,"text",{x:x0+(bw-22)/2,y:236,"text-anchor":"middle","font-size":11}).textContent=e.bereich;
+    el(sw,"text",{x:x0+(bw-22)/2,y:252,"text-anchor":"middle","font-size":10}).textContent=`${e.tore}/${e.schuesse}`; });
+  // performance duel
+  const L=TK.leistung, du=R("duell"); R("leiQuelleText").textContent="Dieselbe Welt auf demselben Handy ("+L.vergleich_quelle+").";
+  for(const v of L.vergleich){ const max=Math.max(v.cesium,v.three), f=v.besser==="hoch"?v.three/v.cesium:v.cesium/v.three, z=n=>String(n).replace(".",",")+(v.einheit?" "+v.einheit:"");
+    du.append(neu("div",{className:"zeile"},neu("span",{textContent:`${v.was} – ${f>=2?Math.round(f)+"× ":""}besser`}),
+      neu("div",{className:"balken2 c"},neu("small",{textContent:"CesiumJS"}),neu("i",{style:{width:Math.max(2,v.cesium/max*100)+"%"}}),neu("b",{textContent:z(v.cesium)})),
+      neu("div",{className:"balken2 t"},neu("small",{textContent:"Three.js"}),neu("i",{style:{width:Math.max(2,v.three/max*100)+"%"}}),neu("b",{textContent:z(v.three)})))); }
+  const lv=R("leiVerlauf"), V=L.verlauf, vb=380/V.length; R("leiQuelle").append("Quelle: ",neu("a",{href:L.quelle,textContent:"docs/DREI_PROBE.md"}));
+  V.forEach((v,i)=>{ const hgt=v.fps/120*190, x0=14+i*vb; const r=el(lv,"rect",{x:x0,y:215-hgt,width:vb-18,height:hgt,rx:4,fill:i?css("--thaw"):"#7d8fa3"}); el(r,"title").textContent=v.was;
+    el(lv,"text",{x:x0+(vb-18)/2,y:207-hgt,"text-anchor":"middle","font-size":13,"font-weight":700,fill:css("--ink",R("technik"))}).textContent=String(v.fps).replace(".",",");
+    el(lv,"text",{x:x0+(vb-18)/2,y:236,"text-anchor":"middle","font-size":11}).textContent=v.stand.replace(/^(\d+)$/,"Stand $1"); });
+  // photos of the real thing
+  const TXT={"breaksituation":["Der rote Ball","Beim Inline-Skaterhockey (ISHD) spielt man mit einem roten Ball – im Spiel ist er Standard, der Puck wählbar."],
+    "bully":["Bully","Der Bully entscheidet, wer zuerst den Puck hat – im Spiel mit Rangeln und Zufall."],
+    "canada":["Vier gegen vier","Inlinehockey ohne Abseits und Icing: Die Regelwerke im Spiel folgen World Skate, USARS und ISHD."],
+    "inline-hockey-puck":["Der Puck","Ein Inline-Puck mit Gleitnoppen, rund 110 g. Im Spiel pocht er rot unter dem Schnee."],
+    "true-inline":["Rollen statt Kufen","Weiche Rollen haften, harte gleiten – genau das steckt in „grip“, „glide“ und der Kälte-Regel der Wetterphysik."]};
+  const fs=R("fotospur");
+  for(const f of TK.fotos){ const key=Object.keys(TXT).find(k=>f.datei.includes(k)); const [t,s]=TXT[key]||[f.titel,""];
+    const cap=neu("figcaption",{},neu("b",{textContent:t}),neu("span",{textContent:s}),neu("small",{},`Foto: ${f.urheber}, `,neu("a",{href:f.lizenz_url||"https://creativecommons.org/licenses/",textContent:f.lizenz}),", ",neu("a",{href:f.quelle,textContent:"Wikimedia Commons"}),", verkleinert"));
+    fs.append(neu("figure",{className:"foto-k"},neu("img",{src:f.datei,alt:f.beschreibung||t,loading:"lazy"}),cap)); }
+  karussell("fotospur");
+}
+
 /* ---------- thaw bands ---------- */
 const tauen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.remove("kalt"); tauen.unobserve(e.target);} }),{threshold:.12});
 document.querySelectorAll(".taut").forEach(s=>ruhig?s.classList.remove("kalt"):tauen.observe(s));
 
 /* ---------- start ---------- */
-Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null)]).then(([ch,ga,en,ro,ar,sh,ben])=>{
+Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null),lade("daten/technik.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,ben,tk])=>{
   BEN=ben;
   T=ch.themen; C=ch.commits.map(([h,t,th,stand,wer,s])=>({h,t,th,stand,wer,s})).sort((a,b)=>a.t-b.t); G=ga; sel=C.at(-1);
-  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade();
+  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk);
   document.getElementById("stand").textContent=`Stand der Daten: ${new Date(ch.erzeugt).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · Spiel-Commit ${ch.spielstand}`;
   addEventListener("resize",()=>{ clearTimeout(parade.t); parade.t=setTimeout(parade,200); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",zeichne);

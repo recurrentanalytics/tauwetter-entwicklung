@@ -1,0 +1,249 @@
+{
+ "fahrwerte": {
+  "quelle": "https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/src/config.js",
+  "vorher": {
+   "name": "Vor dem 27.11. (Seife)",
+   "accel": 15,
+   "maxSpeed": 7.5,
+   "glideDrag": 0.5,
+   "brakeDrag": 2.6,
+   "grip": 0,
+   "commit": "1733f5b"
+  },
+  "halle": {
+   "name": "Halle (seit 27.11.)",
+   "accel": 15,
+   "maxSpeed": 7.5,
+   "glideDrag": 0.5,
+   "brakeDrag": 3.2,
+   "grip": 4.5,
+   "commit": "3e2608f"
+  },
+  "boni": {
+   "name": "Boni-Platz",
+   "accel": 13,
+   "maxSpeed": 5.7,
+   "glideDrag": 0.7,
+   "brakeDrag": 4.4,
+   "grip": 7.5,
+   "commit": "3e2608f"
+  }
+ },
+ "balance": {
+  "quelle": "https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/docs/BALANCE_ANALYSE.md",
+  "methode": "KI gegen KI, 24 Spiele mit festen Seeds 1000–1023, Halle 60 × 30 m, alle drei Regelwerke und Stufen gemischt; gemessen am 30.11. mit tools/test/balance-history.mjs",
+  "punkte": [
+   {
+    "commit": "3d46616",
+    "zeit": "26.11. 18:03",
+    "was": "Wiederholungen, Statistik",
+    "tore": 7.04,
+    "se": 0.4,
+    "quote": 16.9,
+    "pass": 59
+   },
+   {
+    "commit": "56d925f",
+    "zeit": "26.11. 18:21",
+    "was": "Feinschliff: weniger Stürze, klügere Pässe",
+    "tore": 7.75,
+    "se": 0.62,
+    "quote": 16.1,
+    "pass": 80
+   },
+   {
+    "commit": "1733f5b",
+    "zeit": "26.11. 21:43",
+    "was": "Übergabe-Stand",
+    "tore": 7.75,
+    "se": 0.62,
+    "quote": 16.1,
+    "pass": 80
+   },
+   {
+    "commit": "3e2608f",
+    "zeit": "27.11. 02:32",
+    "was": "Fahrgefühl: seitliche Haftung",
+    "tore": 5.54,
+    "se": 0.7,
+    "quote": 13.7,
+    "pass": 80,
+    "marke": "Grip!"
+   },
+   {
+    "commit": "3938495",
+    "zeit": "27.11. 06:09",
+    "was": "Wetter verändert die Physik",
+    "tore": 4.96,
+    "se": 0.71,
+    "quote": 12.5,
+    "pass": 80
+   },
+   {
+    "commit": "2b32f8c",
+    "zeit": "27.11. 10:45",
+    "was": "KI holt Pucks von der Bande (Nebenzweig)",
+    "tore": 6.88,
+    "se": 0.82,
+    "quote": 16.2,
+    "pass": 59
+   },
+   {
+    "commit": "07e700f",
+    "zeit": "28.11. 10:37",
+    "was": "Boni spielt 3 gegen 3",
+    "tore": 5.67,
+    "se": 0.67,
+    "quote": 11.9,
+    "pass": 80
+   },
+   {
+    "commit": "a640f58",
+    "zeit": "30.11. 21:49",
+    "was": "heute (Stand 154+)",
+    "tore": 5.67,
+    "se": 0.67,
+    "quote": 11.9,
+    "pass": 80
+   }
+  ],
+  "entfernung": [
+   {
+    "bereich": "0–6 m",
+    "schuesse": 266,
+    "tore": 39
+   },
+   {
+    "bereich": "6–10 m",
+    "schuesse": 1336,
+    "tore": 125
+   },
+   {
+    "bereich": "10–14 m",
+    "schuesse": 437,
+    "tore": 1
+   },
+   {
+    "bereich": "ab 14 m",
+    "schuesse": 82,
+    "tore": 0
+   }
+  ],
+  "entfernung_quelle": "36 Spiele, Stand cc67530 (27.11.), docs/BALANCE_ANALYSE.md"
+ },
+ "leistung": {
+  "quelle": "https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/docs/DREI_PROBE.md",
+  "vergleich": [
+   {
+    "was": "Bilder pro Sekunde",
+    "cesium": 5.5,
+    "three": 60,
+    "einheit": "/s",
+    "besser": "hoch"
+   },
+   {
+    "was": "Bildzeit (Median)",
+    "cesium": 167,
+    "three": 16.6,
+    "einheit": "ms",
+    "besser": "tief"
+   },
+   {
+    "was": "99 % der Bilder unter",
+    "cesium": 976,
+    "three": 25,
+    "einheit": "ms",
+    "besser": "tief"
+   },
+   {
+    "was": "Hänger über 100 ms",
+    "cesium": 187,
+    "three": 5,
+    "einheit": "",
+    "besser": "tief"
+   },
+   {
+    "was": "Laden",
+    "cesium": 8.7,
+    "three": 1,
+    "einheit": "s",
+    "besser": "tief"
+   }
+  ],
+  "vergleich_quelle": "29.11., Stand 87",
+  "verlauf": [
+   {
+    "stand": "Cesium (83/84)",
+    "fps": 5.5,
+    "was": "CesiumJS-Welt, Messfahrt"
+   },
+   {
+    "stand": "87",
+    "fps": 60,
+    "was": "Three.js-Probe, Handy (Bildrate begrenzt)"
+   },
+   {
+    "stand": "89",
+    "fps": 110,
+    "was": "Hockeyspiel in der Probe"
+   },
+   {
+    "stand": "92",
+    "fps": 112,
+    "was": "mit gezeichnetem Boden"
+   },
+   {
+    "stand": "94",
+    "fps": 104,
+    "was": "mit Licht und Wetter"
+   }
+  ]
+ },
+ "fotos": [
+  {
+   "datei": "technik/breaksituation-beim-inline-skaterhockey.jpg",
+   "titel": "Breaksituation beim Inline-Skaterhockey.jpg",
+   "urheber": "Wolfram Hauck",
+   "lizenz": "CC BY-SA 3.0 de",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Breaksituation_beim_Inline-Skaterhockey.jpg",
+   "beschreibung": "Breaksituation beim Inline-Skaterhockey (Eagle-Cup 2009)"
+  },
+  {
+   "datei": "technik/bully-beim-inline-skaterhockey.jpg",
+   "titel": "Bully beim Inline-Skaterhockey.jpg",
+   "urheber": "Wolfram Hauck",
+   "lizenz": "CC BY-SA 3.0 de",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Bully_beim_Inline-Skaterhockey.jpg",
+   "beschreibung": "Bully beim Inline-Skaterhockey (Eagle-Cup 2009)"
+  },
+  {
+   "datei": "technik/canada-v-usa-roller-hockey.jpg",
+   "titel": "Canada v USA Roller Hockey.jpg",
+   "urheber": "JD554",
+   "lizenz": "CC BY-SA 3.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Canada_v_USA_Roller_Hockey.jpg",
+   "beschreibung": "The first round Canada versus the United States roller hockey game at the 1999 Pan American Games in Winnipeg, Canada. The United States won this match 6-2, but went on to lose to Canada in the final."
+  },
+  {
+   "datei": "technik/inline-hockey-puck.jpg",
+   "titel": "Inline-Hockey Puck.jpg",
+   "urheber": "Christos Vittoratos",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Inline-Hockey_Puck.jpg",
+   "beschreibung": "Inline-Hockey Puck 'Franklin Commander'. Gewicht: 110 Gramm (3,9 Oz)"
+  },
+  {
+   "datei": "technik/true-inline-hockey-skates-img-5256-frd.jpg",
+   "titel": "TRUE Inline Hockey Skates-IMG 5256-FRD.jpg",
+   "urheber": "Fred Hsu on en.wikipedia",
+   "lizenz": "CC BY-SA 4.0",
+   "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "quelle": "https://commons.wikimedia.org/wiki/File:TRUE_Inline_Hockey_Skates-IMG_5256-FRD.jpg",
+   "beschreibung": "TRUE hockey-style inline skates"
+  }
+ ]
+}

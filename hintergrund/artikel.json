@@ -11,7 +11,7 @@
    "zweitfoto_alt": "Der Spielplatz am Bonifatiusplatz mit dem Holz-Nilpferd im Sand",
    "sprite": "world.bonifatiusplatz.hippo",
    "sprite_text": "Das Holz-Nilpferd im Spiel",
-   "text": "Der Boni ist unser Revier: ein kleiner Platz in der List, Asphalt unter großen Bäumen, daneben die große Stahlschale und der Sandkasten mit dem Holz-Nilpferd. Hier spielen die Boni Borstentiere Inlinehockey, mit Kindern und mit den Großen, die sich Balding Borstis nennen.\n\nDeshalb fängt das Spiel genau hier an und nicht in einer erfundenen Arena. Die Häuser, Bäume, Laternen, Bänke und Fahrradbügel stehen dort, wo sie wirklich stehen; sie kommen aus offenen Daten des Landes und aus OpenStreetMap. Alles Lebendige dagegen ist Pixelart: die Kinder, der Ball, Bonny, die Tauben. Diese Trennung ist der Stil des Spiels.\n\nMein Grundsatz dabei: erst ein Ort, und der richtig gut. Der Boni soll zum Vorbild werden, bevor irgendein zweiter Ort dazukommt.",
+   "text": "Der Boni ist unser Revier: ein kleiner Platz in der List, Asphalt unter großen Bäumen, daneben die große Stahlschale und der Sandkasten mit dem Holz-Nilpferd. Hier spielen die Boni Borstentiere Inlinehockey, mit Kindern und mit den Großen, die sich Balding Borstis nennen.\n\nDeshalb fängt das Spiel genau hier an und nicht in einer erfundenen Arena. Die Häuser, Bäume, Laternen, Bänke und Fahrradbügel stehen dort, wo sie wirklich stehen; sie kommen aus offenen Daten des Landes und aus OpenStreetMap. Alles Lebendige dagegen ist Pixelart: die Kinder, der Puck, Bonny, die Tauben. Diese Trennung ist der Stil des Spiels.\n\nMein Grundsatz dabei: erst ein Ort, und der richtig gut. Der Boni soll zum Vorbild werden, bevor irgendein zweiter Ort dazukommt.",
    "quellen": [
     "docs/GAME_DESIGN.md",
     "docs/BONI_ORT.md"
@@ -47,7 +47,7 @@
    "foto": "hintergrund/fotos/boni-suedseite.jpg",
    "foto_alt": "Die Südostecke des Bonifatiusplatzes: eine große Platane, Laterne, Fahrradbügel und das kleine Haus mit rotem Dach",
    "sprite_text": "Die Platane im Spiel, mit Bildern für jede Jahreszeit",
-   "text": "Draußen ist kein Platz wie der andere. Nach Regen ist der Asphalt rutschig, im Herbst liegt Laub, Wind trägt den Ball, und im Winter frieren einem die Finger.\n\nIm Spiel ist das nicht nur Kulisse. Das Wetter kommt auf Wunsch live für den echten Platz, die Sonne steht dort, wo sie zu dieser Stunde wirklich steht, und die Bäume werfen ihre echten Schatten. Nässe und Laub verändern Grip, Tempo und Bremsweg. Jeder Baum hat ein Bild für jede Jahreszeit und wechselt sanft hinüber.\n\nWichtig ist mir dabei: wild, aber steuerbar. Kindgerecht, chaotisch im guten Sinn, nie frustrierend. Stürze sind lustig, nicht strafend.",
+   "text": "Draußen ist kein Platz wie der andere. Nach Regen ist der Asphalt rutschig, im Herbst liegt Laub, Wind treibt den Puck, und im Winter frieren einem die Finger.\n\nIm Spiel ist das nicht nur Kulisse. Das Wetter kommt auf Wunsch live für den echten Platz, die Sonne steht dort, wo sie zu dieser Stunde wirklich steht, und die Bäume werfen ihre echten Schatten. Nässe und Laub verändern Grip, Tempo und Bremsweg. Jeder Baum hat ein Bild für jede Jahreszeit und wechselt sanft hinüber.\n\nWichtig ist mir dabei: wild, aber steuerbar. Kindgerecht, chaotisch im guten Sinn, nie frustrierend. Stürze sind lustig, nicht strafend.",
    "quellen": [
     "docs/GAME_DESIGN.md",
     "docs/ENVIRONMENT_SYSTEM.md"

@@ -31,16 +31,23 @@ for (const [name, opts] of [['desktop-hell', { viewport: { width: 1440, height: 
   seite.on('pageerror', (e) => fehler.push(String(e)));
   await seite.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
   await seite.waitForFunction(() => /Stand der Daten/.test(document.getElementById('stand')?.textContent ?? ''), null, { timeout: 15000 }).catch(() => fehler.push('Daten nicht geladen'));
+  const ueberlaeufe = {};
   const zahlen = await seite.evaluate(() => ({ kacheln: document.querySelectorAll('.kachel-ue').length, artikel: document.querySelectorAll('.artkarte').length, dias: document.querySelectorAll('.dia').length,
     regale: document.querySelectorAll('.regal').length, entscheidungen: document.querySelectorAll('.entkarte').length, phasen: document.querySelectorAll('.phase').length,
     ueberlauf: document.documentElement.scrollWidth - innerWidth }));
-  for (const id of ['start', 'ueberblick', 'hintergrund', 'bilderbogen', 'chronik', 'galerie', 'plan', 'technik', 'werkstatt']) {
-    await seite.evaluate((i) => document.getElementById(i)?.scrollIntoView({ block: 'start' }), id); await seite.waitForTimeout(250);
+  // start page, then every chapter by its address; record the page height to see how much scrolling is left
+  const hoehe = {};
+  for (const id of ['start', 'anfang', 'hintergrund', 'bilderbogen', 'chronik', 'galerie', 'plan', 'technik', 'werkstatt']) {
+    await seite.evaluate((i) => { location.hash = i; }, id); await seite.waitForTimeout(350);
+    if (await seite.evaluate((i) => i !== 'start' && document.getElementById(i)?.hidden, id)) continue;
+    hoehe[id] = await seite.evaluate(() => Math.round(document.documentElement.scrollHeight / innerHeight * 10) / 10);
+    ueberlaeufe[id] = await seite.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     await seite.screenshot({ path: path.join(AUS, `${name}-${id}.jpg`), quality: 70 });
   }
+  await seite.evaluate(() => { location.hash = 'hintergrund'; }); await seite.waitForTimeout(300);
   await seite.evaluate(() => document.querySelector('.artkarte')?.click()); await seite.waitForTimeout(300);
   await seite.screenshot({ path: path.join(AUS, `${name}-dialog.jpg`), quality: 70 });
-  bericht.push({ name, ...zahlen, fehler });
+  bericht.push({ name, ...zahlen, bildschirme: hoehe, ueberlaeufe, fehler });
   await ctx.close();
 }
 await browser.close(); server.close();

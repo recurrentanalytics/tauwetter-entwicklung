@@ -129,6 +129,39 @@ body.kapitelansicht main section.band{padding-block:44px 56px}
 .kapitelfuss a:hover{border-color:var(--thaw)}
 .kapitelfuss .mitte{border:0;flex-direction:row;color:var(--muted)}
 .kapitelfuss .weiter{text-align:right;margin-left:auto}
+/* heart puck shot: drag the puck back and let go (or click it); it slides over the ice and smashes the block of the next chapter */
+.schussbahn{position:relative;flex:1 1 420px;min-width:0;height:84px;border-radius:12px;overflow:visible;touch-action:none;
+  background:linear-gradient(90deg,transparent 49.6%,color-mix(in srgb,var(--puck) 35%,transparent) 49.6% 50.4%,transparent 50.4%),
+  repeating-linear-gradient(100deg,transparent 0 22px,color-mix(in srgb,#fff 5%,transparent) 22px 24px),
+  linear-gradient(180deg,color-mix(in srgb,var(--ice) 26%,var(--panel)),color-mix(in srgb,var(--ice) 12%,var(--panel)));
+  border:1px solid var(--rule)}
+.schussbahn .spur2{position:absolute;left:84px;right:18px;top:50%;height:0;border-top:2px dashed color-mix(in srgb,var(--ice) 70%,transparent);opacity:0;transition:opacity .2s}
+.schussbahn.zielt .spur2{opacity:1}
+.herzpuck{position:absolute;left:84px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;padding:0;cursor:grab;z-index:3;
+  background:radial-gradient(circle at 38% 32%,#ff8a74 0 12%,#e0341c 34%,#9d1609 68%,#5a0b05 100%);
+  box-shadow:inset 0 -4px 0 #5a0b05,0 0 18px color-mix(in srgb,var(--puck) 70%,transparent);animation:pochen 1.05s infinite}
+.herzpuck::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;color:#ffd5cc;font:700 18px/1 var(--f-body);opacity:.85}
+.herzpuck:active{cursor:grabbing}
+.herzpuck:focus-visible{outline:3px solid var(--thaw);outline-offset:3px}
+@keyframes pochen{0%,100%{transform:translateX(var(--x,0px)) scale(1)}8%{transform:translateX(var(--x,0px)) scale(1.12)}16%{transform:translateX(var(--x,0px)) scale(1)}26%{transform:translateX(var(--x,0px)) scale(1.07)}36%{transform:translateX(var(--x,0px)) scale(1)}}
+.schussbahn.fliegt .herzpuck{animation:none;transform:translateX(var(--x,0px))}
+.schussbahn .tipp{position:absolute;left:142px;top:50%;transform:translateY(-50%);font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);pointer-events:none;transition:opacity .3s}
+.schussbahn.fliegt .tipp,.schussbahn.zielt .tipp{opacity:0}
+.eisblock{position:absolute;right:10px;top:8px;bottom:8px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;padding:6px 16px;border-radius:8px;text-decoration:none;max-width:58%;z-index:2;
+  color:#0f2236;font:700 16px var(--f-pixel);text-align:right;
+  background:linear-gradient(160deg,#f4fbff,#cfe6f5 45%,#a9cbe2);box-shadow:inset 0 0 0 2px #ffffffaa,inset -6px -6px 0 #8fb4cf55,0 4px 14px #0003}
+.eisblock small{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#3b5a74}
+.eisblock:hover{filter:brightness(1.05)}
+.eisblock.kaputt{visibility:hidden}
+.splitter{position:absolute;z-index:4;pointer-events:none;background:linear-gradient(135deg,#fff,#bfe0f4);border-radius:2px;animation:splitter .8s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes splitter{to{transform:translate(var(--dx),var(--dy)) rotate(var(--dr));opacity:0}}
+.schussbahn .blitz{position:absolute;inset:0;border-radius:12px;background:radial-gradient(circle at var(--bx) 50%,#fff9 0,transparent 40%);pointer-events:none;animation:blitz .4s forwards}
+@keyframes blitz{to{opacity:0}}
+.schussbahn .zuwenig{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font:700 13px var(--f-pixel);color:var(--puck);white-space:nowrap}
+.kapitelfuss .schussbahn{order:3}
+.startbahn{display:flex;margin-top:36px}
+@media (max-width:520px){.herzpuck{left:60px}.schussbahn{height:76px}.eisblock{font-size:14px;padding:6px 10px}.schussbahn .tipp{display:none}}
+
 .reiterleiste{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;border-bottom:2px solid var(--rule)}
 .reiterleiste button{font:700 15px var(--f-pixel);padding:10px 16px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
 .reiterleiste button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--puck)}
@@ -588,14 +621,51 @@ function reiter(){
     const zeig=i=>{ tabs.forEach((t,k)=>t.hidden=k!==i); leiste.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i))); tabs[i].querySelectorAll(".spur").forEach(s=>s.dispatchEvent(new Event("scroll"))); };
     tabs.forEach((t,i)=>{ const b=neu("button",{type:"button",role:"tab",textContent:t.dataset.tab}); b.onclick=()=>zeig(i); leiste.append(b); }); zeig(0); });
 }
+
+/* ---------- heart puck: shoot it into the next chapter ---------- */
+let klirrAC=null;
+function klirr(){ try{ klirrAC=klirrAC||new (window.AudioContext||window.webkitAudioContext)(); const ac=klirrAC, n=ac.sampleRate*.35, buf=ac.createBuffer(1,n,ac.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+  const q=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain(); f.type="highpass"; f.frequency.value=2400; g.gain.value=.18; q.buffer=buf; q.connect(f).connect(g).connect(ac.destination); q.start(); }catch{} }
+function schussbahn(ziel,titel){
+  const bahn=neu("div",{className:"schussbahn"}), puck=neu("button",{type:"button",className:"herzpuck","aria-label":"Herzpuck ins nächste Kapitel schießen: "+titel,title:"Ziehen und loslassen – oder anklicken"});
+  const block=neu("a",{className:"eisblock",href:"#"+ziel},neu("small",{textContent:"nächstes Kapitel →"}),titel);
+  bahn.append(neu("div",{className:"spur2"}),neu("span",{className:"tipp",textContent:"← ziehen, loslassen"}),puck,block);
+  let x=0, v=0, ziehen=null, lauf=false, bewegt=false;
+  const setze=()=>puck.style.setProperty("--x",x+"px");
+  const strecke=()=>block.offsetLeft-puck.offsetLeft-puck.offsetWidth+6;
+  const zurueck=()=>{ bahn.classList.remove("fliegt","zielt"); x=0; v=0; lauf=false; setze(); block.classList.remove("kaputt"); };
+  const treffer=()=>{ lauf=false; klirr(); block.classList.add("kaputt");
+    const bx=block.offsetLeft, by=block.offsetTop, bw=block.offsetWidth, bh=block.offsetHeight;
+    bahn.append(Object.assign(neu("div",{className:"blitz"}),{style:`--bx:${bx}px`}));
+    for(let i=0;i<34;i++){ const g=4+Math.random()*12, sp=neu("div",{className:"splitter"});
+      sp.style.cssText=`left:${bx+Math.random()*bw}px;top:${by+Math.random()*bh}px;width:${g}px;height:${g*(.5+Math.random())}px;--dx:${(Math.random()*.9+.1)*160}px;--dy:${(Math.random()-.5)*190}px;--dr:${(Math.random()-.5)*540}deg`;
+      bahn.append(sp); setTimeout(()=>sp.remove(),900); }
+    setTimeout(()=>{ bahn.querySelector(".blitz")?.remove(); location.hash=ziel; setTimeout(zurueck,300); },650); };
+  const schritt=t0=>{ let alt=t0; const f=t=>{ if(!lauf) return; const dt=Math.min(3,(t-alt)/16.7); alt=t; x+=v*dt; v*=Math.pow(.965,dt); setze();
+      if(x>=strecke()){ x=strecke(); setze(); treffer(); return; }
+      if(v<.5){ lauf=false; const z=neu("div",{className:"zuwenig",textContent:"Mehr Schwung!"}); bahn.append(z); setTimeout(()=>{z.remove(); zurueck();},900); return; }
+      requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const schiess=staerke=>{ if(lauf) return; if(ruhig){ location.hash=ziel; return; }
+    const D=strecke(); v=Math.max(.2,staerke)*D*(1-.965)*1.35; lauf=true; bahn.classList.add("fliegt"); bahn.classList.remove("zielt"); requestAnimationFrame(schritt); };
+  puck.addEventListener("pointerdown",e=>{ if(lauf) return; ziehen=e.clientX; bewegt=false; puck.setPointerCapture(e.pointerId); bahn.classList.add("fliegt","zielt"); });
+  puck.addEventListener("pointermove",e=>{ if(ziehen===null) return; const d=Math.max(-66,Math.min(0,e.clientX-ziehen)); if(d<-6) bewegt=true; x=d; setze(); });
+  puck.addEventListener("pointerup",()=>{ if(ziehen===null) return; ziehen=null; const zug=-x; x=0; setze();
+    schiess(bewegt?Math.min(1.3,zug/48):1); });
+  puck.addEventListener("pointercancel",()=>{ ziehen=null; zurueck(); });
+  puck.addEventListener("click",e=>{ if(e.detail===0) schiess(1); }); // keyboard
+  return bahn;
+}
 function kapitelfuss(){
   const K=KAPITEL(), titel=s=>s.querySelector("h2")?.textContent||s.id;
   K.forEach((s,i)=>{ s.querySelector(".kapitelfuss")?.remove();
     const f=neu("div",{className:"kapitelfuss",role:"navigation","aria-label":"Kapitel"});
     if(i>0) f.append(neu("a",{href:"#"+K[i-1].id},neu("small",{textContent:"← vorheriges Kapitel"}),titel(K[i-1])));
     f.append(neu("a",{className:"mitte",href:"#start",textContent:"Übersicht"}));
-    if(i<K.length-1) f.append(neu("a",{className:"weiter",href:"#"+K[i+1].id},neu("small",{textContent:"nächstes Kapitel →"}),titel(K[i+1])));
+    if(i<K.length-1) f.append(schussbahn(K[i+1].id,titel(K[i+1])));
     s.querySelector(".inner").append(f); });
+  const st=document.getElementById("startAnfang"), n=K.find(k=>k.id!=="anfang");
+  if(st&&!st.hidden&&n&&!document.querySelector(".startbahn")) st.after(neu("div",{className:"startbahn"},schussbahn(n.id,titel(n))));
 }
 function route(){
   const id=decodeURIComponent(location.hash.slice(1)), s=id&&document.getElementById(id), K=KAPITEL(), i=K.indexOf(s);

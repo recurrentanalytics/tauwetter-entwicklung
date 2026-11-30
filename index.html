@@ -96,6 +96,16 @@ nav a.k:hover{color:#fff} nav a.k.an{color:#fff;background:rgba(255,255,255,.08)
 @media (max-width:900px){.kacheln{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}.kachel-ue.gross{grid-row:span 2}}
 @media (max-width:520px){.kacheln{grid-template-columns:minmax(0,1fr)}.kachel-ue.gross,.kachel-ue.breit{grid-column:auto;grid-row:auto}.kachel-ue.gross{grid-row:span 2}}
 .pixelbg{image-rendering:pixelated;object-fit:contain!important;background:linear-gradient(180deg,#bcd3e6,#e4eef6 60%,#f7fbfd 60%)}
+.ticker{margin-top:14px;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:8px;background:#121c2e;border:1px solid var(--nachtrule);color:var(--nachtink);font:13px var(--f-mono);overflow:hidden}
+.ticker .marke{flex:0 0 auto;font:700 13px var(--f-pixel);color:#fff;display:flex;align-items:center;gap:6px}
+.ticker .ci{flex:0 0 auto;padding:3px 8px;border-radius:3px;font-weight:600}
+.ticker .ci.gruen{background:color-mix(in srgb,#5cc28a 25%,transparent);color:#8fe3b4} .ticker .ci.rot{background:color-mix(in srgb,#ff5338 25%,transparent);color:#ff9a86} .ticker .ci.laeuft{background:color-mix(in srgb,#f1ae4b 25%,transparent);color:#f7cf8a}
+.ticker .band2{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker .lauf2{display:inline-flex;gap:40px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.ticker .lauf2{animation:ticker 60s linear infinite}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.ticker a{color:var(--nachtink);text-decoration:none} .ticker a:hover{color:var(--thaw)}
+.ticker small{color:var(--nachtmuted)}
 /* sections */
 section.band{padding-block:72px}
 .kopfzeile{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 30px;margin-bottom:24px}
@@ -155,6 +165,18 @@ section.band{padding-block:72px}
 .chips button{font:500 14px var(--f-pixel);padding:7px 14px;border-radius:4px;border:2px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--puck);color:#fff;border-color:var(--puck)}
 .autoplay{font:500 13px var(--f-mono);color:var(--muted);background:none;border:0;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.zeitraffer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;overflow:hidden;margin-bottom:26px;background:#05080e;border-color:var(--nachtrule)}
+@media (max-width:860px){.zeitraffer{grid-template-columns:minmax(0,1fr)}}
+.zeitraffer .stapel{position:relative;aspect-ratio:16/9}
+.zeitraffer .stapel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.zeitraffer .stapel img.an{opacity:1}
+.zeitraffer .uhr2{position:absolute;left:14px;bottom:12px;font:700 clamp(34px,5vw,64px)/1 var(--f-pixel);color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.zeitraffer .seite{padding:20px 22px;display:grid;gap:10px;align-content:center;color:var(--nachtink)}
+.zeitraffer .seite h3{font:800 26px/1.1 var(--f-display)}
+.zeitraffer .seite p{margin:0;color:var(--nachtmuted);font-size:15px}
+.zeitraffer .seite b{font:700 18px var(--f-pixel);color:var(--thaw)}
+.zeitraffer .fort{height:6px;border-radius:3px;background:var(--nachtrule);overflow:hidden}
+.zeitraffer .fort i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--thaw),var(--puck));transition:width .9s ease}
 /* chronik */
 #chronik{background:radial-gradient(1200px 500px at 70% 0%,var(--nacht2),var(--nacht) 70%)}
 .steuer{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-bottom:16px}
@@ -248,6 +270,8 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .faktor .spur1 i.schlecht{background:linear-gradient(90deg,var(--thaw),var(--puck))}
 .faktor .spur1::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
 .faktor b{font-weight:600;color:var(--ink);text-align:right}
+.live{font:12.5px var(--f-mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.live button{font:600 12px var(--f-pixel);padding:5px 10px;border-radius:4px;border:2px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
 .etikett{font:700 16px var(--f-pixel);color:var(--thaw);min-height:1.2em}
 .diagramme{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:22px}
 @media (max-width:980px){.diagramme{grid-template-columns:minmax(0,1fr)}}
@@ -340,6 +364,7 @@ footer a{color:var(--nachtink)}
         <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html">Mit Anflug starten</a>
         <a class="knopf" href="https://recurrentanalytics.github.io/Hockey/welt.html?ohneanflug">Auf dem Boni spielen</a>
         <a class="knopf" href="https://github.com/recurrentanalytics/Hockey">Quellcode</a>
+        <button class="knopf" type="button" id="herzKnopf" aria-pressed="false">♥ Herzschlag hören</button>
       </div>
     </div>
     <img class="bonny" src="bilder/titel-bonny-jubel.png" alt="Bonny, das Wildschwein-Maskottchen der Boni Borstentiere, jubelt">
@@ -347,7 +372,7 @@ footer a{color:var(--nachtink)}
 </header>
 
 <main>
-<section class="gutter" id="ueberblick" aria-label="Überblick"><div class="inner"><div class="kacheln" id="kacheln"></div></div></section>
+<section class="gutter" id="ueberblick" aria-label="Überblick"><div class="inner"><div class="kacheln" id="kacheln"></div><div class="ticker" id="ticker" aria-live="polite" hidden></div></div></section>
 
 <section class="band gutter" id="hintergrund"><div class="inner">
   <div class="kopfzeile">
@@ -364,6 +389,7 @@ footer a{color:var(--nachtink)}
       <p>Bilder aus dem Spiel, quer durch Ansichten, Tageszeiten und Jahreszeiten, und aus früheren Ständen.</p></div>
     <div class="pfeile" data-fuer="diaspur"></div>
   </div>
+  <div class="zeitraffer karte" id="zeitraffer" hidden></div>
   <div class="kopfzeile" style="margin-bottom:14px"><div class="chips" id="bildfilter" role="group" aria-label="Bilder filtern"></div><button class="autoplay" id="autoplay" type="button"></button></div>
   <div class="karussell"><div class="spur" id="diaspur"></div><div class="punkte" data-fuer="diaspur"></div></div>
 </div></section>
@@ -416,6 +442,8 @@ footer a{color:var(--nachtink)}
       <h3>Fahrlabor</h3>
       <div class="etikett" id="lEtikett">trockener Platz</div>
       <div class="chips" id="lWerte" role="group" aria-label="Fahrwerte"></div>
+      <div class="chips" id="lDuell" role="group" aria-label="Duell"></div>
+      <div class="live" id="lLive"></div>
       <div class="chips" id="lWetter" role="group" aria-label="Wetter"></div>
       <label>Temperatur <input id="lTemp" type="range" min="-10" max="35" step="1" value="15"><output id="oTemp">15 °C</output></label>
       <label>Niederschlag <input id="lMenge" type="range" min="0" max="5" step="0.5" value="1"><output id="oMenge">1 mm/h</output></label>
@@ -507,6 +535,18 @@ const SPIEL="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hoc
   document.addEventListener("click",e=>{ const a=e.target.closest("a[href]"); if(a&&fremd(a)){ a.target="_blank"; a.rel="noopener"; } },true);
 })();
 
+/* ---------- the puck's heartbeat (ba-dumm), after the game's leitmotif ---------- */
+(function herz(){
+  const b=document.getElementById("herzKnopf"); let ac=null, t=null;
+  const schlag=(z,laut,ton)=>{ const o=ac.createOscillator(), g=ac.createGain(), f=ac.createBiquadFilter(); f.type="lowpass"; f.frequency.value=180;
+    o.type="sine"; o.frequency.setValueAtTime(ton,z); o.frequency.exponentialRampToValueAtTime(ton*0.55,z+0.18);
+    g.gain.setValueAtTime(0.0001,z); g.gain.exponentialRampToValueAtTime(laut,z+0.012); g.gain.exponentialRampToValueAtTime(0.0001,z+0.32);
+    o.connect(f); f.connect(g); g.connect(ac.destination); o.start(z); o.stop(z+0.4); };
+  const takt=()=>{ const z=ac.currentTime+0.05; schlag(z,0.9,92); schlag(z+0.22,0.6,78); document.querySelector(".herz path")?.animate?.([{opacity:1},{opacity:.35},{opacity:1}],{duration:500}); };
+  b.onclick=()=>{ if(t){ clearInterval(t); t=null; b.setAttribute("aria-pressed","false"); b.textContent="♥ Herzschlag hören"; return; }
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); takt(); t=setInterval(takt,1050); b.setAttribute("aria-pressed","true"); b.textContent="❚❚ Herzschlag aus"; };
+})();
+
 /* ---------- hero: frozen pixel city ---------- */
 (function stadt(){
   const c=document.getElementById("stadt"), x=c.getContext("2d"); if(!x) return;
@@ -592,6 +632,7 @@ function artikel({artikel:A,fotos:F={}}){
 let S=[], sFilter="alle", bildK=null, auto=!ruhig, autoT=null;
 function bilderbogen(liste){
   if(!Array.isArray(liste)||!liste.length) return; S=liste; document.getElementById("bilderbogen").hidden=false;
+  zeitraffer(S.filter(b=>b.fruehe_stunden).sort((a,b)=>a.stand.localeCompare(b.stand)||a.datei.localeCompare(b.datei)));
   const f=document.getElementById("bildfilter");
   const opts=[["alle","Alle"],["heute","Heute"],["frueher","Früher"],...(S.some(b=>b.fruehe_stunden)?[["erste","Erste Stunden"]]:[]),...[...new Set(S.map(b=>b.jahreszeit).filter(j=>j&&j!=="–"))].map(j=>["j:"+j,j])];
   for(const [k,n] of opts){ const b=neu("button",{type:"button",textContent:n}); b.dataset.k=k; b.onclick=()=>{sFilter=k;dias();}; f.append(b); }
@@ -601,6 +642,16 @@ function bilderbogen(liste){
   let sicht=false; new IntersectionObserver(e=>{sicht=e[0].isIntersecting;},{threshold:.4}).observe(spur);
   autoT=setInterval(()=>{ if(!auto||drin||!sicht||dlg.open||!bildK) return; const s=bildK.spur; if(s.scrollLeft+s.clientWidth>=s.scrollWidth-4) s.scrollTo({left:0,behavior:"smooth"}); else bildK.geh(1); },5500);
   dias();
+}
+function zeitraffer(L){
+  if(L.length<3) return; const box=document.getElementById("zeitraffer"); box.hidden=false;
+  const imgs=L.map(b=>neu("img",{src:b.klein||b.datei,alt:b.titel,loading:"lazy"})), uhr=neu("div",{className:"uhr2"}), fort=neu("i"), titel=neu("b"), text=neu("p");
+  const knopf=neu("button",{className:"knopf",type:"button"});
+  box.append(neu("div",{className:"stapel"},...imgs,uhr),neu("div",{className:"seite"},neu("div",{className:"eyebrow",textContent:"Zeitraffer"}),neu("h3",{textContent:"Die ersten fünf Stunden"}),neu("p",{textContent:"26. November: vom grauen Feld mit einer Figur bis zu Chibi-Kindern mit Detailgrafik."}),titel,text,neu("div",{className:"fort"},fort),knopf));
+  let i=0, an=!ruhig, sicht=false; new IntersectionObserver(e=>{sicht=e[0].isIntersecting;},{threshold:.3}).observe(box);
+  const zeig=k=>{ i=(k+L.length)%L.length; imgs.forEach((m,n)=>m.classList.toggle("an",n===i)); const b=L[i]; uhr.textContent=(b.stand.match(/\d{1,2}:\d{2}/)||[""])[0]; titel.textContent=b.titel; text.textContent=b.text; fort.style.width=((i+1)/L.length*100)+"%"; };
+  const kt=()=>knopf.textContent=an?"❚❚ Anhalten":"▶ Abspielen"; knopf.onclick=()=>{an=!an;kt();}; kt(); zeig(0);
+  setInterval(()=>{ if(an&&sicht&&!dlg.open) zeig(i+1); },1900);
 }
 function dias(){
   document.querySelectorAll("#bildfilter button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===sFilter)));
@@ -768,27 +819,49 @@ async function technik(TK){
   chip(R("lWerte"),[["vorher","Vor 27.11. (Seife)"],["halle","Halle"],["boni","Boni"]],"werte",rechne);
   chip(R("lWetter"),LOOKS,"look",rechne);
   ["lTemp","lMenge","lLaub","lWind"].forEach(i=>R(i).addEventListener("input",rechne)); rechne();
+  // live: the weather at the Bonifatiusplatz right now (Open-Meteo, the same source and coordinates as the game)
+  const LOOKCODE=c=>c<=1?"sun":c===2||c===3?"clouds":c===45||c===48?"fog":((c>=71&&c<=77)||c===85||c===86)?"snow":c>=51?"rain":"clouds";
+  const laubJetzt=()=>{ const d=new Date(), doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5), s=(a,b,t)=>Math.max(0,Math.min(1,(t-a)/(b-a))); return Math.round(s(270,300,doy)*(1-s(335,355,doy))*0.7*20)/20; };
+  async function liveWetter(anwenden){
+    const box=R("lLive"); box.textContent="Wetter am Boni wird geholt …";
+    try{ const j=await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=52.389&longitude=9.7446&timezone=Europe%2FBerlin&current=temperature_2m,weather_code,precipitation,snowfall,wind_speed_10m&wind_speed_unit=ms")).json(), c=j.current;
+      const look=LOOKCODE(c.weather_code), amt=Math.max(c.precipitation??0,c.snowfall??0), laub=look==="snow"?0:laubJetzt(), t=Math.round(c.temperature_2m), wind=Math.round(c.wind_speed_10m??0);
+      const name={sun:"Sonne",clouds:"bewölkt",fog:"Nebel",snow:"Schnee",rain:"Regen"}[look];
+      const setz=()=>{ wahl.look=look; chip(R("lWetter"),LOOKS,"look",rechne); R("lTemp").value=Math.max(-10,Math.min(35,t)); R("lMenge").value=Math.min(5,Math.round(amt*2)/2); R("lLaub").value=laub; R("lWind").value=Math.min(16,wind); rechne(); };
+      box.textContent=""; const k=neu("button",{type:"button",textContent:"Jetzt am Boni übernehmen"}); k.onclick=setz;
+      box.append(neu("span",{},neu("span",{className:"punkt-live"}),`Jetzt am Boni: ${name}, ${t} °C, ${String(amt).replace(".",",")} mm/h, Wind ${wind} m/s${laub?", Laub (geschätzt)":""}`),k);
+      if(anwenden) setz(); }
+    catch(e){ box.textContent="Live-Wetter gerade nicht erreichbar."; }
+  }
+  liveWetter(true);
   // the court: 30 × 15 m, cones in a slalom; 40 px per metre on the 1200 × 600 canvas
   const M=40, KEGEL=[[7,6.5],[11,6.5],[15,6.5],[19,6.5],[23,6.5]], ROUTE=[[3,6.5],...KEGEL.map(([cx,cy],i)=>[cx,cy+(i%2?2.4:-2.4)]),[27,6.5],[27.5,11.5],[15,13],[3,11.5]];
-  let pos,vel,ziel,spur,bremse=0,bremsStart=null,sturz=0;
-  const neuStart=()=>{ pos={x:3,y:7.5}; vel={x:0,y:0}; ziel=1; spur=[]; bremse=0; bremsStart=null; sturz=0; R("lStatus").textContent="Slalom"; };
-  neuStart(); R("lNeu").onclick=neuStart;
-  R("lBremse").onclick=()=>{ bremse=2.6; bremsStart={...pos}; R("lStatus").textContent="Vollbremsung …"; };
-  function schritt(dt){
-    const s=W[wahl.werte]; let move={x:0,y:0};
-    if(sturz>0){ sturz-=dt; vel.x*=Math.exp(-6*dt); vel.y*=Math.exp(-6*dt); }
-    else if(bremse>0){ bremse-=dt; if(Math.hypot(vel.x,vel.y)<0.05||bremse<=0){ if(bremsStart){ R("lStatus").textContent="gestoppt nach "+Math.hypot(pos.x-bremsStart.x,pos.y-bremsStart.y).toFixed(1).replace(".",",")+" m"; bremsStart=null; } if(bremse<=0) R("lStatus").textContent="Slalom"; } }
-    else { const [tx,ty]=ROUTE[ziel]; const dx=tx-pos.x, dy=ty-pos.y, d=Math.hypot(dx,dy); if(d<1.1) ziel=(ziel+1)%ROUTE.length; move={x:dx/d,y:dy/d}; }
-    const ml=Math.hypot(move.x,move.y), max=s.maxSpeed*SURF.speed;
-    if(ml>0.05){ const a=s.accel*SURF.accel; vel.x+=move.x*a*dt; vel.y+=move.y*a*dt;
+  const SK=G.find(a=>a.id==="character.skater.stride"); let skBild=null; if(SK){ skBild=new Image(); skBild.src=SK.bild; }
+  const DUELL=[["aus","Allein"],["seife","Duell: gegen Seife"],["trocken","Duell: gegen trocken"]]; wahl.duell="aus";
+  const NEUTRAL={grip:1,accel:1,speed:1,glide:1,brake:1,slip:0,label:"trockener Platz",wind:{x:0,y:0}};
+  const fahrer=(name,y)=>({name,pos:{x:3,y},vel:{x:0,y:0},ziel:1,spur:[],sturz:0,phase:0});
+  let F=[], bremse=0, bremsStart=null;
+  const neuStart=()=>{ F=[fahrer("A",6.5)]; if(wahl.duell!=="aus") F.push(fahrer("B",6.5)); bremse=0; bremsStart=null; R("lStatus").textContent=wahl.duell==="aus"?"Slalom":(wahl.duell==="seife"?"A: "+W[wahl.werte].name+" · B: Seife":"A: dieses Wetter · B: trocken"); };
+  const werteVon=f=>f.name==="B"&&wahl.duell==="seife"?W.vorher:W[wahl.werte];
+  const surfVon=f=>f.name==="B"&&wahl.duell==="trocken"?NEUTRAL:SURF;
+  neuStart(); R("lNeu").onclick=neuStart; chip(R("lDuell"),DUELL,"duell",neuStart);
+  R("lBremse").onclick=()=>{ bremse=2.6; bremsStart={...F[0].pos}; R("lStatus").textContent="Vollbremsung …"; };
+  function schritt(dt){ for(const f of F) fahre(f,dt); }
+  function fahre(f,dt){
+    const s=werteVon(f), U=surfVon(f), pos=f.pos, vel=f.vel; let move={x:0,y:0};
+    if(f.sturz>0){ f.sturz-=dt; vel.x*=Math.exp(-6*dt); vel.y*=Math.exp(-6*dt); }
+    else if(bremse>0){ if(f===F[0]){ bremse-=dt; if(Math.hypot(vel.x,vel.y)<0.05||bremse<=0){ if(bremsStart){ R("lStatus").textContent="gestoppt nach "+Math.hypot(pos.x-bremsStart.x,pos.y-bremsStart.y).toFixed(1).replace(".",",")+" m"; bremsStart=null; } } } }
+    else { const [tx,ty]=ROUTE[f.ziel]; const dx=tx-pos.x, dy=ty-pos.y, d=Math.hypot(dx,dy); if(d<1.1) f.ziel=(f.ziel+1)%ROUTE.length; move={x:dx/d,y:dy/d}; }
+    const ml=Math.hypot(move.x,move.y), max=s.maxSpeed*U.speed;
+    if(ml>0.05){ const a=s.accel*U.accel; vel.x+=move.x*a*dt; vel.y+=move.y*a*dt;
       const along=vel.x*move.x+vel.y*move.y, sp0=Math.hypot(vel.x,vel.y);
-      if(SURF.slip>0&&sp0>max*0.6){ const turn=1-along/sp0; if(turn>0.7&&Math.random()<SURF.slip*(turn-0.6)*1.2*(sp0/s.maxSpeed)**2*dt){ sturz=0.9; R("lStatus").textContent="Hingefallen!"; setTimeout(()=>{ if(sturz<=0&&!bremse) R("lStatus").textContent="Slalom"; },1200); } }
-      const g=Math.exp(-s.grip*SURF.grip*dt); vel.x=along*move.x+(vel.x-along*move.x)*g; vel.y=along*move.y+(vel.y-along*move.y)*g; }
-    const drag=ml>0.05?s.glideDrag*SURF.glide:s.brakeDrag*SURF.brake, kk=Math.exp(-drag*dt); vel.x*=kk; vel.y*=kk;
+      if(U.slip>0&&sp0>max*0.6){ const turn=1-along/sp0; if(turn>0.7&&Math.random()<U.slip*(turn-0.6)*1.2*(sp0/s.maxSpeed)**2*dt){ f.sturz=0.9; R("lStatus").textContent=(F.length>1?f.name+" ist ":"")+"hingefallen!"; } } 
+      const g=Math.exp(-s.grip*U.grip*dt); vel.x=along*move.x+(vel.x-along*move.x)*g; vel.y=along*move.y+(vel.y-along*move.y)*g; }
+    const drag=ml>0.05?s.glideDrag*U.glide:s.brakeDrag*U.brake, kk=Math.exp(-drag*dt); vel.x*=kk; vel.y*=kk;
     const sp=Math.hypot(vel.x,vel.y); if(sp>max){ const t=Math.max(max,sp-12*dt); vel.x*=t/sp; vel.y*=t/sp; }
-    pos.x+=vel.x*dt; pos.y+=vel.y*dt;
+    pos.x+=vel.x*dt; pos.y+=vel.y*dt; f.phase+=Math.hypot(vel.x,vel.y)*dt;
     if(pos.x<0.5||pos.x>29.5){ vel.x*=-0.25; pos.x=Math.min(29.5,Math.max(0.5,pos.x)); } if(pos.y<0.5||pos.y>14.5){ vel.y*=-0.25; pos.y=Math.min(14.5,Math.max(0.5,pos.y)); }
-    spur.push([pos.x,pos.y,Math.hypot(vel.x,vel.y)/W.halle.maxSpeed]); if(spur.length>520) spur.shift();
+    f.spur.push([pos.x,pos.y,Math.hypot(vel.x,vel.y)/W.halle.maxSpeed]); if(f.spur.length>520) f.spur.shift();
   }
   function male(){
     x.fillStyle=wahl.look==="snow"?"#dfe8f1":wahl.look==="rain"?"#2a3442":"#39404b"; x.fillRect(0,0,1200,600);
@@ -798,9 +871,18 @@ async function technik(TK){
     x.strokeStyle="rgba(255,255,255,.55)"; x.lineWidth=4; x.strokeRect(10,10,1180,580); x.beginPath(); x.moveTo(600,10); x.lineTo(600,590); x.stroke();
     x.strokeStyle="rgba(214,55,31,.7)"; x.beginPath(); x.arc(600,300,90,0,7); x.stroke();
     for(const [cx,cy] of KEGEL){ x.fillStyle="#ff7a1a"; x.beginPath(); x.moveTo(cx*M,cy*M-14); x.lineTo(cx*M+10,cy*M+8); x.lineTo(cx*M-10,cy*M+8); x.fill(); }
-    for(let i=1;i<spur.length;i++){ const [ax,ay]=spur[i-1],[bx,by,v]=spur[i]; x.strokeStyle=farbe(Math.min(1,v)); x.globalAlpha=0.25+0.75*i/spur.length; x.lineWidth=5; x.beginPath(); x.moveTo(ax*M,ay*M); x.lineTo(bx*M,by*M); x.stroke(); }
-    x.globalAlpha=1; x.fillStyle=sturz>0?"#ffd24a":"#e0341c"; x.beginPath(); x.arc(pos.x*M,pos.y*M,13,0,7); x.fill(); x.strokeStyle="#fff"; x.lineWidth=3; x.stroke();
-    R("lTempo").textContent=Math.hypot(vel.x,vel.y).toFixed(1).replace(".",",");
+    for(const f of F){ const sp=f.spur, blau=f.name==="B";
+      for(let i=1;i<sp.length;i++){ const [ax,ay]=sp[i-1],[bx,by,v]=sp[i]; x.strokeStyle=blau?"#6fb7ff":farbe(Math.min(1,v)); x.globalAlpha=(0.2+0.8*i/sp.length)*(blau?0.8:1); x.lineWidth=5; x.beginPath(); x.moveTo(ax*M,ay*M); x.lineTo(bx*M,by*M); x.stroke(); } }
+    x.globalAlpha=1;
+    for(const f of F){ const p=f.pos, blau=f.name==="B";
+      x.fillStyle="rgba(0,0,0,.35)"; x.beginPath(); x.ellipse(p.x*M,p.y*M+30,26,8,0,0,7); x.fill();
+      if(skBild&&skBild.complete&&skBild.naturalWidth){ const fw=SK.w, fh=SK.h, sc=2.4, fr=Math.floor(f.phase*1.6)%SK.frames, links=f.vel.x<-0.05;
+        x.save(); x.imageSmoothingEnabled=false; x.translate(p.x*M,p.y*M+30); if(links) x.scale(-1,1); if(f.sturz>0) x.rotate(links?-1.2:1.2);
+        if(blau){ x.filter="hue-rotate(185deg) saturate(1.3)"; }
+        x.drawImage(skBild,fr*fw,0,fw,fh,-fw*sc/2,-fh*sc,fw*sc,fh*sc); x.restore(); x.filter="none"; }
+      else { x.fillStyle=blau?"#6fb7ff":"#e0341c"; x.beginPath(); x.arc(p.x*M,p.y*M,13,0,7); x.fill(); }
+      if(F.length>1){ x.font="700 22px 'Pixelify Sans', sans-serif"; x.fillStyle=blau?"#6fb7ff":"#ff7a52"; x.textAlign="center"; x.fillText(f.name,p.x*M,p.y*M-60); } }
+    R("lTempo").textContent=Math.hypot(F[0].vel.x,F[0].vel.y).toFixed(1).replace(".",",");
   }
   let last=performance.now(), sicht=false; new IntersectionObserver(e=>{sicht=e[0].isIntersecting;}).observe(cv);
   const loop=t=>{ const dt=Math.min(0.05,(t-last)/1000); last=t; if(sicht){ for(let i=0;i<2;i++) schritt(dt/2); male(); } requestAnimationFrame(loop); };
@@ -850,6 +932,19 @@ async function technik(TK){
   karussell("fotospur");
 }
 
+/* ---------- live ticker: latest commits and CI from GitHub ---------- */
+async function ticker(){
+  const box=document.getElementById("ticker"), API="https://api.github.com/repos/recurrentanalytics/Hockey", Z="claude/inline-hockey-game-v0a0yo";
+  try{ const [cs,rs]=await Promise.all([fetch(`${API}/commits?sha=${Z}&per_page=8`).then(r=>r.ok?r.json():[]),fetch(`${API}/actions/runs?branch=${Z}&per_page=5`).then(r=>r.ok?r.json():{})]);
+    if(!Array.isArray(cs)||!cs.length) return;
+    const vor=d=>{ const m=Math.round((Date.now()-new Date(d))/60000); return m<60?`vor ${m} min`:m<1440?`vor ${Math.round(m/60)} h`:`vor ${Math.round(m/1440)} Tagen`; };
+    const ci=(rs.workflow_runs||[]).find(r=>r.name==="CI"); const ciT=ci?(ci.status!=="completed"?["laeuft","Tests laufen"]:ci.conclusion==="success"?["gruen","Tests grün"]:["rot","Tests rot"]):null;
+    const lauf=neu("span",{className:"lauf2"}); const eintraege=cs.map(c=>neu("a",{href:c.html_url},neu("small",{textContent:vor(c.commit.author.date)+" · "}),c.commit.message.split("\n")[0].slice(0,110)));
+    lauf.append(...eintraege,...eintraege.map(e=>e.cloneNode(true)));
+    box.textContent=""; box.append(neu("span",{className:"marke"},neu("span",{className:"punkt-live"}),"Live"),...(ciT?[neu("a",{className:"ci "+ciT[0],href:ci.html_url,textContent:ciT[1]})]:[]),neu("div",{className:"band2"},lauf)); box.hidden=false;
+  }catch(e){ /* offline or rate limited: no ticker */ }
+}
+
 /* ---------- thaw bands ---------- */
 const tauen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.remove("kalt"); tauen.unobserve(e.target);} }),{threshold:.12});
 document.querySelectorAll(".taut").forEach(s=>ruhig?s.classList.remove("kalt"):tauen.observe(s));
@@ -858,7 +953,7 @@ document.querySelectorAll(".taut").forEach(s=>ruhig?s.classList.remove("kalt"):t
 Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null),lade("daten/technik.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,ben,tk])=>{
   BEN=ben;
   T=ch.themen; C=ch.commits.map(([h,t,th,stand,wer,s])=>({h,t,th,stand,wer,s})).sort((a,b)=>a.t-b.t); G=ga; sel=C.at(-1);
-  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk);
+  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk); ticker();
   document.getElementById("stand").textContent=`Stand der Daten: ${new Date(ch.erzeugt).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · Spiel-Commit ${ch.spielstand}`;
   addEventListener("resize",()=>{ clearTimeout(parade.t); parade.t=setTimeout(parade,200); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",zeichne);

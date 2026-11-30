@@ -81,7 +81,16 @@ nav a.k:hover{color:#fff} nav a.k.an{color:#fff;background:rgba(255,255,255,.08)
 @keyframes ekg{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
 /* overview tiles */
 #ueberblick{background:var(--nacht);padding-block:0 64px;position:relative}
-.kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px;margin-top:-56px;position:relative;z-index:2}
+.kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px;position:relative;z-index:2}
+.startgeschichte{padding:56px 0 0}
+.kapitelkopf{margin:40px 0 12px}
+.filmstreifen{display:block;overflow:hidden;margin-top:40px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.filmstreifen .zug{display:flex;gap:10px;width:max-content;animation:zug 90s linear infinite}
+.filmstreifen:hover .zug{animation-play-state:paused}
+.filmstreifen img{height:140px;width:auto;border-radius:8px;display:block}
+@keyframes zug{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.filmstreifen{overflow-x:auto}.filmstreifen .zug{animation:none}}
+@media (max-width:520px){.filmstreifen img{height:100px}.startgeschichte{padding-top:36px}}
 .kachel-ue{position:relative;overflow:hidden;border-radius:10px;text-decoration:none;color:#fff;background:#121c2e;border:1px solid var(--nachtrule);display:grid;align-content:end;padding:16px;isolation:isolate}
 .kachel-ue img,.kachel-ue .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
 .kachel-ue::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,14,0) 15%,rgba(5,8,14,.55) 45%,rgba(5,8,14,.94))}
@@ -406,7 +415,7 @@ footer a{color:var(--nachtink)}
 </header>
 
 <main>
-<section class="gutter" id="ueberblick" aria-label="Überblick"><div class="inner"><div class="kacheln" id="kacheln"></div><div class="ticker" id="ticker" aria-live="polite" hidden></div></div></section>
+<section class="gutter nacht" id="ueberblick" aria-label="Überblick"><div class="inner"><div class="anfang startgeschichte" id="startAnfang" hidden></div><a class="filmstreifen" id="streifen" href="#bilderbogen" aria-label="Bilder aus dem Spiel ansehen" hidden></a><div class="eyebrow kapitelkopf">Kapitel</div><div class="kacheln" id="kacheln"></div><div class="ticker" id="ticker" aria-live="polite" hidden></div></div></section>
 
 <section class="band gutter" id="anfang" hidden><div class="inner"><div class="anfang" id="anfangInhalt"></div></div></section>
 
@@ -710,7 +719,13 @@ function anfang(ar){
   const a=ar?.anfang; if(!a?.text) return; const s=document.getElementById("anfang"); s.hidden=false; document.querySelector('#navlinks a[href="#anfang"]').hidden=false;
   const lauf=neu("div",{className:"lauf"}); lauf.innerHTML=md(a.text);
   document.getElementById("anfangInhalt").append(neu("div",{},neu("div",{className:"eyebrow",textContent:a.zeile||"Wie alles anfing"}),neu("h2",{textContent:a.titel||"Wie alles anfing"}),lauf),...(a.bild?[neu("figure",{style:{margin:0}},neu("img",{src:a.bild,alt:a.bild_alt||""}),...(a.nachweis?[neu("figcaption",{className:"quelle",textContent:a.nachweis})]:[]))]:[]));
-  document.getElementById("kacheln").prepend(neu("a",{className:"kachel-ue breit",href:"#anfang",style:{background:"radial-gradient(circle at 80% 20%,#3a1410,#121c2e 70%)"}},neu("b",{className:"zahl-heiss",textContent:"♥"}),neu("span",{textContent:a.titel||"Wie alles anfing"}),neu("small",{textContent:a.zeile||"Die Geschichte hinter dem Spiel"})));
+  const st=document.getElementById("startAnfang"); st.hidden=false; st.innerHTML=document.getElementById("anfangInhalt").innerHTML;
+}
+function streifen(liste){
+  const L=(liste||[]).filter(b=>b.art!=="frueher").concat((liste||[]).filter(b=>b.art==="frueher")); if(L.length<4) return;
+  const a=document.getElementById("streifen"), zug=neu("div",{className:"zug"});
+  for(const runde of [0,1]) for(const b of L) zug.append(neu("img",{src:b.klein||b.datei,alt:runde?"":b.titel||"",loading:"lazy"}));
+  a.append(zug); a.hidden=false;
 }
 
 /* ---------- Bilder: cinema carousel with autoplay ---------- */
@@ -1053,7 +1068,7 @@ document.querySelectorAll(".taut").forEach(s=>ruhig?s.classList.remove("kalt"):t
 Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null),lade("daten/technik.json").catch(()=>null),lade("daten/videos.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,ben,tk,vd])=>{
   BEN=ben;
   T=ch.themen; C=ch.commits.map(([h,t,th,stand,wer,s])=>({h,t,th,stand,wer,s})).sort((a,b)=>a.t-b.t); G=ga; sel=C.at(-1);
-  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk); filme(vd); ticker(); anfang(ar); reiter(); kapitelfuss(); route();
+  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk); filme(vd); ticker(); anfang(ar); streifen(sh); reiter(); kapitelfuss(); route();
   document.getElementById("stand").textContent=`Stand der Daten: ${new Date(ch.erzeugt).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · Spiel-Commit ${ch.spielstand}`;
   addEventListener("resize",()=>{ clearTimeout(parade.t); parade.t=setTimeout(parade,200); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",zeichne);

@@ -67,9 +67,9 @@ nav a.k:hover{color:#fff} nav a.k.an{color:#fff;background:rgba(255,255,255,.08)
 .hero .inner{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:end;padding-block:96px 110px}
 @media (max-width:820px){.hero .inner{grid-template-columns:minmax(0,1fr);padding-block:70px 100px}.bonny{display:none}}
 .hero .inner>div{position:relative}
-.hero .inner>div::before{content:"";position:absolute;inset:-40px -60px -30px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(7,12,22,.85),rgba(7,12,22,.55) 60%,transparent);pointer-events:none}
+.hero .tafel{background:rgba(6,11,20,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .hero .logo{width:min(620px,100%);image-rendering:pixelated;display:block;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
-.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin:18px 0 22px;color:#c3d1de;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin:16px 0 22px;color:#e3ecf4}
 .hero p.lead b{color:var(--nachtink)}
 .hero .reihe{display:flex;flex-wrap:wrap;gap:12px}
 .bonny{justify-self:center;width:min(290px,70%);image-rendering:pixelated;filter:drop-shadow(0 0 40px rgba(255,120,60,.35))}
@@ -84,11 +84,12 @@ nav a.k:hover{color:#fff} nav a.k.an{color:#fff;background:rgba(255,255,255,.08)
 .kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px;margin-top:-56px;position:relative;z-index:2}
 .kachel-ue{position:relative;overflow:hidden;border-radius:10px;text-decoration:none;color:#fff;background:#121c2e;border:1px solid var(--nachtrule);display:grid;align-content:end;padding:16px;isolation:isolate}
 .kachel-ue img,.kachel-ue .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
-.kachel-ue::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,14,.05) 20%,rgba(5,8,14,.85))}
+.kachel-ue::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,14,0) 15%,rgba(5,8,14,.55) 45%,rgba(5,8,14,.94))}
 .kachel-ue:hover img,.kachel-ue:hover .bg{transform:scale(1.05)}
 .kachel-ue b{font:700 clamp(30px,3vw,42px)/1 var(--f-pixel);text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .kachel-ue span{font:600 15px var(--f-body)}
-.kachel-ue small{font:12px var(--f-mono);color:#c9d6e2}
+.kachel-ue small{font:12.5px var(--f-mono);color:#e1e9f1}
+.kachel-ue span{text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .kachel-ue.gross{grid-column:span 2;grid-row:span 2}
 .kachel-ue.breit{grid-column:span 2}
 .kachel-ue .zahl-heiss{color:var(--thaw)}
@@ -123,6 +124,16 @@ section.band{padding-block:72px}
 .artkarte .bildteil img.foto{width:100%;height:100%;object-fit:cover;display:block;transition:filter 1.6s ease}
 .artkarte .bildteil .pix{position:absolute;right:10px;bottom:10px;padding:8px;border-radius:6px;background:rgba(5,8,14,.72)}
 .artkarte .bildteil.ohnefoto{display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#3a1410,var(--nacht) 70%)}
+.vergleich{position:relative;overflow:hidden;--p:50%}
+.vergleich img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vergleich img.oben{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.vergleich .naht{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.vergleich .naht::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:700 18px var(--f-body)}
+.vergleich .schild{position:absolute;top:10px;font:600 12px var(--f-pixel);letter-spacing:.05em;padding:4px 9px;border-radius:3px;background:rgba(5,8,14,.75);color:#fff}
+.vergleich .schild.l{left:10px} .vergleich .schild.r{right:10px;background:var(--puck)}
+.vergleich input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.dlg .vergleich{aspect-ratio:16/9}
+.artkarte .vergleich .pix{display:none}
 .artkarte .textteil{padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
 .artkarte .zeile{font:600 13px var(--f-pixel);letter-spacing:.06em;color:var(--puck);text-transform:uppercase}
 .artkarte h3{font:800 26px/1.05 var(--f-display);letter-spacing:-.015em}
@@ -189,6 +200,8 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .regal .spur{--spalte:150px;gap:12px}
 .kachel{display:grid;grid-template-rows:150px auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:0;transition:transform .2s}
 .kachel:hover{transform:translateY(-3px)}
+.regal.ruht .kachel{opacity:.55;filter:grayscale(.7)}
+.regal .hinweis{font:13px var(--f-mono);color:var(--muted);margin:0}
 .buehne{display:grid;place-items:end center;padding:10px;background:linear-gradient(180deg,var(--snow) 72%,var(--band) 72%)}
 .sprite{image-rendering:pixelated;background-repeat:no-repeat;max-width:100%}
 .kachel .text{padding:8px 10px 10px;display:grid;gap:2px;font:11.5px var(--f-mono);color:var(--muted);min-width:0}
@@ -246,6 +259,10 @@ dialog::backdrop{background:rgba(5,8,14,.72);backdrop-filter:blur(4px)}
 .quelle{font:11.5px var(--f-mono);color:var(--muted)}
 .fotoreihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .fotoreihe img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.hoch{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8;width:52px;height:52px;border-radius:50%;border:0;background:var(--puck);color:#fff;font:700 22px var(--f-pixel);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
+.hoch.da{opacity:1;transform:none;pointer-events:auto}
+.zurueck{display:inline-flex;gap:6px;margin-top:26px;font:600 14px var(--f-pixel);color:var(--muted);text-decoration:none}
+.zurueck:hover{color:var(--puck)}
 footer{padding-block:40px 56px}
 footer .inner{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font:12px var(--f-mono);color:var(--nachtmuted)}
 footer a{color:var(--nachtink)}
@@ -258,20 +275,20 @@ footer a{color:var(--nachtink)}
   <div class="links" id="navlinks">
     <a class="k" href="#hintergrund">Hintergrund</a><a class="k" href="#bilderbogen">Bilder</a><a class="k" href="#chronik">Chronik</a><a class="k" href="#galerie">Galerie</a><a class="k" href="#plan">Plan</a><a class="k" href="#werkstatt">Wie wir bauen</a>
   </div>
-  <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html">Spielen ▸</a>
+  <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html?ohneanflug">Spielen ▸</a>
 </div><div class="taumeter" id="taumeter" aria-hidden="true"></div></nav>
 
 <header class="hero nacht gutter" id="start">
   <canvas id="stadt" aria-hidden="true"></canvas>
   <svg class="herz" viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H520 l18 0 l10 -22 l14 46 l12 -40 l10 16 H900 l18 0 l10 -22 l14 46 l12 -40 l10 16 H1600"/></svg>
   <div class="inner">
-    <div>
+    <div class="tafel">
       <div class="eyebrow">Werkstattbuch eines Browserspiels · Hannover-List</div>
       <img class="logo" src="bilder/titel-tauwetter.png" alt="Tauwetter">
       <p class="lead">Hannover liegt grau unter Schnee. Auf einem kleinen Platz findet ein Kind einen roten Puck, der pocht wie ein Herz, und bringt damit das Leben zurück. <b>Tauwetter – Das Hockeyherz von Hannover</b> ist ein Inlinehockey-Abenteuer am echten Bonifatiusplatz. Hier siehst du, wie es entsteht.</p>
       <div class="reihe">
-        <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html">Die Welt spielen</a>
-        <a class="knopf" href="https://recurrentanalytics.github.io/Hockey/index.html">Halle (2D)</a>
+        <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html">Mit Anflug starten</a>
+        <a class="knopf" href="https://recurrentanalytics.github.io/Hockey/welt.html?ohneanflug">Auf dem Boni spielen</a>
         <a class="knopf" href="https://github.com/recurrentanalytics/Hockey">Quellcode</a>
       </div>
     </div>
@@ -363,6 +380,7 @@ footer a{color:var(--nachtink)}
   <span><a href="https://recurrentanalytics.github.io/boni-borstentiere-website/">Boni Borstentiere</a> · <a href="https://recurrentanalytics.com">recurrentanalytics.com</a> · <a href="https://github.com/recurrentanalytics/tauwetter-entwicklung">Diese Seite auf GitHub</a></span>
 </div></footer>
 
+<button class="hoch" id="hoch" type="button" aria-label="Nach oben">↑</button>
 <dialog id="dlg" aria-label="Details"><div class="dlg" id="dlgInhalt"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -385,6 +403,15 @@ const SPIEL="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hoc
     let an=null; for(const a of links){ const s=document.querySelector(a.getAttribute("href")); if(s&&!s.hidden&&s.getBoundingClientRect().top<innerHeight*.35) an=a; }
     links.forEach(a=>a.classList.toggle("an",a===an)); };
   addEventListener("scroll",tick,{passive:true}); tick();
+})();
+
+/* ---------- back to top, back to the overview, external links in a new tab ---------- */
+(function wege(){
+  const b=document.getElementById("hoch"); b.onclick=()=>scrollTo({top:0,behavior:ruhig?"auto":"smooth"});
+  addEventListener("scroll",()=>b.classList.toggle("da",scrollY>700),{passive:true});
+  document.querySelectorAll("main section.band > .inner").forEach(i=>i.append(neu("a",{className:"zurueck",href:"#ueberblick",textContent:"↑ Zum Überblick"})));
+  const fremd=a=>a.href&&/^https?:/.test(a.href)&&new URL(a.href).origin+new URL(a.href).pathname!==location.origin+location.pathname;
+  document.addEventListener("click",e=>{ const a=e.target.closest("a[href]"); if(a&&fremd(a)){ a.target="_blank"; a.rel="noopener"; } },true);
 })();
 
 /* ---------- hero: frozen pixel city ---------- */
@@ -434,13 +461,17 @@ function sprite(a,s,klasse){ const sp=neu("div",{className:klasse});
   sp.style.setProperty("--n",a.frames); sp.style.setProperty("--breite",a.w*s*a.frames+"px"); sp.style.setProperty("--dauer",a.frames*a.ms+"ms"); return sp; }
 function nachweis(F,f,wer){ const n=F[f.split("/").pop()]; if(!n) return null;
   return neu("span",{},`${wer}: ${n.urheber}, `,neu("a",{href:n.lizenz_url,textContent:n.lizenz}),", ",neu("a",{href:n.quelle,textContent:"Wikimedia Commons"}),`, ${n.hinweis}`); }
+let SH=[];
 function artikel({artikel:A,fotos:F={}}){
   const spur=document.getElementById("artikelspur"); spur.textContent="";
   for(const a of A){
     const sp=a.sprite&&G.find(g=>g.id===a.sprite), anriss=(a.text.split("\n\n")[0]||"").replace(/[>*_]/g,"").slice(0,170).replace(/\s\S*$/,"")+" …";
-    const bild=neu("div",{className:"bildteil"+(a.foto?"":" ohnefoto")});
-    if(a.foto) bild.append(neu("img",{className:"foto",src:a.foto,alt:a.foto_alt,loading:"lazy"}));
-    else bild.append(Object.assign(document.createElement("div"),{innerHTML:'<svg width="160" height="60" viewBox="0 0 160 60" aria-hidden="true"><path d="M0 34H50l6 0 6-18 8 38 7-32 6 12H160" fill="none" stroke="#ff5338" stroke-width="3" stroke-linejoin="round"/></svg>'}));
+    const spiel=(SH||[]).find(b=>b.artikel===a.id);
+    const bild=neu("div",{className:"bildteil"+(a.foto||spiel?"":" ohnefoto")+(a.foto&&spiel?" vergleich":"")});
+    if(a.foto&&spiel){ bild.append(neu("img",{src:spiel.klein||spiel.datei,alt:"Im Spiel: "+spiel.titel,loading:"lazy"}),neu("img",{className:"oben",src:a.foto,alt:a.foto_alt,loading:"lazy"}),neu("div",{className:"naht"}),neu("span",{className:"schild l",textContent:"Echt"}),neu("span",{className:"schild r",textContent:"Im Spiel"})); }
+    else if(a.foto) bild.append(neu("img",{className:"foto",src:a.foto,alt:a.foto_alt,loading:"lazy"}));
+    else if(spiel) bild.append(neu("img",{className:"foto",src:spiel.klein||spiel.datei,alt:spiel.titel,loading:"lazy"}));
+    if(!a.foto&&!spiel) bild.append(Object.assign(document.createElement("div"),{innerHTML:'<svg width="160" height="60" viewBox="0 0 160 60" aria-hidden="true"><path d="M0 34H50l6 0 6-18 8 38 7-32 6 12H160" fill="none" stroke="#ff5338" stroke-width="3" stroke-linejoin="round"/></svg>'}));
     if(sp){ const s=Math.max(1,Math.min(2,Math.floor(64/Math.max(sp.w,sp.h)))); bild.append(neu("div",{className:"pix"},sprite(sp,s,"sprite"+(sp.frames>1?" lauf":"")))); }
     const karte=neu("button",{className:"artkarte",type:"button","aria-label":`${a.titel} – weiterlesen`},bild,
       neu("div",{className:"textteil"},neu("div",{className:"zeile",textContent:a.zeile}),neu("h3",{textContent:a.titel}),neu("p",{textContent:anriss}),neu("span",{className:"weiter",textContent:"Weiterlesen ›"})));
@@ -452,7 +483,13 @@ function artikel({artikel:A,fotos:F={}}){
       const q=neu("div",{className:"quelle"}); fotos.forEach((f,i)=>{ const n=nachweis(F,f,i?"Kleines Foto":"Foto"); if(n){ if(q.childNodes.length) q.append(" · "); q.append(n); } });
       if(a.quellen?.length){ q.append(neu("br")," Mehr dazu im Spiel-Repo: "); a.quellen.forEach((p,i)=>{ if(i) q.append(" · "); q.append(neu("a",{href:SPIEL+p,textContent:p.split("/").pop()})); }); }
       inhalt.append(q);
-      oeffne(...(a.foto?[neu("img",{className:"vollbild",src:a.foto,alt:a.foto_alt})]:[]),inhalt); };
+      let kopf=[];
+      if(a.foto&&spiel){ const v=neu("div",{className:"vergleich"},neu("img",{src:spiel.datei,alt:"Im Spiel: "+spiel.titel}),neu("img",{className:"oben",src:a.foto,alt:a.foto_alt}),neu("div",{className:"naht"}),neu("span",{className:"schild l",textContent:"Echt"}),neu("span",{className:"schild r",textContent:"Im Spiel"}));
+        const r=neu("input",{type:"range",min:0,max:100,value:50,"aria-label":"Echtes Foto und Spielbild vergleichen"}); r.oninput=()=>v.style.setProperty("--p",r.value+"%"); v.append(r); kopf=[v]; }
+      else if(a.foto) kopf=[neu("img",{className:"vollbild",src:a.foto,alt:a.foto_alt})];
+      else if(spiel) kopf=[neu("img",{className:"vollbild",src:spiel.datei,alt:spiel.titel})];
+      if(spiel) inhalt.append(neu("div",{className:"quelle",textContent:`Spielbild: ${spiel.titel} · ${spiel.stand}`}));
+      oeffne(...kopf,inhalt); };
     spur.append(karte);
   }
   karussell("artikelspur");
@@ -463,7 +500,7 @@ let S=[], sFilter="alle", bildK=null, auto=!ruhig, autoT=null;
 function bilderbogen(liste){
   if(!Array.isArray(liste)||!liste.length) return; S=liste; document.getElementById("bilderbogen").hidden=false;
   const f=document.getElementById("bildfilter");
-  const opts=[["alle","Alle"],["heute","Heute"],["frueher","Früher"],...[...new Set(S.map(b=>b.jahreszeit).filter(j=>j&&j!=="–"))].map(j=>["j:"+j,j])];
+  const opts=[["alle","Alle"],["heute","Heute"],["frueher","Früher"],...(S.some(b=>b.fruehe_stunden)?[["erste","Erste Stunden"]]:[]),...[...new Set(S.map(b=>b.jahreszeit).filter(j=>j&&j!=="–"))].map(j=>["j:"+j,j])];
   for(const [k,n] of opts){ const b=neu("button",{type:"button",textContent:n}); b.dataset.k=k; b.onclick=()=>{sFilter=k;dias();}; f.append(b); }
   const ap=document.getElementById("autoplay"); const apText=()=>ap.textContent=auto?"❚❚ Automatisch weiter":"▶ Automatisch weiter"; apText();
   ap.onclick=()=>{auto=!auto;apText();};
@@ -474,7 +511,7 @@ function bilderbogen(liste){
 }
 function dias(){
   document.querySelectorAll("#bildfilter button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===sFilter)));
-  const L=S.filter(b=>sFilter==="alle"||b.art===sFilter||(sFilter.startsWith("j:")&&b.jahreszeit===sFilter.slice(2)));
+  const L=S.filter(b=>sFilter==="alle"||b.art===sFilter||(sFilter==="erste"&&b.fruehe_stunden)||(sFilter.startsWith("j:")&&b.jahreszeit===sFilter.slice(2)));
   const spur=document.getElementById("diaspur"); spur.textContent=""; spur.scrollLeft=0;
   for(const b of L){ const m=neu("div",{className:"marke"}); [b.art==="frueher"?["Früher","alt"]:["Heute",""],[b.stand,""],[b.ansicht,""],[b.zeit,""],[b.jahreszeit,""]].filter(([t])=>t&&t!=="–").forEach(([t,k])=>m.append(neu("i",{className:k,textContent:t})));
     const fig=neu("figure",{className:"dia",tabIndex:0},neu("img",{src:b.datei,alt:b.titel+": "+b.text,loading:"lazy"}),m,neu("figcaption",{},neu("b",{textContent:b.titel}),neu("span",{textContent:b.text})));
@@ -547,17 +584,21 @@ function parade(){ const box=document.getElementById("parade"), wand=document.ge
   const geht=["character.skater.stride","character.passant.eltern","character.passant.oma","character.passant.jugend","character.tiere.hund","character.tiere.dackel","character.skater.stride","character.passant.jugend"];
   geht.map(id=>G.find(a=>a.id===id)).filter(Boolean).forEach((a,i)=>{ const sp=sprite(a,2,"laeufer"), weg=14+(i%4)*3; sp.style.setProperty("--weg",weg+"s"); sp.style.setProperty("--start",(-i*weg/geht.length*1.7)+"s"); if(ruhig) sp.style.transform=`translateX(${(i+.5)/geht.length*B}px)`; box.append(sp); });
   const steht=G.filter(a=>a.id.startsWith("character.zuschauer.")&&a.frames>1); steht.forEach((a,i)=>{ const sp=sprite(a,2,"steht sprite"); sp.style.left=(6+i*(88/steht.length))+"%"; box.append(sp); }); }
+let BEN=null;
 function regale(){ const box=document.getElementById("regale"); box.textContent="";
-  const arten=[...new Set(G.map(a=>a.art))].sort((a,b)=>Object.keys(ARTEN).indexOf(a)-Object.keys(ARTEN).indexOf(b));
-  for(const art of arten){ const id="regal-"+art, L=G.filter(a=>a.art===art);
+  const imSpiel=a=>!BEN||!!BEN.geladen?.[a.id], ruht=G.filter(a=>!imSpiel(a)), Gs=G.filter(imSpiel);
+  const arten=[...new Set(Gs.map(a=>a.art))].sort((a,b)=>Object.keys(ARTEN).indexOf(a)-Object.keys(ARTEN).indexOf(b));
+  const regal=(id,titel,L,klasse,hinweis)=>{
     const spur=neu("div",{className:"spur",id});
     for(const a of L){ const s=Math.max(1,Math.min(4,Math.floor(130/Math.max(a.w,a.h)))), sp=sprite(a,s,"sprite"+(a.frames>1?" lauf":"")); sp.setAttribute("role","img"); sp.setAttribute("aria-label",a.id);
       const t=neu("figcaption",{className:"text"},neu("b",{textContent:a.id.split(".").slice(1).join(" · ")}),neu("span",{textContent:`${a.w}×${a.h}${a.frames>1?" × "+a.frames:""}`}),neu("span",{textContent:`frei ${a.freigabe.split("-").reverse().join(".")}`}));
       if(a.modell) t.append(neu("span",{textContent:a.modell}));
       if(a.prompt) t.append(neu("a",{href:SPIEL+a.prompt,textContent:"Prompt"}));
       spur.append(neu("figure",{className:"kachel"},neu("div",{className:"buehne"},sp),t)); }
-    box.append(neu("div",{className:"regal"},neu("div",{className:"kopfzeile"},neu("h3",{textContent:`${ARTEN[art]||art} · ${L.length}`}),neu("div",{className:"pfeile","data-fuer":id})),neu("div",{className:"karussell"},spur)));
-    karussell(id); } }
+    box.append(neu("div",{className:"regal "+(klasse||"")},neu("div",{className:"kopfzeile"},neu("h3",{textContent:`${titel} · ${L.length}`}),neu("div",{className:"pfeile","data-fuer":id})),...(hinweis?[neu("p",{className:"hinweis",textContent:hinweis})]:[]),neu("div",{className:"karussell"},spur)));
+    karussell(id); };
+  for(const art of arten) regal("regal-"+art,ARTEN[art]||art,Gs.filter(a=>a.art===art));
+  if(BEN&&ruht.length) regal("regal-ruht","Freigegeben, aber gerade nicht im Spiel",ruht,"ruht",`Gemessen beim Spielen (Stand ${BEN.stand}): Diese Bilder lädt das Spiel derzeit nicht, etwa weil ihre Szene nicht läuft.`); }
 
 /* ---------- Plan: decision cards, roadmap phases ---------- */
 let E=[], eFilter="alle";
@@ -598,7 +639,7 @@ function kacheln(ch,ga,sh,ar){
     {href:"#bilderbogen",klasse:"gross",img:bild?.datei,zahl:sh?.length||0,titel:"Bilder aus dem Spiel",klein:"Heute und früher, alle Jahreszeiten",nur:!!sh?.length},
     {href:"#chronik",klasse:"breit",img:sh?.find(b=>b.datei.includes("cesium"))?.datei||alt?.datei,zahl:C.length,heiss:true,titel:"Commits in der Chronik",klein:`bis Stand ${maxSt} · zum Abspielen`},
     {href:"#hintergrund",img:ar?.artikel?.[0]?.foto,zahl:ar?.artikel?.length||0,titel:"Gedanken",klein:"Warum es Tauwetter gibt"},
-    {href:"#galerie",sprite:skater,zahl:G.length,titel:"freigegebene Grafiken",klein:"Figuren, Bäume, Möbel"},
+    {href:"#galerie",sprite:skater,zahl:BEN?G.filter(a=>BEN.geladen?.[a.id]).length:G.length,titel:BEN?"Grafiken im Spiel":"freigegebene Grafiken",klein:"Figuren, Bäume, Möbel"},
     {href:"#plan",klasse:"breit",img:sh?.find(b=>b.datei.includes("weisse-stadt"))?.datei,zahl:E.length,titel:"Entscheidungen",klein:`${offen} noch offen · Roadmap in Phasen`},
     {href:"#werkstatt",klasse:"breit",img:sh?.find(b=>b.datei.includes("halle-tor"))?.datei,zahl:6,titel:"Schritte bis ins Spiel",klein:"Mensch, Agenten, Regeln"},
   ];
@@ -615,9 +656,10 @@ const tauen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e
 document.querySelectorAll(".taut").forEach(s=>ruhig?s.classList.remove("kalt"):tauen.observe(s));
 
 /* ---------- start ---------- */
-Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh])=>{
+Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null)]).then(([ch,ga,en,ro,ar,sh,ben])=>{
+  BEN=ben;
   T=ch.themen; C=ch.commits.map(([h,t,th,stand,wer,s])=>({h,t,th,stand,wer,s})).sort((a,b)=>a.t-b.t); G=ga; sel=C.at(-1);
-  plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade();
+  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade();
   document.getElementById("stand").textContent=`Stand der Daten: ${new Date(ch.erzeugt).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · Spiel-Commit ${ch.spielstand}`;
   addEventListener("resize",()=>{ clearTimeout(parade.t); parade.t=setTimeout(parade,200); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",zeichne);

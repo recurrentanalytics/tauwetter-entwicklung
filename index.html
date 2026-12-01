@@ -432,6 +432,30 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .regeln{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:34px}
 .regel{padding:16px 18px;border-left:4px solid var(--puck);background:var(--panel);border-radius:0 8px 8px 0}
 .regel b{display:block;font:700 18px var(--f-pixel);margin-bottom:4px}
+.fuss{margin-top:56px;padding-top:34px;border-top:1px solid var(--rule);display:grid;gap:22px}
+.fusskacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fusskachel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:grid;gap:4px;align-content:start}
+.fusskachel .was{font:600 13px var(--f-pixel);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fusskachel .wert{font:800 clamp(30px,3.4vw,40px)/1.05 var(--f-display);font-variant-numeric:tabular-nums}
+.fusskachel .wert small{font-size:.5em;font-weight:600;margin-left:4px}
+.fusskachel .spanne{font:12.5px var(--f-mono);color:var(--muted)}
+.fusskachel .geschaetzt{font:12.5px var(--f-mono);color:var(--muted);padding-left:16px;background:repeating-linear-gradient(45deg,var(--ice) 0 2px,transparent 2px 5px) left center/11px 11px no-repeat}
+.fussmodelle tr.geschaetzt td{color:var(--muted);font-style:italic}.fussmodelle tr.geschaetzt .balken{background:repeating-linear-gradient(45deg,var(--ice) 0 2px,transparent 2px 5px)}
+.fusskachel .wie{font-size:14.5px;margin-top:6px}
+.fusskurve{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px 8px}
+.fusstitel{font:700 15px var(--f-pixel);margin-bottom:6px}.fusstitel span{font:12px var(--f-mono);color:var(--muted);margin-left:8px}
+#fussKurve{display:block;width:100%;height:220px;overflow:visible}
+.fussluecke{border-left:4px solid var(--thaw);background:var(--panel);border-radius:0 8px 8px 0;padding:14px 18px;font-size:15px}
+.fussluecke b{display:block;font:700 16px var(--f-pixel);margin-bottom:2px}
+.fussmodelle{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;display:block;overflow-x:auto}
+.fussmodelle th,.fussmodelle td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.fussmodelle th:first-child,.fussmodelle td:first-child{text-align:left}
+.fussmodelle th{font:600 12px var(--f-mono);color:var(--muted)}
+.fussmodelle .balken{display:inline-block;height:8px;border-radius:4px;background:var(--thaw);vertical-align:middle;margin-left:8px}
+@media (max-width:520px){.fussmodelle th:nth-child(3),.fussmodelle td:nth-child(3){display:none}.fussmodelle{font-size:13px}.fussmodelle td:first-child{white-space:normal;min-width:7em}.fussmodelle th,.fussmodelle td{padding-right:8px}}
+.fussmethode{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 18px}
+.fussmethode summary{cursor:pointer;font:700 16px var(--f-pixel)}
+.fussmethode p{max-width:72ch;font-size:15px;margin:12px 0 0}
 .regel span{font-size:14.5px;color:var(--muted)}
 /* dialog */
 dialog{width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.55)}
@@ -653,6 +677,23 @@ footer a{color:var(--nachtink)}
     <div class="regel"><b>Keine echten Namen</b><span>Die Kinder heißen im Code „Kind A“ und „Kind B“. Echte Namen bleiben auf dem Gerät.</span></div>
     <div class="regel"><b>Erst grün, dann hoch</b><span>Ohne bestandene Prüfungen wird nichts veröffentlicht.</span></div>
     <div class="regel"><b>Echter Ort</b><span>Häuser, Bäume, Laternen und Bänke stammen aus offenen Daten von Land und Stadt (LGLN, OpenStreetMap).</span></div>
+  </div>
+  <div class="fuss" id="fussabdruck" hidden>
+    <div class="kopf"><div class="eyebrow">Fußabdruck</div><h3>Was die Entwicklung mit Claude an Strom, Wasser und CO₂ kostet</h3>
+      <p>Jede Antwort eines KI-Modells läuft in einem Rechenzentrum. Wie viel Strom das genau braucht, veröffentlicht Anthropic nicht. Darum steht hier eine Schätzung mit Spanne: der dicke Wert ist die beste Schätzung, klein darunter steht, wie weit es realistisch danebenliegen kann.</p></div>
+    <div class="fusskacheln" id="fussKacheln"></div>
+    <div class="fusskurve"><div class="fusstitel">Strom pro Tag <span>Linie = beste Schätzung, Fläche = Spanne, schraffiert = geschätzt, * = Tag läuft noch</span></div><svg id="fussKurve" role="img" aria-label="Strom pro Tag"></svg></div>
+    <div class="fussluecke" id="fussLuecke"><b>Lücke vor dem 27.11.2026</b> Die ersten Commits entstanden in einer Cloud-Sitzung auf claude.ai. Dafür gibt es keine Messdaten.</div>
+    <table class="fussmodelle" id="fussModelle"></table>
+    <details class="fussmethode"><summary>Wie gerechnet wird</summary>
+      <p><b>Zählen.</b> Ein Skript liest am Mac die Protokolle von Claude Code und zählt je Tag und Modell die Token: was das Modell liest (Eingabe, Cache) und was es schreibt (Ausgabe). Auf diese Seite kommen nur diese Tagessummen, keine Inhalte.</p>
+      <p><b>Gewichten.</b> Ein geschriebenes Token kostet am meisten Rechenzeit, ein aus dem Cache gelesenes sehr wenig. Die Token werden darum nach dem Preisverhältnis gewichtet (Ausgabe 1, Cache schreiben 0,25, Eingabe 0,2, Cache lesen 0,02) und nach Modellgröße (Fable 2, Opus 1, Sonnet 0,5, Haiku 0,025). Das ergibt „Opus-Ausgabe-Äquivalente“.</p>
+      <p><b>Umrechnen.</b> Strom 0,5 bis 3 mWh je Äquivalent (beste Schätzung 1,5), Kühlung im Rechenzentrum eingerechnet. Wasser im Rechenzentrum 0,2 bis 1,8 l je kWh (1), für die Stromerzeugung noch einmal 1 bis 4 l je kWh (2,5). CO₂ 0,1 bis 0,4 kg je kWh (0,35).</p>
+      <p><b>Woher die Werte kommen.</b> Hochgerechnet von veröffentlichten Messungen für kleinere Modelle: Google (August 2025) nennt für eine mittlere Gemini-Anfrage 0,24 Wh und 0,26 ml Wasser, Epoch AI (2025) schätzt etwa 0,3 Wh für eine GPT-4o-Anfrage. Eine Programmier-Sitzung mit langen Texten im Gedächtnis ist viel größer als so eine Anfrage, darum die weite Spanne.</p>
+      <p><b>Die Zeit davor.</b> Die ersten Commits entstanden in einer Cloud-Sitzung auf claude.ai, für die es keine Token-Zahlen gibt. Geschätzt wird sie über die Commits: Verbrauch der gemessenen Zeit geteilt durch die Commits in dieser Zeit (Spiel-Repo mit allen Zweigen und Godot-Repo), mal die Commits davor. Angenommen wird dieselbe Mischung der Modelle. Weil das grob ist, ist die Spanne doppelt so weit.</p>
+      <p><b>Nicht enthalten.</b> Das Training der Modelle (lässt sich nicht einem Projekt zurechnen), die SpriteCook-Bilder (unter 1 kWh), GitHub Actions (wenige kWh) und der Mac selbst (1 bis 2 kWh).</p>
+      <p class="quelle" id="fussStand"></p>
+    </details>
   </div>
 </div></section>
 </main>
@@ -1377,6 +1418,66 @@ Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/e
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",zeichne);
   new MutationObserver(zeichne).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 }).catch(e=>{ document.getElementById("stand").textContent="Die Daten konnten nicht geladen werden: "+e.message; console.error(e); });
+
+/* ---------- footprint: electricity, water, CO2 of the development with Claude (estimate with range) ---------- */
+(function fussabdruck(){
+  const box=document.getElementById("fussabdruck");
+  const zahl=(x,st=2)=>{ if(!x) return "0"; const p=Math.pow(10,Math.floor(Math.log10(Math.abs(x)))-st+1); return (Math.round(x/p)*p).toLocaleString("de-DE",{maximumFractionDigits:3}); };
+  const NAME={opus:"Opus",fable:"Fable",sonnet:"Sonnet",haiku:"Haiku"}, berlin=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Berlin"});
+  lade("daten/fussabdruck.json").then(F=>{
+    const A=F.annahmen, V=F.verlauf, E=F.schaetzung; if(!V?.length) return; box.hidden=false;
+    /* every value is a triple [low, best, high]; the estimate for the cloud session gets a range twice as wide (on the factor scale) */
+    const menge=aeq=>{ const kwh=A.mwh_je_token.map(f=>aeq*f*1e-6), rz=kwh.map((v,i)=>v*A.wasser_rz_l_je_kwh[i]);
+      return {kwh, rz, mit:kwh.map((v,i)=>rz[i]+v*A.wasser_strom_l_je_kwh[i]), co2:kwh.map((v,i)=>v*A.co2_kg_je_kwh[i])}; };
+    const weit=t=>t[1]?[t[1]*(t[0]/t[1])**2,t[1],t[1]*(t[2]/t[1])**2]:[0,0,0];
+    const plus=(a,b)=>a.map((v,i)=>v+b[i]);
+    const sumM=V.reduce((s,t)=>s+t.aequivalente,0), sumE=(E?.tage||[]).reduce((s,t)=>s+t.aequivalente,0), sumAlle=sumM+sumE;
+    const M0=menge(sumM), E0=menge(sumE), G={}; for(const k of ["kwh","rz","mit","co2"]) G[k]=plus(M0[k],weit(E0[k]));
+    const S=G.kwh, wochen=S[1]/50, km=S[1]/0.15, wannen=G.rz[1]/150, autokm=G.co2[1]/0.167;
+    const kachel=(was,wert,einheit,sp,davon,wie)=>neu("div",{className:"fusskachel"},neu("span",{className:"was",textContent:was}),
+      Object.assign(neu("span",{className:"wert"}),{innerHTML:`${wert}<small>${einheit}</small>`}),neu("span",{className:"spanne",textContent:sp}),
+      ...(sumE?[neu("span",{className:"geschaetzt",textContent:davon})]:[]),neu("span",{className:"wie",textContent:wie}));
+    const k=document.getElementById("fussKacheln"), d=(g,e)=>`davon geschätzt ${zahl(weit(E0[g])[1])} ${e}`;
+    k.append(
+      kachel("Strom",zahl(S[1]),"kWh",`Spanne ${zahl(S[0])} bis ${zahl(S[2])} kWh`,d("kwh","kWh"),`So viel braucht ein Zwei-Personen-Haushalt in etwa ${zahl(wochen,1)} Wochen. Ein E-Auto fährt damit rund ${zahl(km,1)} km.`),
+      kachel("Wasser im Rechenzentrum",zahl(G.rz[1]),"Liter",`Spanne ${zahl(G.rz[0])} bis ${zahl(G.rz[2])} l`,d("rz","l"),`Ungefähr ${wannen<1.5?"eine Badewanne":zahl(wannen,1)+" Badewannen"} voll, verdunstet zum Kühlen.`),
+      kachel("Wasser mit Stromerzeugung",zahl(G.mit[1]),"Liter",`Spanne ${zahl(G.mit[0])} bis ${zahl(G.mit[2])} l`,d("mit","l"),`Rechenzentrum plus das Wasser, das Kraftwerke für diesen Strom brauchen.`),
+      kachel("CO₂",zahl(G.co2[1]),"kg",`Spanne ${zahl(G.co2[0])} bis ${zahl(G.co2[2])} kg`,d("co2","kg"),`Etwa so viel wie ${zahl(autokm,1)} km mit einem Benziner.`));
+    /* curve: kWh per day, band = range, hatched = estimated part; redrawn when the chapter opens or the width changes */
+    const gem=Object.fromEntries(V.map(t=>[t.tag,t.aequivalente])), gesch=Object.fromEntries((E?.tage||[]).map(t=>[t.tag,t.aequivalente]));
+    const tage=[...new Set([...Object.keys(gesch),...Object.keys(gem)])].sort().map(tag=>{ const m=menge(gem[tag]||0).kwh, e=weit(menge(gesch[tag]||0).kwh); return {tag,m,e,w:plus(m,e)}; });
+    const heute=berlin.format(new Date(F.stand)), svg=document.getElementById("fussKurve");
+    const kurve=()=>{
+      const W=Math.max(320,svg.clientWidth||700), H=220, L=44, R=14, T=12, B=28;
+      svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.textContent="";
+      const max=Math.max(...tage.map(t=>t.w[2]))*1.08, x=i=>tage.length<2?(L+W-R)/2:L+i*(W-L-R)/(tage.length-1), y=v=>T+(1-v/max)*(H-T-B);
+      const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const[k2,v] of Object.entries(a)) e.setAttribute(k2,v);p.append(e);return e;};
+      const pat=el("pattern",{id:"fussSchraffur",width:6,height:6,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},el("defs",{}));
+      el("rect",{width:6,height:6,style:"fill:var(--ice);opacity:.18"},pat); el("line",{x1:0,y1:0,x2:0,y2:6,style:"stroke:var(--ice);stroke-width:2.5"},pat);
+      const schritt=Math.pow(10,Math.floor(Math.log10(max/3))), st=[1,2,5].map(f=>f*schritt).find(s=>max/s<=5)||schritt*10;
+      for(let v=0;v<=max;v+=st){ el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),style:"stroke:var(--rule)"}); el("text",{x:L-8,y:y(v)+4,"text-anchor":"end",style:"fill:var(--muted);font:11px var(--f-mono)"}).textContent=zahl(v); }
+      el("text",{x:L-8,y:T-2,"text-anchor":"end",style:"fill:var(--muted);font:11px var(--f-mono)"}).textContent="kWh";
+      el("path",{d:"M"+tage.map((t,i)=>`${x(i)},${y(t.w[2])}`).join("L")+"L"+tage.map((t,i)=>`${x(i)},${y(t.w[0])}`).reverse().join("L")+"Z",style:"fill:var(--thaw);opacity:.22"});
+      const ge=tage.map((t,i)=>[i,t]).filter(([,t])=>t.e[1]>0);
+      if(ge.length) el("path",{d:"M"+ge.map(([i,t])=>`${x(i)},${y(t.e[1])}`).join("L")+`L${x(ge.at(-1)[0])},${y(0)}L${x(ge[0][0])},${y(0)}Z`,fill:"url(#fussSchraffur)"});
+      el("path",{d:"M"+tage.map((t,i)=>`${x(i)},${y(t.w[1])}`).join("L"),style:"fill:none;stroke:var(--thaw);stroke-width:3;stroke-linejoin:round"});
+      tage.forEach((t,i)=>{ const nurGeschaetzt=!t.m[1];
+        el("circle",{cx:x(i),cy:y(t.w[1]),r:4.5,style:`fill:var(--panel);stroke:${nurGeschaetzt?"var(--ice)":"var(--thaw)"};stroke-width:2.5`}).append(Object.assign(document.createElementNS(NS,"title"),{textContent:`${kurzTag.format(new Date(t.tag+"T12:00:00Z"))}: ${zahl(t.w[1])} kWh (${zahl(t.w[0])}–${zahl(t.w[2])})${t.e[1]?`, davon geschätzt ${zahl(t.e[1])} kWh`:""}`}));
+        el("text",{x:x(i),y:H-8,"text-anchor":i===tage.length-1?"end":"middle",style:"fill:var(--muted);font:11px var(--f-mono)"}).textContent=(W<560?String(+t.tag.slice(8))+".":kurzTag.format(new Date(t.tag+"T12:00:00Z")))+(t.tag===heute?"*":""); });
+    };
+    let breite=0; new ResizeObserver(()=>{ const w=svg.clientWidth; if(w&&w!==breite){ breite=w; kurve(); } }).observe(svg); kurve();
+    /* gap note with the numbers of the estimate */
+    if(E?.commits) document.getElementById("fussLuecke").innerHTML=`<b>Geschätzt: die ersten ${E.commits} Commits</b> Vom 26.11. bis zum ${kurzTag.format(new Date(E.bis))} um ${new Date(E.bis).toLocaleTimeString("de-DE",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit"})} Uhr lief die Entwicklung in einer Cloud-Sitzung auf claude.ai. Dafür gibt es keine Messdaten. Dieser Teil ist geschätzt aus der Zahl der Commits: so viel wie ein Commit in der gemessenen Zeit im Mittel gekostet hat, mal ${E.commits}. In der Kurve ist er schraffiert, die Spanne ist doppelt so weit.`;
+    /* one row per model, plus the estimated cloud session */
+    const M={}; V.forEach(t=>Object.entries(t.modelle).forEach(([m,v])=>{ const z=(M[m]??={anfragen:0,ausgabe:0,aequivalente:0}); z.anfragen+=v.anfragen; z.ausgabe+=v.ausgabe; z.aequivalente+=v.aequivalente; }));
+    const reihen=Object.entries(M).sort((a,b)=>b[1].aequivalente-a[1].aequivalente), top=Math.max(reihen[0][1].aequivalente,sumE);
+    const zeile=(name,anfr,aus,aeq,kl="")=>`<tr class="${kl}"><td>${name}</td><td>${anfr}</td><td>${aus}</td><td>${zahl(menge(aeq).kwh[1])} kWh</td><td>${Math.round(100*aeq/sumAlle)} %<span class="balken" style="width:${Math.max(2,Math.round(60*aeq/top))}px"></span></td></tr>`;
+    document.getElementById("fussModelle").innerHTML=`<thead><tr><th>Modell</th><th>Anfragen</th><th>geschriebene Token</th><th>Strom</th><th>Anteil</th></tr></thead><tbody>`+
+      reihen.map(([m,z])=>zeile(NAME[m]||m,z.anfragen.toLocaleString("de-DE"),zahl(z.ausgabe/1e6)+" Mio.",z.aequivalente)).join("")+
+      (sumE?zeile("Cloud-Sitzung (geschätzt)","–","–",sumE,"geschaetzt"):"")+"</tbody>";
+    document.getElementById("fussStand").textContent=`Stand der Zählung: ${new Date(F.stand).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · gemessen seit ${kurzTag.format(new Date(V[0].tag+"T12:00:00Z"))}: ${zahl(sumM/1e6,3)} Mio. Äquivalente`+(sumE?` · geschätzt davor: ${zahl(sumE/1e6,3)} Mio. (${E.commits} Commits × ${zahl(E.aequivalente_je_commit/1e3,3)} Tsd.)`:"");
+  }).catch(()=>{});
+})();
 </script>
 </body>
 </html>

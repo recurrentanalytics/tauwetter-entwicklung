@@ -129,6 +129,28 @@ body.kapitelansicht main section.band{padding-block:44px 56px}
 .kapitelfuss a:hover{border-color:var(--thaw)}
 .kapitelfuss .mitte{border:0;flex-direction:row;color:var(--muted)}
 .kapitelfuss .weiter{text-align:right;margin-left:auto}
+
+/* tuning: the hockey overhaul, stage by stage */
+.tkopf{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.tkopf p{max-width:70ch;color:var(--muted);margin:8px 0 0}
+.tstufen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.tstufen button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;border-radius:8px;border:2px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;min-width:0}
+.tstufen button b{font:700 16px var(--f-pixel)}
+.tstufen button small{font:500 12px/1.3 var(--f-body);color:var(--muted)}
+.tstufen button[aria-pressed="true"]{border-color:var(--puck);box-shadow:0 0 0 1px var(--puck)}
+.tstufen button i{font:500 10px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--thaw);font-style:normal}
+.tstufen button i.ja{color:var(--ok)}
+@media (max-width:760px){.tstufen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tnotiz{margin-top:12px;font-size:15px;color:var(--ink)}
+.tnotiz b{font-family:var(--f-pixel)}
+.ttabelle{overflow-x:auto}
+.ttabelle table{border-collapse:collapse;width:100%;font:13px var(--f-mono)}
+.ttabelle th,.ttabelle td{padding:4px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.ttabelle th:first-child,.ttabelle td:first-child{text-align:left}
+.ttabelle tr.anders td{color:var(--ink);font-weight:500}
+.ttabelle tr.anders td:last-child{color:var(--puck)}
+.ttabelle tr.gleich td{color:var(--muted)}
+.ttabelle em{font-style:normal;font:500 10px var(--f-mono);text-transform:uppercase;color:var(--thaw);margin-left:6px}
 /* heart puck shot: drag the puck back and let go (or click it); it slides over the ice and smashes the block of the next chapter */
 .schussbahn{position:relative;flex:1 1 420px;min-width:0;height:84px;border-radius:12px;overflow:visible;touch-action:none;
   background:linear-gradient(90deg,transparent 49.6%,color-mix(in srgb,var(--puck) 35%,transparent) 49.6% 50.4%,transparent 50.4%),
@@ -339,7 +361,7 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .etikett{font:700 16px var(--f-pixel);color:var(--thaw);min-height:1.2em}
 .diagramme{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:22px}
 @media (max-width:980px){.diagramme{grid-template-columns:minmax(0,1fr)}}
-.diagramm{padding:18px 18px 12px;display:grid;gap:8px;min-width:0}
+.diagramm{padding:18px 18px 12px;display:grid;gap:8px;min-width:0;align-content:start}
 .diagramm h3{font:700 19px var(--f-pixel)}
 .diagramm p{margin:0;font-size:14px;color:var(--muted)}
 .diagramm svg{width:100%;height:auto;display:block;overflow:visible}
@@ -537,6 +559,25 @@ footer a{color:var(--nachtink)}
     </div>
   </div>
 
+  <div id="tuning" data-tab="Tuning">
+    <div class="tkopf">
+      <div><h3 style="font:800 30px/1.1 var(--f-display)">Die große Hockey-Überarbeitung</h3>
+        <p id="tIntro">Jeder Stand wurde mit derselben heutigen Messung vermessen: Fahrgefühl am echten Skater-Code, Balance KI gegen KI mit festen Seeds. So sind die Zahlen über alle Stufen vergleichbar.</p></div>
+      <div class="chips" id="tOrt" role="group" aria-label="Ort"></div>
+    </div>
+    <div class="tstufen" id="tStufen" role="group" aria-label="Stufe"></div>
+    <div class="tnotiz" id="tNotiz" aria-live="polite"></div>
+    <div class="diagramme">
+      <div class="karte diagramm"><h3>Die Kurve: vorher gegen jetzt</h3><p>Eine Wende bei 3, 5 und 7 m/s, von oben gesehen. Grau gestrichelt der Stand vorher, rot die gewählte Stufe. Die Punkte fahren in Zeitlupe.</p><svg id="tKurve" viewBox="0 0 660 250" role="img" aria-label="Kurvenbahn je Tempo, vorher gegen gewählte Stufe"></svg><div class="quelle" id="tKurveText"></div></div>
+      <div class="karte diagramm"><h3>Bremsen und Ausrollen</h3><p>Meter bis zum Stillstand aus Höchsttempo: aktiv gebremst (rot) und nur ausrollen lassen (hell).</p><svg id="tStopp" viewBox="0 0 500 250" role="img" aria-label="Stoppweg und Ausrollweg je Stufe"></svg></div>
+      <div class="karte diagramm"><h3>Tore je Spiel</h3><p>KI gegen KI, mit Fehlerbalken. Die Halle soll bei etwa 6 Toren liegen; auf dem Boni-Platz fallen kaum welche.</p><svg id="tTore" viewBox="0 0 640 300" role="img" aria-label="Tore je Spiel je Stufe, Halle und Boni-Platz"></svg></div>
+      <div class="karte diagramm"><h3>Wo die Tore fallen</h3><p id="tWeiteText">Schüsse und Tore nach Entfernung in der gewählten Stufe.</p><svg id="tWeite" viewBox="0 0 500 250" role="img" aria-label="Schüsse und Tore nach Entfernung"></svg></div>
+      <div class="karte diagramm"><h3>Bremsweg bei jedem Wetter</h3><p>Grau vorher, rot die gewählte Stufe. Die Zahl rechts: Stürze in 200 Versuchen.</p><svg id="tWetter" viewBox="0 0 640 250" role="img" aria-label="Bremsweg je Wetter"></svg></div>
+      <div class="karte diagramm"><h3>Die Stellschrauben</h3><p>Die Fahrwerte (SKATE) im Vergleich. Geänderte Werte sind hervorgehoben, neue markiert.</p><div class="ttabelle" id="tWerte"></div></div>
+    </div>
+    <p class="quelle" id="tQuelle"></p>
+  </div>
+
   <div id="filme" data-tab="Videos"></div>
 
   <div class="diagramme" data-tab="Balance">
@@ -622,6 +663,97 @@ function reiter(){
     tabs.forEach((t,i)=>{ const b=neu("button",{type:"button",role:"tab",textContent:t.dataset.tab}); b.onclick=()=>zeig(i); leiste.append(b); }); zeig(0); });
 }
 
+
+/* ---------- tuning: the hockey overhaul, stage by stage (data: docs/hockey/verlauf.json of the game) ---------- */
+function tuning(TV){
+  const box=document.getElementById("tuning"); if(!TV?.stufen?.length){ box.remove(); return; }
+  const S=TV.stufen, V=S[0], R=id=>document.getElementById(id); let ort="halle", wahl=S.length-1, anim=null;
+  const de=(z,n=2)=>Number(z).toLocaleString("de-DE",{maximumFractionDigits:n}), pz=z=>Math.round(z*100)+" %";
+  const name=s=>s.stufe==="vorher"?"Vorher":"Stufe "+s.stufe;
+  const spaeter=i=>S.slice(i+1).some(s=>s.im_spiel);
+  const el=(p,n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e;};
+  const leer=(id,H)=>{const v=R(id); v.textContent=""; const W=Math.round(Math.min(720,Math.max(300,v.clientWidth||640))); v.setAttribute("viewBox",`0 0 ${W} ${H}`); v.W=W; return v;};
+  S.forEach((s,i)=>{ const st=s.stufe==="vorher"?(spaeter(0)?"alter Stand":"so fährt das Spiel heute"):(s.im_spiel?"im Spiel":"noch nicht im Spiel");
+    const b=neu("button",{type:"button"},neu("b",{textContent:name(s)}),neu("small",{textContent:s.stufe==="vorher"?"vor der Überarbeitung":s.titel}),neu("i",{className:s.im_spiel||(s.stufe==="vorher"&&!spaeter(0))?"ja":"",textContent:st}));
+    b.onclick=()=>{wahl=i;mal();}; R("tStufen").append(b); });
+  [["halle","Halle"],["boni","Boni-Platz"]].forEach(([k,n])=>{ const b=neu("button",{type:"button",textContent:n}); b.dataset.k=k; b.onclick=()=>{ort=k;mal();}; R("tOrt").append(b); });
+  const nie=S.every(s=>!s.im_spiel||s.stufe==="vorher");
+  R("tQuelle").innerHTML=`Daten: <a href="https://github.com/recurrentanalytics/Hockey/blob/${TV.quelle||"claude/inline-hockey-game-v0a0yo"}/docs/hockey/verlauf.json">docs/hockey/verlauf.json</a>, erzeugt ${new Date(TV.erzeugt).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} mit ${TV.werkzeug}. `+
+    (nie?"Die Stufen B bis E liegen noch auf Arbeitszweigen und sind noch nicht im Spiel. ":"")+
+    "Ehrlich: Die Zahlen zeigen, was sich am Modell geändert hat, nicht, wie es sich anfühlt; der Spieltest steht aus. Die KI nutzt die neuen Schüsse (Schlagschuss, Lupfer, Täuschung) noch kaum, deshalb misst die Balance sie wenig.";
+
+  function kurve(){ const sv=leer("tKurve",250), PW=sv.W/3, g=S[wahl].gefuehl[ort], v0=V.gefuehl[ort], sc=Math.min(24,(PW-16)/7.4), y0=196, L=46, tempi=Object.keys(g.wende), fs=PW<160?10:12;
+    if(anim) cancelAnimationFrame(anim); const laeufer=[];
+    tempi.forEach((t,k)=>{ const x0=k*PW, ox=x0+6;
+      el(sv,"text",{x:ox,y:22,"font-size":15,style:"fill:var(--ink);font-family:var(--f-pixel)"},`${t} m/s`);
+      el(sv,"line",{x1:x0,y1:y0,x2:x0+PW-8,y2:y0,stroke:"var(--rule)"});
+      for(const [w,farbe,strich,ist] of [[v0.wende[t],"var(--muted)","5 5",false],[g.wende[t],"var(--puck)","",true]]){ if(!w) continue;
+        const r=Math.max(2,w.radius_m*sc), y1=y0-L, d=`M${ox} ${y0} V${y1} A${r} ${r} 0 0 1 ${ox+2*r} ${y1} V${y0}`;
+        const pfad=el(sv,"path",{d,fill:"none",stroke:farbe,"stroke-width":ist?3:2,"stroke-dasharray":strich,"stroke-linecap":"round"});
+        const punkt=el(sv,"circle",{r:ist?6:4.5,fill:farbe}); laeufer.push({pfad,punkt,len:pfad.getTotalLength(),a:L,b:L+Math.PI*r,v:Number(t)*sc*.45,verlust:w.tempoverlust,s:0}); }
+      const a=v0.wende[t], b=g.wende[t];
+      el(sv,"text",{x:ox,y:y0+20,"font-size":fs},`r ${de(a.radius_m)} → ${de(b.radius_m)} m`);
+      el(sv,"text",{x:ox,y:y0+38,"font-size":fs,style:b.tempoverlust<a.tempoverlust?"fill:var(--ok)":""},`−${pz(a.tempoverlust)} → −${pz(b.tempoverlust)}`); });
+    R("tKurveText").textContent=`Radius (r) und Tempoverlust in der Wende (${ort==="halle"?"Halle":"Boni-Platz"}). `+(ort==="boni"?"Auf dem Boni-Platz endet das Tempo bei 5,7 m/s, deshalb keine 7er-Kurve.":"");
+    if(ruhig){ laeufer.forEach(l=>{const q=l.pfad.getPointAtLength(l.len*.5); l.punkt.setAttribute("cx",q.x); l.punkt.setAttribute("cy",q.y);}); return; }
+    let alt=performance.now(), pause=0;
+    const f=t=>{ const dt=Math.min(.05,(t-alt)/1000); alt=t;
+      if(pause>0) pause-=dt; else { let fertig=true;
+        for(const l of laeufer){ const tv=l.s<l.a?1:l.s<l.b?1-l.verlust*(l.s-l.a)/(l.b-l.a):1-l.verlust; l.s=Math.min(l.len,l.s+l.v*Math.max(.05,tv)*dt); if(l.s<l.len) fertig=false;
+          const q=l.pfad.getPointAtLength(l.s); l.punkt.setAttribute("cx",q.x); l.punkt.setAttribute("cy",q.y); }
+        if(fertig){ pause=.9; laeufer.forEach(l=>l.s=0); } }
+      anim=requestAnimationFrame(f); };
+    anim=requestAnimationFrame(f); }
+
+  function stopp(){ const sv=leer("tStopp",250), max=Math.max(...S.map(s=>s.gefuehl[ort].ausrollen_m),...S.map(s=>s.gefuehl[ort].stopp_m)), X0=84, X1=sv.W-60, sx=m=>X0+m/max*(X1-X0);
+    S.forEach((s,i)=>{ const y=20+i*44, g=s.gefuehl[ort], an=i===wahl;
+      el(sv,"text",{x:0,y:y+16,"font-size":13,style:an?"fill:var(--ink);font-weight:600":""},name(s));
+      el(sv,"rect",{x:X0,y,width:sx(g.ausrollen_m)-X0,height:12,rx:2,fill:"var(--ice)",opacity:an?1:.45});
+      el(sv,"rect",{x:X0,y:y+15,width:sx(g.stopp_m)-X0,height:12,rx:2,fill:"var(--puck)",opacity:an?1:.45});
+      el(sv,"text",{x:sx(g.ausrollen_m)+5,y:y+10,"font-size":11},de(g.ausrollen_m)+" m");
+      el(sv,"text",{x:sx(g.stopp_m)+5,y:y+25,"font-size":11},de(g.stopp_m)+" m"); }); }
+
+  function tore(){ const sv=leer("tTore",300), X0=40, X1=sv.W-70, Y0=260, Y1=20, max=8, sx=i=>X0+i*(X1-X0)/(S.length-1), sy=z=>Y0-z/max*(Y0-Y1);
+    for(let z=0;z<=max;z+=2){ el(sv,"line",{x1:X0,x2:X1,y1:sy(z),y2:sy(z),stroke:"var(--rule)"}); el(sv,"text",{x:X0-8,y:sy(z)+4,"font-size":11,"text-anchor":"end"},z); }
+    el(sv,"rect",{x:sx(wahl)-14,y:Y1,width:28,height:Y0-Y1,fill:"var(--puck)",opacity:.08});
+    el(sv,"line",{x1:X0,x2:X1,y1:sy(6),y2:sy(6),stroke:"var(--thaw)","stroke-dasharray":"4 4"}); el(sv,"text",{x:X0+6,y:sy(6)-6,"font-size":11,style:"fill:var(--thaw)"},"Ziel Halle ≈ 6");
+    for(const [o,farbe] of [["halle","var(--puck)"],["boni","var(--ice)"]]){ const P=S.map((s,i)=>[sx(i),sy(s.balance[o].toreJeSpiel),s.balance[o].toreSE]);
+      el(sv,"polyline",{points:P.map(p=>p[0]+","+p[1]).join(" "),fill:"none",stroke:farbe,"stroke-width":o===ort?3:1.5,opacity:o===ort?1:.6});
+      P.forEach(([x,y,se],i)=>{ const z=S[i].balance[o].toreJeSpiel; el(sv,"line",{x1:x,x2:x,y1:sy(z-se),y2:sy(z+se),stroke:farbe,opacity:.7}); el(sv,"circle",{cx:x,cy:y,r:i===wahl?5:3.5,fill:farbe});
+        if(i===wahl) el(sv,"text",{x:x+8,y:y+(o==="halle"?-8:16),"font-size":12,style:`fill:${farbe}`},de(z)); });
+      el(sv,"text",{x:X1+4,y:P.at(-1)[1]+4,"font-size":11,style:`fill:${farbe}`},o==="halle"?"Halle":"Boni"); }
+    S.forEach((s,i)=>el(sv,"text",{x:sx(i),y:Y0+18,"font-size":11,"text-anchor":"middle",style:i===wahl?"fill:var(--ink)":""},s.stufe==="vorher"?"vorher":s.stufe)); }
+
+  function weite(){ const sv=leer("tWeite",250), N=S[wahl].balance[ort].nachEntfernung, max=Math.max(...N.map(n=>n.schuesse)), X0=6, Y0=200, Y1=24, bw=Math.min(90,(sv.W-12)/4-16), sy=z=>Y0-z/max*(Y0-Y1);
+    const b=S[wahl].balance[ort]; R("tWeiteText").textContent=`${name(S[wahl])}, ${ort==="halle"?"Halle":"Boni-Platz"}: ${de(b.torschuesseJeSpiel,1)} Torschüsse je Spiel, Trefferquote ${pz(b.trefferquote)}, Torhüter hält ${pz(b.paraden)}.`;
+    N.forEach((n,i)=>{ const x=X0+i*((sv.W-12)/4)+((sv.W-12)/4-bw)/2;
+      el(sv,"rect",{x,y:sy(n.schuesse),width:bw,height:Y0-sy(n.schuesse),fill:"var(--ice)",opacity:.5,rx:2});
+      el(sv,"rect",{x,y:sy(n.tore),width:bw,height:Math.max(n.tore?2:0,Y0-sy(n.tore)),fill:"var(--puck)",rx:2});
+      el(sv,"text",{x:x+bw/2,y:sy(n.schuesse)-6,"font-size":11,"text-anchor":"middle"},`${n.tore}/${n.schuesse}`);
+      el(sv,"text",{x:x+bw/2,y:Y0+16,"font-size":12,"text-anchor":"middle",style:"fill:var(--ink)"},n.bereich.replace("-+ m"," m +").replace("14 m +","ab 14 m"));
+      el(sv,"text",{x:x+bw/2,y:Y0+32,"font-size":12,"text-anchor":"middle",style:"fill:var(--puck)"},pz(n.quote)); }); }
+
+  function wetter(){ const sv=leer("tWetter",250), W=S[wahl].wetter, WV=V.wetter; if(!W||!WV){ el(sv,"text",{x:0,y:20},"Keine Wetter-Messung für diesen Stand."); return; }
+    const K=Object.keys(W), max=Math.max(...K.map(k=>Math.max(W[k].bremswegM,WV[k]?.bremswegM||0))), X0=66, X1=sv.W-130, sx=m=>X0+m/max*(X1-X0), nm={trocken:"trocken",regen:"Regen",schnee:"Schnee",glaette:"Glätte",hitze:"Hitze",wind:"Wind"};
+    K.forEach((k,i)=>{ const y=14+i*38;
+      el(sv,"text",{x:0,y:y+14,"font-size":13,style:"fill:var(--ink)"},nm[k]||k);
+      el(sv,"rect",{x:X0,y,width:sx(WV[k].bremswegM)-X0,height:10,rx:2,fill:"var(--muted)",opacity:.5});
+      el(sv,"rect",{x:X0,y:y+13,width:sx(W[k].bremswegM)-X0,height:10,rx:2,fill:"var(--puck)"});
+      el(sv,"text",{x:sx(Math.max(W[k].bremswegM,WV[k].bremswegM))+5,y:y+18,"font-size":11},de(W[k].bremswegM)+" m");
+      el(sv,"text",{x:sv.W-2,y:y+18,"font-size":11,"text-anchor":"end"},`${WV[k].stuerzeVon200}→${W[k].stuerzeVon200}`); }); }
+
+  function werte(){ const a=V.werte[ort].SKATE, b=S[wahl].werte[ort].SKATE, K=[...new Set([...Object.keys(a),...Object.keys(b)])];
+    const t=neu("table"); t.innerHTML=`<thead><tr><th>Wert</th><th>vorher</th><th>${name(S[wahl])}</th></tr></thead>`; const tb=neu("tbody");
+    for(const k of K){ const x=a[k], y=b[k], anders=x!==y; const tr=neu("tr",{className:anders?"anders":"gleich"});
+      const td=neu("td",{textContent:k}); if(x===undefined) td.append(neu("em",{textContent:"neu"})); tr.append(td,neu("td",{textContent:x===undefined?"–":de(x,3)}),neu("td",{textContent:y===undefined?"–":de(y,3)})); tb.append(tr); }
+    t.append(tb); const box=R("tWerte"); box.textContent=""; box.append(t); }
+
+  function mal(){ R("tStufen").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===wahl)));
+    R("tOrt").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===ort)));
+    const s=S[wahl]; R("tNotiz").innerHTML=""; R("tNotiz").append(neu("b",{textContent:name(s)+": "}),document.createTextNode(s.notiz+" "),neu("span",{className:"quelle",textContent:`Commit ${s.commit}, ${new Date(s.datum).toLocaleString("de-DE",{timeZone:"Europe/Berlin",dateStyle:"short",timeStyle:"short"})}`}));
+    kurve(); stopp(); tore(); weite(); wetter(); werte(); }
+  mal(); let wAlt=0; new ResizeObserver(e=>{ const w=Math.round(e[0].contentRect.width); if(w&&Math.abs(w-wAlt)>20){ wAlt=w; requestAnimationFrame(mal); } }).observe(box);
+}
 /* ---------- heart puck: shoot it into the next chapter ---------- */
 let klirrAC=null;
 function klirr(){ try{ klirrAC=klirrAC||new (window.AudioContext||window.webkitAudioContext)(); const ac=klirrAC, n=ac.sampleRate*.35, buf=ac.createBuffer(1,n,ac.sampleRate), d=buf.getChannelData(0);
@@ -1151,10 +1283,10 @@ const tauen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e
 document.querySelectorAll(".taut").forEach(s=>ruhig?s.classList.remove("kalt"):tauen.observe(s));
 
 /* ---------- start ---------- */
-Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null),lade("daten/technik.json").catch(()=>null),lade("daten/videos.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,ben,tk,vd])=>{
+Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null),lade("daten/technik.json").catch(()=>null),lade("daten/videos.json").catch(()=>null),lade("daten/hockey-verlauf.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,ben,tk,vd,tv])=>{
   BEN=ben;
   T=ch.themen; C=ch.commits.map(([h,t,th,stand,wer,s])=>({h,t,th,stand,wer,s})).sort((a,b)=>a.t-b.t); G=ga; sel=C.at(-1);
-  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk); filme(vd); ticker(); anfang(ar); streifen(sh); reiter(); kapitelfuss(); route();
+  SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk); tuning(tv); filme(vd); ticker(); anfang(ar); streifen(sh); reiter(); kapitelfuss(); route();
   document.getElementById("stand").textContent=`Stand der Daten: ${new Date(ch.erzeugt).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · Spiel-Commit ${ch.spielstand}`;
   addEventListener("resize",()=>{ clearTimeout(parade.t); parade.t=setTimeout(parade,200); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",zeichne);

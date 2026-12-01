@@ -60,6 +60,19 @@ for (const t of ['tauwetter', 'bonny', 'bonny-jubel', 'bonny_jubel']) { // Logo 
 fs.mkdirSync(path.join(HIER, 'technik'), { recursive: true });
 fs.writeFileSync(path.join(HIER, 'technik/surface.js'), zeige('src/game/surface.js'));
 
+// ---- Hockey-Überarbeitung: Messverlauf aller Stufen (docs/hockey/verlauf.json). Liegt er noch nicht im Hauptzweig,
+// bleibt die zuletzt übernommene Datei stehen. Je Stufe: ist ihr Commit schon im Hauptzweig (im Spiel)?
+try {
+  const tv = JSON.parse(zeige('docs/hockey/verlauf.json'));
+  tv.quelle = ZWEIG;
+  fs.writeFileSync(path.join(HIER, 'daten/hockey-verlauf.json'), JSON.stringify(tv));
+} catch { /* noch nicht im Hauptzweig */ }
+try {
+  const f = path.join(HIER, 'daten/hockey-verlauf.json'), tv = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const s of tv.stufen) { try { git('merge-base', '--is-ancestor', s.commit, ref); s.im_spiel = true; } catch { s.im_spiel = false; } }
+  fs.writeFileSync(f, JSON.stringify(tv));
+} catch { /* keine Datei */ }
+
 // ---- Roadmap und Entscheidungen: die Texte aus dem Spiel-Repo, unverändert
 fs.writeFileSync(path.join(HIER, 'daten/roadmap.md'), zeige('docs/ROADMAP.md'));
 fs.writeFileSync(path.join(HIER, 'daten/entscheidungen.md'), zeige('docs/bibel/ENTSCHEIDUNGEN.md'));

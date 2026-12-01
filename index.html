@@ -485,6 +485,21 @@ dialog::backdrop{background:rgba(5,8,14,.72);backdrop-filter:blur(4px)}
 footer{padding-block:40px 56px}
 footer .inner{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font:12px var(--f-mono);color:var(--nachtmuted)}
 footer a{color:var(--nachtink)}
+/* Kurswechsel Godot */
+.godotzahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.godotzahlen div{border-left:3px solid var(--thaw);padding:4px 0 4px 14px}
+.godotzahlen b{display:block;font-size:30px;line-height:1.1}
+.godotzahlen span{font-size:14px;opacity:.8}
+.godotbilder{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.godotbilder figure{margin:0}
+.godotbilder img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+.godotbilder figcaption{font-size:14px;margin-top:6px;opacity:.9}
+.godotbilder figcaption b{margin-right:6px}
+.godotspalten{display:grid;grid-template-columns:3fr 2fr;gap:34px;margin-top:30px}
+.godotspalten ul,.godotspalten ol{padding-left:20px;margin:10px 0 0}
+.godotspalten li{margin-bottom:9px}
+.godotnotiz{font-size:14px;opacity:.75;margin-top:18px}
+@media (max-width:720px){.godotspalten{grid-template-columns:1fr}.godotzahlen{grid-template-columns:1fr}.godotbilder{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -493,7 +508,7 @@ footer a{color:var(--nachtink)}
   <a class="marke" href="#start"><i aria-hidden="true"></i><span><span class="lang">Tauwetter-</span>Werkstatt</span></a>
   <button class="menue" type="button" id="navmenue" aria-expanded="false" aria-controls="navlinks">Kapitel ▾</button>
   <div class="links" id="navlinks">
-    <a class="k" href="#anfang" hidden>Wie alles anfing</a><a class="k" href="#hintergrund">Hintergrund</a><a class="k" href="#bilderbogen">Bilder</a><a class="k" href="#chronik">Chronik</a><a class="k" href="#galerie">Galerie</a><a class="k" href="#plan">Plan</a><a class="k" href="#technik">Technik</a><a class="k" href="#werkstatt">Wie wir bauen</a>
+    <a class="k" href="#anfang" hidden>Wie alles anfing</a><a class="k" href="#godot">Godot</a><a class="k" href="#hintergrund">Hintergrund</a><a class="k" href="#bilderbogen">Bilder</a><a class="k" href="#chronik">Chronik</a><a class="k" href="#galerie">Galerie</a><a class="k" href="#plan">Plan</a><a class="k" href="#technik">Technik</a><a class="k" href="#werkstatt">Wie wir bauen</a>
   </div>
   <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html?ohneanflug">Spielen ▸</a>
 </div><div class="taumeter" id="taumeter" aria-hidden="true"></div></nav>
@@ -503,7 +518,7 @@ footer a{color:var(--nachtink)}
   <svg class="herz" viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H520 l18 0 l10 -22 l14 46 l12 -40 l10 16 H900 l18 0 l10 -22 l14 46 l12 -40 l10 16 H1600"/></svg>
   <div class="inner">
     <div class="tafel">
-      <div class="eyebrow">Werkstattbuch eines Browserspiels · Hannover-List</div>
+      <div class="eyebrow">Werkstattbuch eines Spiels · Hannover-List</div>
       <img class="logo" src="bilder/titel-tauwetter.png" alt="Tauwetter">
       <p class="lead">Hannover ist grau, eisig kalt, und vom Himmel fällt Papier. Doch auf einem kleinen Platz pocht unter dem Papier etwas, rot und warm wie ein Herz: ein Puck. Ein Kind findet ihn und bringt damit das Leben zurück. <b>Tauwetter – Das Hockeyherz von Hannover</b> ist ein Inlinehockey-Abenteuer am echten Bonifatiusplatz. Hier siehst du, wie es entsteht.</p>
       <div class="reihe">
@@ -521,6 +536,42 @@ footer a{color:var(--nachtink)}
 <section class="gutter nacht" id="ueberblick" aria-label="Überblick"><div class="inner"><div class="anfang startgeschichte" id="startAnfang" hidden></div><a class="filmstreifen" id="streifen" href="#bilderbogen" aria-label="Bilder aus dem Spiel ansehen" hidden></a><div class="eyebrow kapitelkopf">Kapitel</div><div class="kacheln" id="kacheln"></div><div class="ticker" id="ticker" aria-live="polite" hidden></div></div></section>
 
 <section class="band gutter" id="anfang" hidden><div class="inner"><div class="anfang" id="anfangInhalt"></div></div></section>
+
+<section class="band gutter nacht" id="godot"><div class="inner">
+  <div class="kopf"><div class="eyebrow">Kurswechsel · 1. Dezember 2026</div><h2>Tauwetter zieht nach Godot um</h2>
+    <p>Bis Ende November lief Tauwetter im Browser. Seit dem 1. Dezember wird das Spiel in der Spiel-Engine Godot 4.7 gebaut. Das Browserspiel ist eingefroren: Es bekommt nur noch Fehlerbehebungen und dient als Vorlage, an der sich die Godot-Fassung messen lassen muss.</p></div>
+  <div class="godotzahlen">
+    <div><b>220</b><span>Commits am ersten Tag in Godot</span></div>
+    <div><b>≈ 90 %</b><span>des Browserspiels schon übertragen</span></div>
+    <div><b>1</b><span>Ziel zuerst: ein Prolog, der richtig sitzt</span></div>
+  </div>
+  <div class="godotbilder">
+    <figure><img src="medien/godot/strasse.jpg" alt="Godot: ein Kind in grüner Mütze auf einer grauen Straße, Papier weht durch die Luft" loading="lazy"><figcaption><b>Im Fluch</b> Grau, gleichförmig, eisig. Statt Schnee fällt Papier.</figcaption></figure>
+    <figure><img src="medien/godot/sturm.jpg" alt="Godot: das Kind im Papiersturm, um es herum ein Schein in Rot" loading="lazy"><figcaption><b>Der Papiersturm</b> Draußen ist niemand mehr, nur das Kind und der rote Puck.</figcaption></figure>
+    <figure><img src="medien/godot/tauen.jpg" alt="Godot: das Kind auf dem Boni, um den roten Puck taut ein Kreis" loading="lazy"><figcaption><b>Tauen auf dem Boni</b> Wo das Herz taut, kommt Farbe zurück.</figcaption></figure>
+    <figure><img src="medien/godot/daemmerung.jpg" alt="Godot: in der Dämmerung leuchten Fenster warm, das Kind trägt den Puck als Licht" loading="lazy"><figcaption><b>Heimweg</b> Die ersten Fenster leuchten, der Puck wärmt.</figcaption></figure>
+  </div>
+  <p class="quelle">Bilder aus der Godot-Fassung, Stand 1. Dezember 2026. Stadtmodell LoD2, ALKIS: GeoBasis-DE / LGLN, CC BY 4.0. Straßen, Bäume: OpenStreetMap-Mitwirkende, ODbL.</p>
+  <div class="godotspalten">
+    <div><h3>Was beschlossen ist</h3><ul>
+      <li><b>Godot statt Browser.</b> Der Prolog wird in Godot fertig, alle weiteren Kapitel entstehen nur noch dort.</li>
+      <li><b>Offene Daten statt Google.</b> Die Stadt kommt aus dem amtlichen 3D-Modell, dem Kataster und OpenStreetMap.</li>
+      <li><b>Windows, Mac und Android.</b> Auf Handy und Tablet im Querformat. Kein iPhone, keine Konsole.</li>
+      <li><b>Kein Kampf Gut gegen Böse.</b> Das Graue ist nicht böse, sondern allein. Befreien heißt mitspielen lassen, nicht zerstören.</li>
+      <li><b>Der Prolog wird dichter.</b> Eine neue Station „Erkunden“ mit kleinen Begegnungen im Viertel. Ein Papierflieger leitet in den Sturm über.</li>
+      <li><b>Stümpfe statt Bäume im Fluch.</b> Wo sonst Bäume stehen, bleiben im Grau nur Stümpfe.</li>
+      <li><b>Das eigene Haus schimmert in Weißgold.</b> Rot bleibt allein dem Herzen.</li>
+      <li><b>Jugendliche bleiben bunt wie Kinder.</b> Grau sind im Fluch nur die Erwachsenen.</li>
+    </ul></div>
+    <div><h3>Wie es weitergeht</h3><ol>
+      <li><b>Spielerunde.</b> Der Prolog wird durchgespielt und mit einem Bewertungsbogen abgenommen.</li>
+      <li><b>Leistung.</b> Messen auf echten Geräten, auch auf einem Windows-PC.</li>
+      <li><b>Android.</b> Eine erste Test-App, gemessen auf dem Handy.</li>
+      <li><b>Trailer.</b> Mit ihm wird auch der Godot-Code öffentlich. Bis dahin bleibt er privat.</li>
+    </ol>
+    <p class="godotnotiz">Die Abschnitte darunter (Bilder, Chronik, Galerie, Plan, Technik) zeigen noch die Browser-Fassung bis Ende November.</p></div>
+  </div>
+</div></section>
 
 <section class="band gutter" id="hintergrund"><div class="inner">
   <div class="kopfzeile">

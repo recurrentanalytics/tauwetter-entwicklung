@@ -17,9 +17,9 @@ const AUS = ausIdx >= 0 ? args[ausIdx + 1] : path.join(path.dirname(new URL(impo
 const WURZEL = path.join(os.homedir(), ".claude", "projects");
 const PASST = /hockey|tauwetter|godot/i;
 // Commits für die Schätzung der Zeit vor dem ersten Transkript (Cloud-Sitzung ohne Messdaten):
-// Spiel-Repo als eigener Spiegel (fasst die Arbeitskopien nicht an), Godot-Repo nur lesend.
+// Spiel-Repo als eigener Spiegel (fasst die Arbeitskopien nicht an), Godot-Repos nur lesend (nur Zeitstempel, privat bleibt privat).
 const SPIEGEL = path.join(os.homedir(), "Library", "Caches", "tauwetter-fussabdruck", "hockey.git");
-const GODOT = path.join(os.homedir(), "tauwetter-godot-playground");
+const GODOT = ["tauwetter-godot-playground", "tauwetter-godot"].map(n => path.join(os.homedir(), n));
 
 // Annahmen (Spanne und beste Schätzung), siehe Methode
 const ANNAHMEN = {
@@ -90,7 +90,7 @@ const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 64 <
 if (!fs.existsSync(SPIEGEL)) { fs.mkdirSync(path.dirname(SPIEGEL), { recursive: true }); git("clone", "-q", "--mirror", "https://github.com/recurrentanalytics/Hockey.git", SPIEGEL); }
 else git("-C", SPIEGEL, "fetch", "-q", "--prune");
 const commits = new Map();
-for (const repo of [SPIEGEL, GODOT]) {
+for (const repo of [SPIEGEL, ...GODOT]) {
   if (!fs.existsSync(repo)) continue;
   for (const z of git("-C", repo, "log", "--all", "--format=%H %at").trim().split("\n")) { const [h, t] = z.split(" "); if (h) commits.set(h, +t * 1000); }
 }

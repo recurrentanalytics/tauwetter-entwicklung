@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T22:30:17.869Z",
+ "stand": "2026-12-01T22:39:39.085Z",
  "hinweis": "Schätzung mit Spannen. Nur Tagessummen aus den lokalen Claude-Code-Transkripten; Arbeit vor dem 27.11.2026 lief in der claude.ai-Cloud und fehlt.",
  "annahmen": {
   "gewichte": {
@@ -134,31 +134,31 @@
   },
   {
    "tag": "2026-12-01",
-   "aequivalente": 40594413,
+   "aequivalente": 41663649,
    "modelle": {
     "opus": {
-     "anfragen": 3500,
-     "eingabe": 8002,
-     "cache_schreiben": 10357728,
-     "cache_lesen": 1418570818,
-     "ausgabe": 3243724,
-     "aequivalente": 34206173
+     "anfragen": 3572,
+     "eingabe": 8156,
+     "cache_schreiben": 10538492,
+     "cache_lesen": 1454825895,
+     "ausgabe": 3322385,
+     "aequivalente": 35055157
     },
     "sonnet": {
-     "anfragen": 1667,
-     "eingabe": 3530,
-     "cache_schreiben": 5782077,
-     "cache_lesen": 429362360,
-     "ausgabe": 2148368,
-     "aequivalente": 6090920
+     "anfragen": 1693,
+     "eingabe": 3596,
+     "cache_schreiben": 5821523,
+     "cache_lesen": 436813107,
+     "ausgabe": 2162880,
+     "aequivalente": 6177621
     },
     "fable": {
-     "anfragen": 19,
-     "eingabe": 40,
-     "cache_schreiben": 239461,
-     "cache_lesen": 2138054,
-     "ausgabe": 45829,
-     "aequivalente": 296927
+     "anfragen": 30,
+     "eingabe": 62,
+     "cache_schreiben": 386796,
+     "cache_lesen": 3189586,
+     "ausgabe": 54736,
+     "aequivalente": 430478
     },
     "haiku": {
      "anfragen": 3,
@@ -175,19 +175,19 @@
   "hinweis": "geschätzt aus der Zahl der Commits, Cloud-Sitzung ohne Messdaten",
   "bis": "2026-11-27T10:08:05.121Z",
   "commits": 81,
-  "commits_gemessen": 349,
-  "aequivalente_je_commit": 363034,
+  "commits_gemessen": 569,
+  "aequivalente_je_commit": 224549,
   "spanne_doppelt": true,
   "tage": [
    {
     "tag": "2026-11-26",
     "commits": 43,
-    "aequivalente": 15610471
+    "aequivalente": 9655591
    },
    {
     "tag": "2026-11-27",
     "commits": 38,
-    "aequivalente": 13795300
+    "aequivalente": 8532848
    }
   ]
  }

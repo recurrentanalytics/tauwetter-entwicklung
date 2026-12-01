@@ -144,6 +144,15 @@ body.kapitelansicht main section.band{padding-block:44px 56px}
 .tnotiz{margin-top:12px;font-size:15px;color:var(--ink)}
 .tnotiz b{font-family:var(--f-pixel)}
 .ttabelle{overflow-x:auto}
+.tlabor{margin-top:18px}
+.tlabor-innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;margin-top:8px}
+@media (max-width:900px){.tlabor-innen{grid-template-columns:minmax(0,1fr)}.tregler{order:2}}
+.tregler label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:0 0 10px;font-size:13px;color:var(--ink)}
+.tregler label small{grid-column:1/-1;color:var(--muted);font-size:12px}
+.tregler input{grid-column:1/-1;width:100%;accent-color:var(--puck)}
+.tregler output{font:500 13px var(--f-mono)}
+.tregler label.geaendert output{color:var(--puck)}
+.ttabelle td.besser{color:var(--ok)}.ttabelle td.schlechter{color:var(--thaw)}
 .ttabelle table{border-collapse:collapse;width:100%;font:13px var(--f-mono)}
 .ttabelle th,.ttabelle td{padding:4px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 .ttabelle th:first-child,.ttabelle td:first-child{text-align:left}
@@ -575,6 +584,15 @@ footer a{color:var(--nachtink)}
       <div class="karte diagramm"><h3>Bremsweg bei jedem Wetter</h3><p>Grau vorher, rot die gewählte Stufe. Die Zahl rechts: Stürze in 200 Versuchen.</p><svg id="tWetter" viewBox="0 0 640 250" role="img" aria-label="Bremsweg je Wetter"></svg></div>
       <div class="karte diagramm"><h3>Die Stellschrauben</h3><p>Die Fahrwerte (SKATE) im Vergleich. Geänderte Werte sind hervorgehoben, neue markiert.</p><div class="ttabelle" id="tWerte"></div></div>
     </div>
+    <div class="karte diagramm tlabor" id="tLabor">
+      <div class="tkopf"><div><h3>Selbst messen, mit dem echten Code des Spiels</h3>
+        <p>Schieb an den Fahrwerten: Die Seite misst sofort nach, mit genau dem Code, mit dem das Spiel fährt. Grau gestrichelt das Spiel, rot deine Werte. Am Spiel ändert das nichts.</p></div>
+        <div class="chips" id="tCode" role="group" aria-label="Code-Stand"></div></div>
+      <div class="tlabor-innen"><div class="tregler" id="tRegler"><p>Lade den Code des Spiels …</p></div>
+        <div><svg id="tLaborKurve" viewBox="0 0 660 250" role="img" aria-label="Kurven mit deinen Werten"></svg><div class="ttabelle" id="tLaborWerte"></div>
+          <div class="reihe" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="knopf" type="button" id="tLaborNeu">Zurücksetzen</button><button class="knopf" type="button" id="tLaborKopie">Werte kopieren</button></div></div></div>
+      <p class="quelle" id="tLaborQuelle"></p>
+    </div>
     <p class="quelle" id="tQuelle"></p>
   </div>
 
@@ -751,7 +769,50 @@ function tuning(TV){
   function mal(){ R("tStufen").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===wahl)));
     R("tOrt").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===ort)));
     const s=S[wahl]; R("tNotiz").innerHTML=""; R("tNotiz").append(neu("b",{textContent:name(s)+": "}),document.createTextNode(s.notiz+" "),neu("span",{className:"quelle",textContent:`Commit ${s.commit}, ${new Date(s.datum).toLocaleString("de-DE",{timeZone:"Europe/Berlin",dateStyle:"short",timeStyle:"short"})}`}));
-    kurve(); stopp(); tore(); weite(); wetter(); werte(); }
+    kurve(); stopp(); tore(); weite(); wetter(); werte(); if(typeof L!=="undefined"&&L.werte){ if(L.ort!==ort) laborStart(); else laborZeigen(); } }
+
+  /* live lab: the game's own measuring code (spielcode/, copied by werkzeug/aktualisieren.mjs) with sliders */
+  const REG=[["accel",4,30,.5,"Antritt","m/s², wie stark die Figur anschiebt"],["maxSpeed",3,12,.1,"Höchsttempo","m/s"],["glideDrag",0,3,.05,"Gleiten mit Stick","1/s, Bremsung beim Fahren"],
+    ["brakeDrag",0,8,.1,"Ausrollen ohne Stick","1/s, je höher, desto kürzer"],["grip",0,15,.1,"Seitenhaftung","1/s, wie schnell seitliches Rutschen stirbt"],
+    ["kurveLangsam",.5,15,.1,"Drehen langsam","rad/s im Stand: höher ist enger"],["kurveSchnell",.5,15,.1,"Drehen schnell","rad/s bei Höchsttempo"],
+    ["kurvenVerlust",0,.5,.01,"Kurvenverlust","Anteil Tempo je Radiant Kurve"],["stopp",2,40,.5,"Hockey-Stopp","m/s², Bremskraft quer gestellt"],["uebersetzen",0,6,.1,"Übersetzen","m/s² Schub in der gehaltenen Kurve"]];
+  const L={code:"jetzt",mod:{},werte:null,basis:null,ort:null};
+  const stufeVon=c=>c==="vorher"?S[0]:S.at(-1);
+  async function laden(c){ if(!L.mod[c]){ const u=`./spielcode/${c}/src/`; const [cfg,sk,dg]=await Promise.all([import(u+"config.js"),import(u+"world/skater.js"),import(u+"diag/hockeygefuehl.js")]); L.mod[c]={cfg,sk,miss:dg.miss,anfang:{...cfg.SKATE}}; } return L.mod[c]; }
+  const spielwerte=c=>({...L.mod[c].anfang,...stufeVon(c).werte[L.ort].SKATE});
+  function messen(c,w){ const m=L.mod[c], alt={...m.cfg.SKATE}; Object.assign(m.cfg.SKATE,w);
+    try{ return m.miss({Skater:m.sk.Skater,SKATE:m.cfg.SKATE,RINK:m.cfg.RINK}); } finally { for(const k of Object.keys(m.cfg.SKATE)) if(!(k in alt)) delete m.cfg.SKATE[k]; Object.assign(m.cfg.SKATE,alt); } }
+  function laborZeigen(){ const c=L.code, m=messen(c,L.werte), b=L.basis;
+    const sv=leer("tLaborKurve",250), tempi=[...new Set([...Object.keys(b.wende),...Object.keys(m.wende)])], PW=sv.W/Math.max(3,tempi.length), sc=Math.min(24,(PW-16)/7.4), y0=196, Lg=46, fs=PW<160?10:12;
+    tempi.forEach((t,k)=>{ const ox=k*PW+6;
+      el(sv,"text",{x:ox,y:22,"font-size":15,style:"fill:var(--ink);font-family:var(--f-pixel)"},`${t} m/s`); el(sv,"line",{x1:k*PW,y1:y0,x2:k*PW+PW-8,y2:y0,stroke:"var(--rule)"});
+      for(const [w,farbe,strich,ist] of [[b.wende[t],"var(--muted)","5 5",false],[m.wende[t],"var(--puck)","",true]]){ if(!w||!isFinite(w.radius_m)) continue; const rr=Math.max(2,Math.min(w.radius_m,8)*sc);
+        el(sv,"path",{d:`M${ox} ${y0} V${y0-Lg} A${rr} ${rr} 0 0 1 ${ox+2*rr} ${y0-Lg} V${y0}`,fill:"none",stroke:farbe,"stroke-width":ist?3:2,"stroke-dasharray":strich}); }
+      if(m.wende[t]) el(sv,"text",{x:ox,y:y0+20,"font-size":fs},`r ${de(m.wende[t].radius_m)} m, −${pz(m.wende[t].tempoverlust)}`); else el(sv,"text",{x:ox,y:y0+20,"font-size":fs},"zu langsam"); });
+    const zeilen=[["Antritt bis 90 %","antritt_s","s",-1],["Ausrollen","ausrollen_m","m",0],["Stopp","stopp_m","m",-1],...tempi.map(t=>[`Kurve ${t} m/s: Radius`,"w"+t,"m",0])];
+    const wert=(x,k)=>k[0]==="w"?x.wende[k.slice(1)]?.radius_m:x[k];
+    const t=neu("table"); t.innerHTML=`<thead><tr><th>Messung</th><th>Spiel</th><th>deine Werte</th></tr></thead>`; const tb=neu("tbody");
+    for(const [n,k,e,gut] of zeilen){ const a=wert(b,k), z=wert(m,k), anders=a!==z; const td=neu("td",{textContent:z==null?"–":`${de(z)} ${e}`});
+      if(anders&&gut&&a!=null&&z!=null) td.className=(z-a)*gut>0?"besser":"schlechter";
+      const tr=neu("tr",{className:anders?"anders":"gleich"}); tr.append(neu("td",{textContent:n}),neu("td",{textContent:a==null?"–":`${de(a)} ${e}`}),td); tb.append(tr); }
+    t.append(tb); const box=R("tLaborWerte"); box.textContent=""; box.append(t); }
+  function regler(){ const box=R("tRegler"); box.textContent=""; const sw=spielwerte(L.code);
+    for(const [k,min,max,step,n,hilfe] of REG){ if(!(k in sw)) continue; const out=neu("output",{textContent:de(L.werte[k],3)});
+      const inp=neu("input",{type:"range",min,max,step,value:L.werte[k],"aria-label":n}); const lab=neu("label",{},neu("span",{textContent:n}),out,inp,neu("small",{textContent:hilfe}));
+      const markier=()=>lab.classList.toggle("geaendert",L.werte[k]!==sw[k]); markier();
+      inp.oninput=()=>{ L.werte[k]=Number(inp.value); out.textContent=de(L.werte[k],3); markier(); laborZeigen(); }; box.append(lab); } }
+  async function laborStart(){ try{ const st=await fetch("spielcode/stand.json").then(r=>r.ok?r.json():null);
+      if(!st) throw new Error("kein Spielcode");
+      await laden(L.code); L.ort=ort; L.werte=spielwerte(L.code); L.basis=messen(L.code,L.werte); regler(); laborZeigen();
+      R("tCode").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===L.code)));
+      const s=stufeVon(L.code), info=st[L.code];
+      R("tLaborQuelle").innerHTML=`Code-Stand ${L.code==="vorher"?"vor der Überarbeitung":name(s)} (Commit ${info?.commit||s.commit}, ${info?.dateien||"?"} Dateien aus dem Spiel-Repo, darunter <a href="https://github.com/recurrentanalytics/Hockey/blob/${s.commit}/src/diag/hockeygefuehl.js">src/diag/hockeygefuehl.js</a> und <a href="https://github.com/recurrentanalytics/Hockey/blob/${s.commit}/src/world/skater.js">src/world/skater.js</a>), ${ort==="halle"?"Werte der Halle":"Werte des Boni-Platzes"}. Gemessen wird ohne Bild, auf freier Fläche, mit festem Zufall.`;
+    } catch(e){ R("tRegler").textContent="Das Labor konnte den Code des Spiels nicht laden."; } }
+  [["vorher","Code vorher"],["jetzt","Code jetzt"]].forEach(([k,n])=>{ const b=neu("button",{type:"button",textContent:n}); b.dataset.k=k; b.onclick=()=>{L.code=k;laborStart();}; R("tCode").append(b); });
+  R("tLaborNeu").onclick=()=>{ if(L.werte) laborStart(); };
+  R("tLaborKopie").onclick=async e=>{ if(!L.werte) return; const sw=spielwerte(L.code), diff=Object.fromEntries(Object.entries(L.werte).filter(([k,v])=>sw[k]!==v));
+    const text=JSON.stringify({ort:L.ort,code:stufeVon(L.code).commit,SKATE:diff},null,1), b=e.currentTarget; try{ await navigator.clipboard.writeText(text); b.textContent="Kopiert ✓"; }catch{ b.textContent="Kopieren ging nicht"; } setTimeout(()=>b.textContent="Werte kopieren",2000); };
+  let laborAn=false; new IntersectionObserver(e=>{ if(e[0].isIntersecting&&!laborAn){ laborAn=true; laborStart(); } }).observe(R("tLabor"));
   mal(); let wAlt=0; new ResizeObserver(e=>{ const w=Math.round(e[0].contentRect.width); if(w&&Math.abs(w-wAlt)>20){ wAlt=w; requestAnimationFrame(mal); } }).observe(box);
 }
 /* ---------- heart puck: shoot it into the next chapter ---------- */

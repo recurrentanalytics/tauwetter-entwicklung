@@ -1,0 +1,28 @@
+// Shared pixel-art palette: soft pastels with a warm dark purple for outlines.
+export const PAL = {
+  ink: '#2a1f3d',       // outlines, darkest UI
+  night: '#352a4f',
+  shadow: '#43375f',
+  slate: '#5b4d80',
+  steel: '#8174a8',
+  mist: '#ab9fd1',
+  cloud: '#ddd6f3',
+  white: '#fffaf4',
+  red: '#ff5e7a',
+  redDark: '#c93c62',
+  blue: '#4f8dff',
+  blueDark: '#3159bf',
+  sky: '#9fdcff',
+  yellow: '#ffd35c',
+  orange: '#ff9b52',
+  green: '#5ad48b',
+  greenDark: '#2f9663',
+  purple: '#a67cff',
+  pink: '#ff9fc4',
+  floorA: '#cdd8f6',
+  floorB: '#c4d0f1',
+  skin: '#ffd8bd',
+  skinShade: '#f4b393',
+  wood: '#d39a5e',
+  woodDark: '#99643a',
+};

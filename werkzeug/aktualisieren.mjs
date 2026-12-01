@@ -73,6 +73,39 @@ try {
   fs.writeFileSync(f, JSON.stringify(tv));
 } catch { /* keine Datei */ }
 
+// ---- Spielcode für das Live-Messlabor (spielcode/vorher, spielcode/jetzt): genau die Dateien, die der Messcode des
+// Spiels (src/diag/hockeygefuehl.js mit Skater und Einstellungen) braucht, aus dem ersten und letzten gemessenen Stand.
+// Fehlt ein Commit im Checkout (Arbeitszweig noch nicht im Hauptzweig), bleibt die zuletzt kopierte Fassung stehen.
+try {
+  const tv = JSON.parse(fs.readFileSync(path.join(HIER, 'daten/hockey-verlauf.json'), 'utf8'));
+  const stand = {};
+  for (const [name, st] of [['vorher', tv.stufen[0]], ['jetzt', tv.stufen.at(-1)]]) {
+    try { git('cat-file', '-e', `${st.commit}^{commit}`); } catch { continue; }
+    const ziel = path.join(HIER, 'spielcode', name), gesehen = new Set(), offen = ['src/config.js', 'src/world/skater.js', 'src/diag/hockeygefuehl.js'];
+    fs.rmSync(ziel, { recursive: true, force: true });
+    while (offen.length) {
+      const f = offen.pop(); if (gesehen.has(f)) continue; gesehen.add(f);
+      const text = git('show', `${st.commit}:${f}`);
+      fs.mkdirSync(path.dirname(path.join(ziel, f)), { recursive: true }); fs.writeFileSync(path.join(ziel, f), text);
+      for (const m of text.matchAll(/(?:^|\n)\s*(?:import|export)\s[^'"]*?from\s*['"](\.[^'"]+)['"]|import\s*\(\s*['"](\.[^'"]+)['"]|(?:^|\n)\s*import\s*['"](\.[^'"]+)['"]/g))
+        offen.push(path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1] || m[2] || m[3])));
+    }
+    // the engine preloads a few title pictures when it loads; copy them along so nothing 404s (only assets/pixel)
+    const bilder = new Set();
+    for (const f of gesehen) { const t = fs.readFileSync(path.join(ziel, f), 'utf8');
+      for (const m of t.matchAll(/assets\/pixel\/[\w.-]+\.png/g)) bilder.add(m[0]);
+      for (const m of t.matchAll(/for \(const name of \[([^\]]+)\]\)[^\n]*assets\/pixel\/\$\{name\}\.png/g)) for (const n of m[1].matchAll(/'([\w-]+)'/g)) bilder.add(`assets/pixel/${n[1]}.png`); }
+    for (const bild of bilder) {
+      try { const m = [bild]; const z = path.join(ziel, m[0]); fs.mkdirSync(path.dirname(z), { recursive: true }); fs.writeFileSync(z, execFileSync('git', ['-C', SPIEL, 'show', `${st.commit}:${m[0]}`], { stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 << 20 })); } catch { /* not there */ }
+    }
+    stand[name] = { stufe: st.stufe, commit: st.commit, dateien: gesehen.size };
+  }
+  if (Object.keys(stand).length) {
+    const f = path.join(HIER, 'spielcode/stand.json'), alt = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+    fs.writeFileSync(f, JSON.stringify({ ...alt, ...stand }));
+  }
+} catch { /* keine Messdaten */ }
+
 // ---- Roadmap und Entscheidungen: die Texte aus dem Spiel-Repo, unverändert
 fs.writeFileSync(path.join(HIER, 'daten/roadmap.md'), zeige('docs/ROADMAP.md'));
 fs.writeFileSync(path.join(HIER, 'daten/entscheidungen.md'), zeige('docs/bibel/ENTSCHEIDUNGEN.md'));

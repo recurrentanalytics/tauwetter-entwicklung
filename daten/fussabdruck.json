@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T17:22:07.118Z",
+ "stand": "2026-12-01T17:22:31.107Z",
  "hinweis": "Schätzung mit Spannen. Nur Tagessummen aus den lokalen Claude-Code-Transkripten; Arbeit vor dem 27.11.2026 lief in der claude.ai-Cloud und fehlt.",
  "annahmen": {
   "gewichte": {
@@ -134,23 +134,23 @@
   },
   {
    "tag": "2026-12-01",
-   "aequivalente": 20344478,
+   "aequivalente": 20412594,
    "modelle": {
     "opus": {
-     "anfragen": 1995,
-     "eingabe": 4530,
-     "cache_schreiben": 7656416,
-     "cache_lesen": 687022172,
-     "ausgabe": 2019559,
-     "aequivalente": 17675012
+     "anfragen": 2000,
+     "eingabe": 4542,
+     "cache_schreiben": 7660493,
+     "cache_lesen": 689151796,
+     "ausgabe": 2022700,
+     "aequivalente": 17721768
     },
     "sonnet": {
-     "anfragen": 640,
-     "eingabe": 1314,
-     "cache_schreiben": 2190703,
-     "cache_lesen": 168686293,
-     "ausgabe": 823413,
-     "aequivalente": 2372539
+     "anfragen": 644,
+     "eingabe": 1324,
+     "cache_schreiben": 2198314,
+     "cache_lesen": 170351602,
+     "ausgabe": 830922,
+     "aequivalente": 2393899
     },
     "fable": {
      "anfragen": 19,
@@ -168,18 +168,18 @@
   "bis": "2026-11-27T10:08:05.121Z",
   "commits": 81,
   "commits_gemessen": 349,
-  "aequivalente_je_commit": 305011,
+  "aequivalente_je_commit": 305207,
   "spanne_doppelt": true,
   "tage": [
    {
     "tag": "2026-11-26",
     "commits": 43,
-    "aequivalente": 13115493
+    "aequivalente": 13123886
    },
    {
     "tag": "2026-11-27",
     "commits": 38,
-    "aequivalente": 11590436
+    "aequivalente": 11597852
    }
   ]
  }

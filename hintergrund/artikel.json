@@ -1,5 +1,5 @@
 {
- "hinweis": "Entwürfe, zusammengestellt aus den eigenen Texten des Entwicklers (Spieldesign, Weltbibel, Story, Klangvision im Spiel-Repo). Vor der Veröffentlichung vom Besitzer zu prüfen.",
+ "hinweis": "Texte in der Stimme des Besitzers, nach seinen eigenen Notizen; von ihm zum Umschreiben freigegeben am 01.12.2026.",
  "artikel": [
   {
    "id": "platz",
@@ -11,7 +11,7 @@
    "zweitfoto_alt": "Der Spielplatz am Bonifatiusplatz mit dem Holz-Nilpferd im Sand",
    "sprite": "world.bonifatiusplatz.hippo",
    "sprite_text": "Das Holz-Nilpferd im Spiel",
-   "text": "Der Boni ist unser Revier: ein kleiner Platz in der List, Asphalt unter großen Bäumen, daneben die große Stahlschale und der Sandkasten mit dem Holz-Nilpferd. Hier spielen die Boni Borstentiere Inlinehockey, mit Kindern und mit den Großen, die sich Balding Borstis nennen.\n\nDeshalb fängt das Spiel genau hier an und nicht in einer erfundenen Arena. Die Häuser, Bäume, Laternen, Bänke und Fahrradbügel stehen dort, wo sie wirklich stehen; sie kommen aus offenen Daten des Landes und aus OpenStreetMap. Alles Lebendige dagegen ist Pixelart: die Kinder, der Puck, Bonny, die Tauben. Diese Trennung ist der Stil des Spiels.\n\nMein Grundsatz dabei: erst ein Ort, und der richtig gut. Der Boni soll zum Vorbild werden, bevor irgendein zweiter Ort dazukommt.",
+   "text": "Der Boni ist unser Revier. Kleiner Platz in der List, Asphalt unter großen Bäumen, daneben die Stahlschale und der Sandkasten mit dem Holz-Nilpferd. Hier spielen die Boni Borstentiere Inlinehockey – die Kinder und die Großen, die sich Balding Borstis nennen. Der Name sagt eigentlich alles.\n\nAlso fängt das Spiel genau hier an. Keine erfundene Arena, sondern unser Platz. Häuser, Bäume, Laternen, Bänke und Fahrradbügel stehen da, wo sie wirklich stehen; die kommen aus offenen Daten vom Land und aus OpenStreetMap. Alles, was lebt, ist Pixelart: die Kinder, der Puck, Bonny, die Tauben. Echte Stadt, gemalte Leute – das ist der Stil.\n\nUnd ich bleib erst mal hier. Lieber ein Ort, der richtig gut ist, als zehn halbe. Wenn der Boni sitzt, kommt der nächste.",
    "quellen": [
     "docs/GAME_DESIGN.md",
     "docs/BONI_ORT.md"
@@ -19,11 +19,11 @@
   },
   {
    "id": "weiss",
-   "titel": "Warum die Stadt weiß ist",
+   "titel": "Warum die Stadt grau ist",
    "zeile": "Die Großen hatten keine Zeit mehr zum Spielen",
    "foto": "hintergrund/fotos/boni-schale.jpg",
    "foto_alt": "Die Stahlschale auf dem Bonifatiusplatz im Sonnenlicht, dahinter der Zaun des Bolzplatzes",
-   "text": "Am Anfang fliegt man aus dem Weltall auf eine kleine blaue Kugel zu, auf ein Land, auf eine Stadt. Hannover ist da, ganz genau so, wie es ist, jede Straße und jedes Haus. Nur still und weiß, wie ein Architekturmodell.\n\n> „Hier wohnen die Großen. Sie haben Termine, Sitzungen, Formulare und Staus. Irgendwann hatten sie keine Zeit mehr zum Spielen. Da wurde ihre Stadt weiß.“\n\nDas soll traurig klingen und ein bisschen komisch, aber nicht anklagend. Die Großen sind nicht böse, nur festgefahren. Es ist eisig kalt, kälter als der kälteste Winter, und vom Himmel fällt Papier: Schnipsel, Karteikarten, manchmal eine ganze Seite mit sinnlosen Buchstaben. Aber unter dem Papier auf dem Platz pocht etwas, rot und warm wie ein kleines Herz: ein Puck, so groß wie eine Kinderhand. Die Legende sagt: Wenn unerschrockene Kinder ihn wieder ins Spiel bringen, wacht die Stadt auf.\n\nDaher der Titel. Tauwetter erzählt, wie die eisige graue Stadt auftaut. Darunter kommt kein Matsch zum Vorschein, sondern der schönste Winter: Glitzerschnee, Farbe, warme Lichter. Die Borstentiere bringen die Farbe zurück.",
+   "text": "Am Anfang fliegt man aus dem Weltall auf eine kleine blaue Kugel zu, dann auf ein Land, dann auf eine Stadt. Hannover, genau so, wie es ist, jede Straße, jedes Haus. Nur grau. Alles gleich. Und still.\n\n> „Hier wohnen die Großen. Sie haben Termine, Sitzungen, Formulare und Staus. Irgendwann hatten sie keine Zeit mehr zum Spielen.“\n\nDas soll traurig klingen und ein bisschen komisch, aber nicht mit dem Finger zeigen. Die Großen sind nicht böse, die stecken nur fest. Ich kenn das. Es ist eisig kalt, kälter als jeder Winter, und vom Himmel fällt Papier: Schnipsel, Karteikarten, mal eine ganze Seite voller Quatsch. Die grauen Fassaden sind eigentlich nur aufgeklebt, wie Formularbögen mit Kleister über der echten, bunten Stadt. Die Eiszapfen? Gefrorener Leim.\n\nAber unten auf dem Platz, unter dem Papier, pocht was. Rot und warm, wie ein kleines Herz: ein Puck, so groß wie eine Kinderhand. Wenn Kinder ihn wieder ins Spiel bringen, wacht die Stadt auf. Daher der Name. Und wenn es taut, kommt kein Matsch raus, sondern der schönste Winter: Glitzerschnee, Farbe, warme Lichter.",
    "quellen": [
     "docs/bibel/STORY.md",
     "docs/bibel/WELTBIBEL.md"
@@ -35,7 +35,7 @@
    "zeile": "Kein Endziel, keine Rangliste, kein Game over",
    "foto": "hintergrund/fotos/boni-spielplatz.jpg",
    "foto_alt": "Bank und Spielgeräte am Bonifatiusplatz im Herbstlaub",
-   "text": "Viele Sportspiele sind eine Leiter: unten anfangen, aufsteigen, oben wartet das eigentliche Spiel. Das will ich nicht.\n\nDie NHL ist bei uns eine mögliche Geschichte, kein Ziel. Ein Abend in der Freizeitliga, Street Hockey vor der Haustür und ein Endspiel im Verein zählen gleich viel. Vereinswechsel, Pausen und neue Interessen sind keine Niederlagen; wer ein Jahr nicht spielt und dann zurückkommt, hat etwas erlebt und nichts verloren.\n\nFortschritt ist deshalb kein Stufenmodell, sondern ein Netz aus Orten, Fertigkeiten und Begegnungen. Gesammelt werden Erlebnisse: der erste Sturz, ein neuer Freund im Team, ein verregnetes Training, ein Ausflug, ein Abschied. Sieg und Niederlage sind gleichwertig, und gelobt wird der Regentag mit Freunden genauso wie der Turniersieg.",
+   "text": "Die meisten Sportspiele sind eine Leiter. Unten anfangen, hochklettern, und oben wartet das eigentliche Spiel. Hab ich keine Lust drauf.\n\nBei uns ist die NHL eine Geschichte von vielen, kein Ziel. Ein Abend in der Freizeitliga, Street Hockey vor der Haustür, ein Endspiel im Verein – zählt alles gleich. Verein wechseln, Pause machen, mal was anderes ausprobieren: keine Niederlage. Wer ein Jahr nicht spielt und dann wiederkommt, hat was erlebt und nichts verloren. So ist das im echten Leben ja auch.\n\nDeshalb gibt es keine Stufen, sondern ein Netz aus Orten, Tricks und Leuten. Gesammelt werden Erlebnisse: der erste Sturz, ein neuer Kumpel im Team, ein Training im Regen, ein Ausflug, ein Abschied. Ein verregneter Nachmittag mit Freunden ist genauso viel wert wie ein Turniersieg.",
    "quellen": [
     "docs/GAME_DESIGN.md"
    ]
@@ -47,7 +47,7 @@
    "foto": "hintergrund/fotos/boni-suedseite.jpg",
    "foto_alt": "Die Südostecke des Bonifatiusplatzes: eine große Platane, Laterne, Fahrradbügel und das kleine Haus mit rotem Dach",
    "sprite_text": "Die Platane im Spiel, mit Bildern für jede Jahreszeit",
-   "text": "Draußen ist kein Platz wie der andere. Nach Regen ist der Asphalt rutschig, im Herbst liegt Laub, Wind treibt den Puck, und im Winter frieren einem die Finger.\n\nIm Spiel ist das nicht nur Kulisse. Das Wetter kommt auf Wunsch live für den echten Platz, die Sonne steht dort, wo sie zu dieser Stunde wirklich steht, und die Bäume werfen ihre echten Schatten. Nässe und Laub verändern Grip, Tempo und Bremsweg. Jeder Baum hat ein Bild für jede Jahreszeit und wechselt sanft hinüber.\n\nWichtig ist mir dabei: wild, aber steuerbar. Kindgerecht, chaotisch im guten Sinn, nie frustrierend. Stürze sind lustig, nicht strafend.",
+   "text": "Draußen ist kein Tag wie der andere. Nach dem Regen ist der Asphalt eine Rutschbahn, im Herbst liegt überall Laub, der Wind nimmt den Puck mit, und im Winter spürst du deine Finger nicht mehr.\n\nIm Spiel ist das keine Deko. Auf Wunsch kommt das echte Wetter vom Platz rein, die Sonne steht da, wo sie gerade wirklich steht, und die Bäume werfen ihre echten Schatten. Nässe und Laub ändern, wie man fährt, bremst und lenkt. Jeder Baum hat ein Bild für jede Jahreszeit.\n\nWild soll es sein, aber man muss es im Griff haben. Chaos ja, Frust nein. Wer hinfliegt, soll lachen und nicht fluchen.",
    "quellen": [
     "docs/GAME_DESIGN.md",
     "docs/ENVIRONMENT_SYSTEM.md"
@@ -58,7 +58,7 @@
    "id": "herz",
    "titel": "Ein Herz, das man hören kann",
    "zeile": "Die Musik wächst aus dem Puls des roten Pucks",
-   "text": "Die Musik soll die Geschichte erzählen, ohne ein Wort. Sie wächst aus einem einzigen Klang: dem Herzschlag des roten Pucks, ba-dumm … ba-dumm.\n\nIn der grauen Stadt spielt nur eine leicht verstimmte Spieluhr, gedämpft wie unter einem Stapel Papier, darunter der Puls. Wenn der Boni auftaut, findet die Spieluhr ihren Ton, gezupfte Saiten und eine Kalimba kommen dazu. In einem lebendigen Viertel spielt dann das ganze kleine Orchester: Melodica, Glockenspiel, Bass und ein Schlagzeug aus Hockeygeräuschen.\n\nDie Kinder holen also nicht nur Farben zurück, sondern auch Instrumente. Das versteht schon ein fünfjähriges Kind: „Jetzt spielt die Trommel wieder mit!“",
+   "text": "Die Musik soll die Geschichte erzählen, ganz ohne Worte. Alles fängt mit einem einzigen Geräusch an: dem Herzschlag vom roten Puck. Ba-dumm … ba-dumm.\n\nIn der grauen Stadt spielt nur eine leicht schiefe Spieluhr, gedämpft wie unter einem Stapel Papier, und darunter der Puls. Taut der Boni auf, findet die Spieluhr ihren Ton, dann kommen gezupfte Saiten und eine Kalimba dazu. In einem lebendigen Viertel spielt irgendwann das ganze kleine Orchester: Melodica, Glockenspiel, Bass und ein Schlagzeug aus Hockeygeräuschen.\n\nDie Kinder holen also nicht nur die Farben zurück, sondern auch die Instrumente. Das kapiert schon ein Fünfjähriger: „Jetzt spielt die Trommel wieder mit!“",
    "quellen": [
     "docs/audio/AUDIO_VISION.md"
    ]

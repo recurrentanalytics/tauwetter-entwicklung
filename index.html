@@ -312,10 +312,10 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .liste .t{font:12px var(--f-mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .liste .s{overflow-wrap:anywhere;font-size:14px}
 /* galerie */
-.parade{position:relative;height:190px;overflow:hidden;border-radius:10px;margin-bottom:28px;background:linear-gradient(180deg,#bcd3e6 0%,#e4eef6 56%,#f7fbfd 56%,#f7fbfd 74%,#c9d3dc 74%,#b9c3cc 100%)}
+.parade{position:relative;height:190px;overflow:hidden;border-radius:10px;margin-bottom:28px;background:linear-gradient(180deg,#bcd3e6 0%,#e4eef6 56%,#d3dbe2 56%,#d3dbe2 74%,#c2ccd5 74%,#b9c3cc 100%)}
 .parade .wand{position:absolute;left:0;right:0;top:20px;height:86px;display:flex;align-items:flex-end;opacity:.9}
 .parade .haus{flex:0 0 auto;background:#9aa7b4;margin-right:2px;position:relative}
-.parade .haus::after{content:"";position:absolute;left:-2px;right:-2px;top:-6px;height:8px;background:#fdfeff;border-radius:3px 3px 0 0}
+.parade .haus::after{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:#d8e6f0;opacity:.8}
 .laeufer{position:absolute;bottom:24px;left:0;image-rendering:pixelated;background-repeat:no-repeat;will-change:transform}
 .steht{position:absolute;bottom:58px;image-rendering:pixelated;background-repeat:no-repeat}
 @media (prefers-reduced-motion:no-preference){
@@ -330,7 +330,7 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .regal .spur{--spalte:150px;gap:12px}
 .kachel{display:grid;grid-template-rows:150px auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:0;transition:transform .2s}
 .kachel:hover{transform:translateY(-3px)}
-.regal.ruht .kachel{opacity:.55;filter:grayscale(.7)}
+.ansichten{display:flex;gap:6px;align-items:flex-end;margin-top:2px}.ansichten .sprite{flex:0 0 auto}
 .regal .hinweis{font:13px var(--f-mono);color:var(--muted);margin:0}
 .buehne{display:grid;place-items:end center;padding:10px;background:linear-gradient(180deg,var(--snow) 72%,var(--band) 72%)}
 .sprite{image-rendering:pixelated;background-repeat:no-repeat;max-width:100%}
@@ -1129,21 +1129,24 @@ function parade(){ const box=document.getElementById("parade"), wand=document.ge
   const geht=["character.skater.stride","character.passant.eltern","character.passant.oma","character.passant.jugend","character.tiere.hund","character.tiere.dackel","character.skater.stride","character.passant.jugend"];
   geht.map(id=>G.find(a=>a.id===id)).filter(Boolean).forEach((a,i)=>{ const sp=sprite(a,2,"laeufer"), weg=14+(i%4)*3; sp.style.setProperty("--weg",weg+"s"); sp.style.setProperty("--start",(-i*weg/geht.length*1.7)+"s"); if(ruhig) sp.style.transform=`translateX(${(i+.5)/geht.length*B}px)`; box.append(sp); });
   const steht=G.filter(a=>a.id.startsWith("character.zuschauer.")&&a.frames>1); steht.forEach((a,i)=>{ const sp=sprite(a,2,"steht sprite"); sp.style.left=(6+i*(88/steht.length))+"%"; box.append(sp); }); }
-let BEN=null;
-function regale(){ const box=document.getElementById("regale"); box.textContent="";
-  const imSpiel=a=>!BEN||!!BEN.geladen?.[a.id], ruht=G.filter(a=>!imSpiel(a)), Gs=G.filter(imSpiel);
+/* one tile per figure: views from front/behind/iso sit inside the tile of the main view; the old glide skater (earlier style) stays out */
+const ALTSTIL=new Set(["character.skater.glide"]);
+const basis=id=>id.replace(/-(iso-)?(vorn|hinten)$/,"");
+const ansichten=a=>G.filter(b=>b.id!==a.id&&basis(b.id)===a.id);
+const zeigen=()=>G.filter(a=>!ALTSTIL.has(a.id)&&(basis(a.id)===a.id||!G.some(b=>b.id===basis(a.id))));
+function regale(){ const box=document.getElementById("regale"); box.textContent=""; const Gs=zeigen();
   const arten=[...new Set(Gs.map(a=>a.art))].sort((a,b)=>Object.keys(ARTEN).indexOf(a)-Object.keys(ARTEN).indexOf(b));
-  const regal=(id,titel,L,klasse,hinweis)=>{
+  const regal=(id,titel,L)=>{
     const spur=neu("div",{className:"spur",id});
     for(const a of L){ const s=Math.max(1,Math.min(4,Math.floor(130/Math.max(a.w,a.h)))), sp=sprite(a,s,"sprite"+(a.frames>1?" lauf":"")); sp.setAttribute("role","img"); sp.setAttribute("aria-label",a.id);
       const t=neu("figcaption",{className:"text"},neu("b",{textContent:a.id.split(".").slice(1).join(" · ")}),neu("span",{textContent:`${a.w}×${a.h}${a.frames>1?" × "+a.frames:""}`}),neu("span",{textContent:`frei ${a.freigabe.split("-").reverse().join(".")}`}));
       if(a.modell) t.append(neu("span",{textContent:a.modell}));
       if(a.prompt) t.append(neu("a",{href:SPIEL+a.prompt,textContent:"Prompt"}));
+      const V=ansichten(a); if(V.length){ const reihe=neu("span",{className:"ansichten",title:"Weitere Ansichten derselben Figur"}); for(const v of V){ const k=sprite(v,1,"sprite"+(v.frames>1?" lauf":"")); k.setAttribute("role","img"); k.setAttribute("aria-label",v.id.split("-").slice(-1)[0]==="vorn"?"von vorn":v.id.endsWith("hinten")?"von hinten":v.id); reihe.append(k); } t.append(neu("span",{textContent:`+ ${V.length} Ansichten`}),reihe); }
       spur.append(neu("figure",{className:"kachel"},neu("div",{className:"buehne"},sp),t)); }
-    box.append(neu("div",{className:"regal "+(klasse||""),"data-tab":`${titel} ${L.length}`},neu("div",{className:"kopfzeile"},neu("h3",{textContent:`${titel} · ${L.length}`}),neu("div",{className:"pfeile","data-fuer":id})),...(hinweis?[neu("p",{className:"hinweis",textContent:hinweis})]:[]),neu("div",{className:"karussell"},spur)));
+    box.append(neu("div",{className:"regal","data-tab":`${titel} ${L.length}`},neu("div",{className:"kopfzeile"},neu("h3",{textContent:`${titel} · ${L.length}`}),neu("div",{className:"pfeile","data-fuer":id})),neu("div",{className:"karussell"},spur)));
     karussell(id); };
-  for(const art of arten) regal("regal-"+art,ARTEN[art]||art,Gs.filter(a=>a.art===art));
-  if(BEN&&ruht.length) regal("regal-ruht","Freigegeben, aber gerade nicht im Spiel",ruht,"ruht",`Gemessen beim Spielen (Stand ${BEN.stand}): Diese Bilder lädt das Spiel derzeit nicht, etwa weil ihre Szene nicht läuft.`); }
+  for(const art of arten) regal("regal-"+art,ARTEN[art]||art,Gs.filter(a=>a.art===art)); }
 
 /* ---------- Plan: decision cards, roadmap phases ---------- */
 let E=[], eFilter="alle";
@@ -1184,7 +1187,7 @@ function kacheln(ch,ga,sh,ar){
     {href:"#bilderbogen",klasse:"gross",img:bild?.datei,zahl:sh?.length||0,titel:"Bilder aus dem Spiel",klein:"Heute und früher, alle Jahreszeiten",nur:!!sh?.length},
     {href:"#chronik",klasse:"breit",img:sh?.find(b=>b.datei.includes("cesium"))?.datei||alt?.datei,zahl:C.length,heiss:true,titel:"Commits in der Chronik",klein:`bis Stand ${maxSt} · zum Abspielen`},
     {href:"#hintergrund",img:ar?.artikel?.[0]?.foto,zahl:ar?.artikel?.length||0,titel:"Gedanken",klein:"Warum es Tauwetter gibt"},
-    {href:"#galerie",sprite:skater,zahl:BEN?G.filter(a=>BEN.geladen?.[a.id]).length:G.length,titel:BEN?"Grafiken im Spiel":"freigegebene Grafiken",klein:"Figuren, Bäume, Möbel"},
+    {href:"#galerie",sprite:skater,zahl:zeigen().length,titel:"Grafiken aus dem Spiel",klein:"Figuren, Bäume, Möbel"},
     {href:"#plan",klasse:"breit",img:sh?.find(b=>b.datei.includes("weisse-stadt"))?.datei,zahl:E.length,titel:"Entscheidungen",klein:`${offen} noch offen · Roadmap in Phasen`},
     {href:"#technik",img:"technik/breaksituation-beim-inline-skaterhockey.jpg",zahl:"110",heiss:true,titel:"Bilder/s nach dem Umzug",klein:"Fahrlabor, Balance, Leistung"},
     {href:"#werkstatt",img:sh?.find(b=>b.datei.includes("halle-tor"))?.datei,zahl:6,titel:"Schritte bis ins Spiel",klein:"Mensch, Agenten, Regeln"},
@@ -1366,8 +1369,7 @@ const tauen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e
 document.querySelectorAll(".taut").forEach(s=>ruhig?s.classList.remove("kalt"):tauen.observe(s));
 
 /* ---------- start ---------- */
-Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),Promise.resolve(null),lade("daten/technik.json").catch(()=>null),lade("daten/videos.json").catch(()=>null),lade("daten/hockey-verlauf.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,ben,tk,vd,tv])=>{
-  BEN=ben;
+Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/entscheidungen.md"),lade("daten/roadmap.md"),lade("hintergrund/artikel.json"),lade("daten/screenshots.json").catch(()=>null),lade("daten/technik.json").catch(()=>null),lade("daten/videos.json").catch(()=>null),lade("daten/hockey-verlauf.json").catch(()=>null)]).then(([ch,ga,en,ro,ar,sh,tk,vd,tv])=>{
   T=ch.themen; C=ch.commits.map(([h,t,th,stand,wer,s])=>({h,t,th,stand,wer,s})).sort((a,b)=>a.t-b.t); G=ga; sel=C.at(-1);
   SH=sh||[]; plan(en,ro); kacheln(ch,ga,sh,ar); artikel(ar); bilderbogen(sh); zeichne(); detail(); liste(); regale(); parade(); technik(tk); tuning(tv); filme(vd); ticker(); anfang(ar); streifen(sh); reiter(); kapitelfuss(); route();
   document.getElementById("stand").textContent=`Stand der Daten: ${new Date(ch.erzeugt).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · Spiel-Commit ${ch.spielstand}`;

@@ -456,6 +456,7 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .fussmethode{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 18px}
 .fussmethode summary{cursor:pointer;font:700 16px var(--f-pixel)}
 .fussmethode p{max-width:72ch;font-size:15px;margin:12px 0 0}
+.fussideen ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;max-width:72ch;font-size:15px}
 .regel span{font-size:14.5px;color:var(--muted)}
 /* dialog */
 dialog{width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.55)}
@@ -692,7 +693,17 @@ footer a{color:var(--nachtink)}
       <p><b>Woher die Werte kommen.</b> Hochgerechnet von veröffentlichten Messungen für kleinere Modelle: Google (August 2025) nennt für eine mittlere Gemini-Anfrage 0,24 Wh und 0,26 ml Wasser, Epoch AI (2025) schätzt etwa 0,3 Wh für eine GPT-4o-Anfrage. Eine Programmier-Sitzung mit langen Texten im Gedächtnis ist viel größer als so eine Anfrage, darum die weite Spanne.</p>
       <p><b>Die Zeit davor.</b> Die ersten Commits entstanden in einer Cloud-Sitzung auf claude.ai, für die es keine Token-Zahlen gibt. Geschätzt wird sie über die Commits: Verbrauch der gemessenen Zeit geteilt durch die Commits in dieser Zeit (Spiel-Repo mit allen Zweigen und Godot-Repo), mal die Commits davor. Angenommen wird dieselbe Mischung der Modelle. Weil das grob ist, ist die Spanne doppelt so weit.</p>
       <p><b>Nicht enthalten.</b> Das Training der Modelle (lässt sich nicht einem Projekt zurechnen), die SpriteCook-Bilder (unter 1 kWh), GitHub Actions (wenige kWh) und der Mac selbst (1 bis 2 kWh).</p>
+      <p><b>Vergleiche.</b> Eine Handyladung etwa 15 Wh, eine Kanne Tee (1 l Wasser kochen) etwa 0,1 kWh. Eine Gießkanne 10 l, eine Toilettenspülung 6 l, eine Badewanne 150 l, ein Gießgang für einen jungen Straßenbaum etwa 100 l. Ein Stadtbaum bindet etwa 10 bis 20 kg CO₂ im Jahr, ein Benziner stößt etwa 170 g je km aus. Die Vergleiche nutzen die beste Schätzung.</p>
       <p class="quelle" id="fussStand"></p>
+    </details>
+    <details class="fussmethode fussideen"><summary>Ideen zum Ausgleichen</summary>
+      <p>Nur Anregungen, kein Versprechen. Ein Fußabdruck lässt sich nicht wegzaubern, aber man kann an anderer Stelle etwas Gutes tun.</p>
+      <ul>
+        <li><b>Wasser:</b> eine <a href="https://www.hannover.de/Kultur-Freizeit/Naherholung/Infos,-Projekte,-Termine/Mitmachen/Baumpatenschaften-in-Hannover">Baumpatenschaft</a> für einen Straßenbaum in Hannover übernehmen und ihn im Sommer gießen.</li>
+        <li><b>CO₂:</b> einen jungen Stadtbaum stiften, über <a href="https://www.hannover.de/Leben-in-der-Region-Hannover/Verwaltungen-Kommunen/Die-Verwaltung-der-Landeshauptstadt-Hannover/Dezernate-und-Fachbereiche-der-LHH/Wirtschaft-und-Umwelt/Fachbereich-Umwelt-und-Stadtgrün/Initiativen-und-Veranstaltungen/Mein-Baum-für-Hannover">„Mein Baum für Hannover“</a>.</li>
+        <li><b>CO₂ genau:</b> EU-Emissionszertifikate kaufen und stilllegen lassen, bei etwa 80 bis 90 € je Tonne. <span id="fussIdeeZert"></span></li>
+        <li><b>Strom:</b> eigener Solarstrom, ein Balkonkraftwerk mit 800 W liefert in Hannover grob 600 bis 700 kWh im Jahr. <span id="fussIdeeSolar"></span> Oder mitmachen bei der <a href="https://www.hannover.de/Leben-in-der-Region-Hannover/Umwelt-Nachhaltigkeit/Klimaschutz-Energie/Klimaschutz-konkret/Regionsweite-B%c3%bcrgerenergiegenossenschaft">Bürgerenergie in der Region</a>, die gerade geplant wird.</li>
+      </ul>
     </details>
   </div>
 </div></section>
@@ -1433,16 +1444,20 @@ Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/e
     const plus=(a,b)=>a.map((v,i)=>v+b[i]);
     const sumM=V.reduce((s,t)=>s+t.aequivalente,0), sumE=(E?.tage||[]).reduce((s,t)=>s+t.aequivalente,0), sumAlle=sumM+sumE;
     const M0=menge(sumM), E0=menge(sumE), G={}; for(const k of ["kwh","rz","mit","co2"]) G[k]=plus(M0[k],weit(E0[k]));
-    const S=G.kwh, wochen=S[1]/50, km=S[1]/0.15, wannen=G.rz[1]/150, autokm=G.co2[1]/0.167;
+    const S=G.kwh, rund=x=>zahl(x,x<10?1:2), ladungen=S[1]/0.015, tee=S[1]/0.1, kannen=G.rz[1]/10, baumgiessen=G.rz[1]/100, spuelen=G.mit[1]/6, wannen=G.mit[1]/150, baumjahre=[G.co2[1]/20,G.co2[1]/10], autokm=G.co2[1]/0.167;
     const kachel=(was,wert,einheit,sp,davon,wie)=>neu("div",{className:"fusskachel"},neu("span",{className:"was",textContent:was}),
       Object.assign(neu("span",{className:"wert"}),{innerHTML:`${wert}<small>${einheit}</small>`}),neu("span",{className:"spanne",textContent:sp}),
       ...(sumE?[neu("span",{className:"geschaetzt",textContent:davon})]:[]),neu("span",{className:"wie",textContent:wie}));
     const k=document.getElementById("fussKacheln"), d=(g,e)=>`davon geschätzt ${zahl(weit(E0[g])[1])} ${e}`;
     k.append(
-      kachel("Strom",zahl(S[1]),"kWh",`Spanne ${zahl(S[0])} bis ${zahl(S[2])} kWh`,d("kwh","kWh"),`So viel braucht ein Zwei-Personen-Haushalt in etwa ${zahl(wochen,1)} Wochen. Ein E-Auto fährt damit rund ${zahl(km,1)} km.`),
-      kachel("Wasser im Rechenzentrum",zahl(G.rz[1]),"Liter",`Spanne ${zahl(G.rz[0])} bis ${zahl(G.rz[2])} l`,d("rz","l"),`Ungefähr ${wannen<1.5?"eine Badewanne":zahl(wannen,1)+" Badewannen"} voll, verdunstet zum Kühlen.`),
-      kachel("Wasser mit Stromerzeugung",zahl(G.mit[1]),"Liter",`Spanne ${zahl(G.mit[0])} bis ${zahl(G.mit[2])} l`,d("mit","l"),`Rechenzentrum plus das Wasser, das Kraftwerke für diesen Strom brauchen.`),
-      kachel("CO₂",zahl(G.co2[1]),"kg",`Spanne ${zahl(G.co2[0])} bis ${zahl(G.co2[2])} kg`,d("co2","kg"),`Etwa so viel wie ${zahl(autokm,1)} km mit einem Benziner.`));
+      kachel("Strom",zahl(S[1]),"kWh",`Spanne ${zahl(S[0])} bis ${zahl(S[2])} kWh`,d("kwh","kWh"),`Damit ließe sich ein Handy rund ${rund(ladungen)}-mal laden. Oder ${rund(tee)} Kannen Tee kochen.`),
+      kachel("Wasser im Rechenzentrum",zahl(G.rz[1]),"Liter",`Spanne ${zahl(G.rz[0])} bis ${zahl(G.rz[2])} l`,d("rz","l"),`Etwa ${rund(kannen)} Gießkannen voll. Damit könnte man einen jungen Straßenbaum im Sommer ${rund(baumgiessen)}-mal gießen.`),
+      kachel("Wasser mit Stromerzeugung",zahl(G.mit[1]),"Liter",`Spanne ${zahl(G.mit[0])} bis ${zahl(G.mit[2])} l`,d("mit","l"),`So viel wie ${rund(spuelen)} Toilettenspülungen oder ${rund(wannen)} volle Badewannen.`),
+      kachel("CO₂",zahl(G.co2[1]),"kg",`Spanne ${zahl(G.co2[0])} bis ${zahl(G.co2[2])} kg`,d("co2","kg"),`Ein Stadtbaum braucht ${Math.round(baumjahre[0])} bis ${Math.round(baumjahre[1])} Jahre, um das zu binden. Ein Benziner stößt es auf rund ${rund(autokm)} km aus.`));
+    /* ideas to offset: amounts computed live from the same values */
+    const t=G.co2[1]/1000, euro=[t*80,t*90], monate=S[1]/650*12;
+    document.getElementById("fussIdeeZert").textContent=`Für unsere rund ${zahl(G.co2[1])} kg wären das etwa ${euro[0].toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})} bis ${euro[1].toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})} €.`;
+    document.getElementById("fussIdeeSolar").textContent=`Unser Strom entspricht grob ${rund(monate)} Monaten eines solchen Balkonkraftwerks.`;
     /* curve: kWh per day, band = range, hatched = estimated part; redrawn when the chapter opens or the width changes */
     const gem=Object.fromEntries(V.map(t=>[t.tag,t.aequivalente])), gesch=Object.fromEntries((E?.tage||[]).map(t=>[t.tag,t.aequivalente]));
     const tage=[...new Set([...Object.keys(gesch),...Object.keys(gem)])].sort().map(tag=>{ const m=menge(gem[tag]||0).kwh, e=weit(menge(gesch[tag]||0).kwh); return {tag,m,e,w:plus(m,e)}; });

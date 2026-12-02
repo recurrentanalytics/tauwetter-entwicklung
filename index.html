@@ -6,7 +6,7 @@
 <meta property="og:title" content="Tauwetter-Werkstatt">
 <meta property="og:description" content="Wie Tauwetter – Das Hockeyherz von Hannover entsteht: jeder Commit, jede Grafik, jede Entscheidung.">
 <meta property="og:image" content="screenshots/09-winter-abend-laternen.jpg">
-<link rel="icon" href="bilder/titel-bonny.png">
+<link rel="icon" type="image/png" sizes="16x16" href="medien/logo/zeichen_16.png"><link rel="icon" type="image/png" sizes="32x32" href="medien/logo/zeichen_32.png"><link rel="icon" type="image/png" sizes="64x64" href="medien/logo/zeichen_64.png"><link rel="apple-touch-icon" href="medien/logo/zeichen_64.png">
 <title>Tauwetter-Werkstatt</title>
 <meta name="description" content="Wie Tauwetter – Das Hockeyherz von Hannover entsteht: jeder Commit, jede Grafik, jede Entscheidung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +78,10 @@ nav .menue[aria-expanded="true"]{background:rgba(255,255,255,.14)}
 @media (max-width:820px){.hero .inner{grid-template-columns:minmax(0,1fr);padding-block:70px 100px}.bonny{display:none}}
 .hero .inner>div{position:relative}
 .hero .tafel{background:rgba(6,11,20,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.hero .logo{width:min(620px,100%);image-rendering:pixelated;display:block;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
+.hero .logo{margin:6px 0 0;line-height:0;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
+.hero .logo img{display:block;image-rendering:pixelated;width:554px;height:90px}
+.hero .logo img.unter{width:322px;height:14px;margin-top:14px}
+@media (max-width:640px){.hero .logo img{width:277px;height:45px}.hero .logo img.unter{width:161px;height:7px;margin-top:10px}}
 .hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin:16px 0 22px;color:#e3ecf4}
 .hero p.lead b{color:var(--nachtink)}
 .hero .reihe{display:flex;flex-wrap:wrap;gap:12px}
@@ -520,7 +523,7 @@ footer a{color:var(--nachtink)}
   <div class="inner">
     <div class="tafel">
       <div class="eyebrow">Werkstattbuch eines Spiels · Hannover-List</div>
-      <img class="logo" src="bilder/titel-tauwetter.png" alt="Tauwetter">
+      <h1 class="logo" id="logo"><img src="medien/logo/ecke3.png" width="277" height="45" alt="Tauwetter"><img class="unter" src="medien/logo/untertitel_hell.png" width="161" height="7" alt="Das Hockeyherz von Hannover"></h1>
       <p class="lead">Hannover ist grau, eisig kalt, und vom Himmel fällt Papier. Doch auf einem kleinen Platz pocht unter dem Papier etwas, rot und warm wie ein Herz: ein Puck. Ein Kind findet ihn und bringt damit das Leben zurück. <b>Tauwetter – Das Hockeyherz von Hannover</b> ist ein Inlinehockey-Abenteuer am echten Bonifatiusplatz. Hier siehst du, wie es entsteht.</p>
       <p class="demohinweis"><b>Das Spiel ist in Entwicklung.</b> Eine spielbare Demo kommt demnächst.</p>
       <div class="reihe">
@@ -1548,6 +1551,17 @@ Promise.all([lade("daten/chronik.json"),lade("daten/galerie.json"),lade("daten/e
       (sumE?zeile("Cloud-Sitzung (geschätzt)","–","–",sumE,"geschaetzt"):"")+"</tbody>";
     document.getElementById("fussStand").textContent=`Stand der Zählung: ${new Date(F.stand).toLocaleString("de-DE",{timeZone:"Europe/Berlin"})} · gemessen seit ${kurzTag.format(new Date(V[0].tag+"T12:00:00Z"))}: ${zahl(sumM/1e6,3)} Mio. Äquivalente`+(sumE?` · geschätzt davor: ${zahl(sumE/1e6,3)} Mio. (${E.commits} Commits × ${zahl(E.aequivalente_je_commit/1e3,3)} Tsd.)`:"");
   }).catch(()=>{});
+})();
+
+/* logo: the paper corner rolls off the puck once on load and again on hover; still with reduced motion */
+(function logo(){ const h=document.getElementById("logo"); if(!h) return; const img=h.querySelector("img");
+  const bilder=[0,1,2,3].map(i=>{ const b=new Image(); b.src=`medien/logo/ecke${i}.png`; return b; });
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let laeuft=false;
+  const rollen=()=>{ if(laeuft) return; laeuft=true; let i=0; img.src=bilder[0].src;
+    const t=setInterval(()=>{ i++; img.src=bilder[i].src; if(i>=3){ clearInterval(t); laeuft=false; } }, 160); };
+  Promise.all(bilder.map(b=>b.decode().catch(()=>{}))).then(()=>setTimeout(rollen,500));
+  h.addEventListener("mouseenter",rollen); h.addEventListener("touchstart",rollen,{passive:true});
 })();
 </script>
 </body>

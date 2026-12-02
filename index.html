@@ -806,7 +806,7 @@ footer a{color:var(--nachtink)}
 <button class="hoch" id="hoch" type="button" aria-label="Nach oben">↑</button>
 <dialog id="dlg" aria-label="Details"><div class="dlg" id="dlgInhalt"></div></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="medien/vendor/marked-12.0.2.min.js"></script>
 <script>
 const NS="http://www.w3.org/2000/svg", ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const css=(v,el=document.documentElement)=>getComputedStyle(el).getPropertyValue(v).trim();
@@ -1379,17 +1379,17 @@ async function technik(TK){
   chip(R("lWerte"),[["vorher","Vor 27.11. (Seife)"],["halle","Halle"],["boni","Boni"]],"werte",rechne);
   chip(R("lWetter"),LOOKS,"look",rechne);
   ["lTemp","lMenge","lLaub","lWind"].forEach(i=>R(i).addEventListener("input",rechne)); rechne();
-  // live: the weather at the Bonifatiusplatz right now (Open-Meteo, the same source and coordinates as the game)
+  // live: the weather at the Bonifatiusplatz (Open-Meteo, same source and coordinates as the game), fetched hourly by werkzeug/aktualisieren.mjs into daten/wetter.json, so visitors never contact a third party
   const LOOKCODE=c=>c<=1?"sun":c===2||c===3?"clouds":c===45||c===48?"fog":((c>=71&&c<=77)||c===85||c===86)?"snow":c>=51?"rain":"clouds";
   const laubJetzt=()=>{ const d=new Date(), doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5), s=(a,b,t)=>Math.max(0,Math.min(1,(t-a)/(b-a))); return Math.round(s(270,300,doy)*(1-s(335,355,doy))*0.7*20)/20; };
   async function liveWetter(anwenden){
     const box=R("lLive"); box.textContent="Wetter am Boni wird geholt …";
-    try{ const j=await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=52.389&longitude=9.7446&timezone=Europe%2FBerlin&current=temperature_2m,weather_code,precipitation,snowfall,wind_speed_10m&wind_speed_unit=ms")).json(), c=j.current;
+    try{ const j=await (await fetch("daten/wetter.json?"+Math.floor(Date.now()/6e5))).json(), c=j.current, um=String(c.time||"").slice(11,16);
       const look=LOOKCODE(c.weather_code), amt=Math.max(c.precipitation??0,c.snowfall??0), laub=look==="snow"?0:laubJetzt(), t=Math.round(c.temperature_2m), wind=Math.round(c.wind_speed_10m??0);
       const name={sun:"Sonne",clouds:"bewölkt",fog:"Nebel",snow:"Schnee",rain:"Regen"}[look];
       const setz=()=>{ wahl.look=look; chip(R("lWetter"),LOOKS,"look",rechne); R("lTemp").value=Math.max(-10,Math.min(35,t)); R("lMenge").value=Math.min(5,Math.round(amt*2)/2); R("lLaub").value=laub; R("lWind").value=Math.min(16,wind); rechne(); };
       box.textContent=""; const k=neu("button",{type:"button",textContent:"Jetzt am Boni übernehmen"}); k.onclick=setz;
-      box.append(neu("span",{},neu("span",{className:"punkt-live"}),`Jetzt am Boni: ${name}, ${t} °C, ${String(amt).replace(".",",")} mm/h, Wind ${wind} m/s${laub?", Laub (geschätzt)":""}`),k);
+      box.append(neu("span",{},neu("span",{className:"punkt-live"}),`${um?`Am Boni um ${um} Uhr`:"Am Boni"}: ${name}, ${t} °C, ${String(amt).replace(".",",")} mm/h, Wind ${wind} m/s${laub?", Laub (geschätzt)":""}`),k);
       if(anwenden) setz(); }
     catch(e){ box.textContent="Live-Wetter gerade nicht erreichbar."; }
   }

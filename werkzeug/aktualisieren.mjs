@@ -110,4 +110,12 @@ try {
 fs.writeFileSync(path.join(HIER, 'daten/roadmap.md'), zeige('docs/ROADMAP.md'));
 fs.writeFileSync(path.join(HIER, 'daten/entscheidungen.md'), zeige('docs/bibel/ENTSCHEIDUNGEN.md'));
 
+// ---- Wetter am Boni (Open-Meteo, dieselbe Quelle und Lage wie im Spiel): hier geholt, damit der Browser der Besucher
+// keine fremde Seite abfragt. Fällt der Abruf aus, bleibt der letzte Stand liegen.
+try {
+  const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=52.389&longitude=9.7446&timezone=Europe%2FBerlin&current=temperature_2m,weather_code,precipitation,snowfall,wind_speed_10m&wind_speed_unit=ms', { signal: AbortSignal.timeout(15000) });
+  const j = await r.json();
+  if (j?.current) fs.writeFileSync(path.join(HIER, 'daten/wetter.json'), JSON.stringify({ quelle: 'Open-Meteo', current: j.current }));
+} catch (e) { console.log('Wetter nicht erreichbar:', e.message); }
+
 console.log(`${commits.length} Commits (${commits.filter((c) => c[2] === NEU).length} ohne Thema), ${galerie.length} Bilder, Stand ${ref}`);

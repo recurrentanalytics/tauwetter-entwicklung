@@ -10,7 +10,7 @@
 <title>Tauwetter-Werkstatt</title>
 <meta name="description" content="Wie Tauwetter – Das Hockeyherz von Hannover entsteht: jeder Commit, jede Grafik, jede Entscheidung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
 /* Layout: the page tells the game's story. A frozen night city opens it; right below, an overview of
    six tiles leads into every part. Each part is a shelf you swipe through (carousels) rather than a
@@ -19,10 +19,10 @@
   --bg:#eef2f5; --panel:#ffffff; --ink:#151d26; --muted:#58687a; --rule:#d5dde4; --band:#e4eaef; --snow:#f9fbfc;
   --ice:#9fb2c3; --thaw:#e9a23b; --puck:#e0341c; --link:#1d5ea6; --ok:#2f8a57;
   --nacht:#0b1220; --nacht2:#16233a; --nachtink:#e9f0f7; --nachtmuted:#9fb1c3; --nachtrule:#263650;
-  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif; --f-stempel:"Special Elite","Courier New",ui-monospace,monospace;
   --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --f-pixel:"Pixelify Sans","Bricolage Grotesque",system-ui,sans-serif;
+  --f-pixel:"Pixelify Sans","Barlow Condensed",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0e1319; --panel:#151c24; --ink:#e8eef3; --muted:#93a3b2; --rule:#28333e; --band:#121920; --snow:#1b232c;
@@ -41,9 +41,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)
 .gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .inner{max-width:1280px;margin:0 auto}
 a{color:var(--link)} a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--thaw);outline-offset:2px}
-h2{font:800 clamp(32px,5.2vw,64px)/.95 var(--f-display);margin:0;letter-spacing:-.025em;text-wrap:balance}
-h3{font:800 20px/1.2 var(--f-display);margin:0}
-.eyebrow{font:500 13px/1 var(--f-pixel);letter-spacing:.14em;text-transform:uppercase;color:var(--puck)}
+h2{font:800 clamp(34px,5.6vw,70px)/.95 var(--f-display);margin:0;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+h3{font:700 22px/1.15 var(--f-display);margin:0;text-transform:uppercase;letter-spacing:.02em}
+.eyebrow{font:400 14px/1.1 var(--f-stempel);letter-spacing:.08em;text-transform:uppercase;color:var(--puck)}
 .mono{font-family:var(--f-mono)}
 /* nav + thaw meter */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nacht)}
@@ -213,7 +213,7 @@ body.kapitelansicht main section.band{padding-block:44px 56px}
 @media (max-width:860px){.anfang{grid-template-columns:minmax(0,1fr)}}
 .anfang img{width:100%;border-radius:10px;display:block}
 .anfang .lauf p{font-size:18px;max-width:60ch;margin:0 0 14px}
-.anfang .lauf p:first-child{font:500 clamp(20px,2.2vw,26px)/1.4 var(--f-display)}
+.anfang .lauf p:first-child{font:400 clamp(20px,2.2vw,25px)/1.45 var(--f-body)}
 /* sections */
 section.band{padding-block:72px}
 .kopfzeile{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 30px;margin-bottom:24px}
@@ -254,7 +254,7 @@ section.band{padding-block:72px}
 .artkarte .vergleich .pix{display:none}
 .artkarte .textteil{padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
 .artkarte .zeile{font:600 13px var(--f-pixel);letter-spacing:.06em;color:var(--puck);text-transform:uppercase}
-.artkarte h3{font:800 26px/1.05 var(--f-display);letter-spacing:-.015em}
+.artkarte h3{font:700 27px/1.05 var(--f-display);letter-spacing:.01em}
 .artkarte p{margin:0;color:var(--muted);font-size:15px}
 .artkarte .weiter{font:700 14px var(--f-pixel);color:var(--link)}
 /* screenshot cinema */
@@ -343,7 +343,7 @@ svg text{font-family:var(--f-mono);fill:var(--muted)}
 .entkarte.fest{border-top-color:var(--ok)}
 .entkarte.offen{border-top-color:var(--thaw)}
 #entspur{align-items:start}
-.entkarte .id{display:flex;gap:8px;align-items:center;font:800 22px var(--f-display);letter-spacing:.01em}
+.entkarte .id{display:flex;gap:8px;align-items:center;font:700 23px var(--f-display);letter-spacing:.02em}
 .entkarte .id small{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px;background:var(--band);color:var(--muted)}
 .entkarte.fest .id small{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .entkarte.offen .id small{background:color-mix(in srgb,var(--thaw) 22%,transparent);color:color-mix(in srgb,var(--thaw) 70%,var(--ink))}
@@ -467,7 +467,7 @@ dialog::backdrop{background:rgba(5,8,14,.72);backdrop-filter:blur(4px)}
 .dlg .inhalt{padding:24px clamp(18px,4vw,40px) 34px;display:grid;gap:14px}
 .dlg h2{font-size:clamp(28px,4vw,46px)}
 .dlg .lauf p{margin:0 0 12px;font-size:17px;max-width:66ch}
-.dlg .lauf blockquote{margin:6px 0 14px;padding:12px 0 12px 18px;border-left:4px solid var(--puck);font:500 clamp(19px,1.8vw,23px)/1.4 var(--f-display)}
+.dlg .lauf blockquote{margin:6px 0 14px;padding:12px 0 12px 18px;border-left:4px solid var(--puck);font:italic 400 clamp(19px,1.8vw,22px)/1.45 var(--f-body)}
 .dlg .lauf blockquote p{font:inherit;margin:0}
 .dlg .doku h1{font:800 26px/1.15 var(--f-display);margin:0 0 8px}
 .dlg .doku h2{font:800 22px/1.2 var(--f-display);margin:20px 0 6px}
@@ -488,7 +488,7 @@ footer a{color:var(--nachtink)}
 /* Kurswechsel Godot */
 .godotzahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
 .godotzahlen div{border-left:3px solid var(--thaw);padding:4px 0 4px 14px}
-.godotzahlen b{display:block;font-size:30px;line-height:1.1}
+.godotzahlen b{display:block;font:800 36px/1.05 var(--f-display)}
 .godotzahlen span{font-size:14px;opacity:.8}
 .godotbilder{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .godotbilder figure{margin:0}

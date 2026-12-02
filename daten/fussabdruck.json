@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T22:39:39.085Z",
+ "stand": "2026-12-02T22:30:13.742Z",
  "hinweis": "Schätzung mit Spannen. Nur Tagessummen aus den lokalen Claude-Code-Transkripten; Arbeit vor dem 27.11.2026 lief in der claude.ai-Cloud und fehlt.",
  "annahmen": {
   "gewichte": {
@@ -134,31 +134,31 @@
   },
   {
    "tag": "2026-12-01",
-   "aequivalente": 41663649,
+   "aequivalente": 44352891,
    "modelle": {
     "opus": {
-     "anfragen": 3572,
-     "eingabe": 8156,
-     "cache_schreiben": 10538492,
-     "cache_lesen": 1454825895,
-     "ausgabe": 3322385,
-     "aequivalente": 35055157
+     "anfragen": 3748,
+     "eingabe": 8584,
+     "cache_schreiben": 10787682,
+     "cache_lesen": 1546160584,
+     "ausgabe": 3442924,
+     "aequivalente": 37064773
     },
     "sonnet": {
-     "anfragen": 1693,
-     "eingabe": 3596,
-     "cache_schreiben": 5821523,
-     "cache_lesen": 436813107,
-     "ausgabe": 2162880,
-     "aequivalente": 6177621
+     "anfragen": 1791,
+     "eingabe": 3820,
+     "cache_schreiben": 6055814,
+     "cache_lesen": 478614886,
+     "ausgabe": 2288559,
+     "aequivalente": 6687787
     },
     "fable": {
-     "anfragen": 30,
-     "eingabe": 62,
-     "cache_schreiben": 386796,
-     "cache_lesen": 3189586,
-     "ausgabe": 54736,
-     "aequivalente": 430478
+     "anfragen": 43,
+     "eingabe": 90,
+     "cache_schreiben": 534625,
+     "cache_lesen": 4393732,
+     "ausgabe": 78420,
+     "aequivalente": 599938
     },
     "haiku": {
      "anfragen": 3,
@@ -169,25 +169,63 @@
      "aequivalente": 393
     }
    }
+  },
+  {
+   "tag": "2026-12-02",
+   "aequivalente": 71688467,
+   "modelle": {
+    "sonnet": {
+     "anfragen": 4710,
+     "eingabe": 10766,
+     "cache_schreiben": 10975118,
+     "cache_lesen": 1802880307,
+     "ausgabe": 4817605,
+     "aequivalente": 21810572
+    },
+    "haiku": {
+     "anfragen": 29,
+     "eingabe": 58,
+     "cache_schreiben": 190158,
+     "cache_lesen": 1070429,
+     "ausgabe": 59914,
+     "aequivalente": 3222
+    },
+    "fable": {
+     "anfragen": 210,
+     "eingabe": 442,
+     "cache_schreiben": 557803,
+     "cache_lesen": 96228901,
+     "ausgabe": 343846,
+     "aequivalente": 4815926
+    },
+    "opus": {
+     "anfragen": 4500,
+     "eingabe": 11026,
+     "cache_schreiben": 7189031,
+     "cache_lesen": 2008327874,
+     "ausgabe": 3092727,
+     "aequivalente": 45058747
+    }
+   }
   }
  ],
  "schaetzung": {
   "hinweis": "geschätzt aus der Zahl der Commits, Cloud-Sitzung ohne Messdaten",
   "bis": "2026-11-27T10:08:05.121Z",
   "commits": 81,
-  "commits_gemessen": 569,
-  "aequivalente_je_commit": 224549,
+  "commits_gemessen": 1154,
+  "aequivalente_je_commit": 175170,
   "spanne_doppelt": true,
   "tage": [
    {
     "tag": "2026-11-26",
     "commits": 43,
-    "aequivalente": 9655591
+    "aequivalente": 7532299
    },
    {
     "tag": "2026-11-27",
     "commits": 38,
-    "aequivalente": 8532848
+    "aequivalente": 6656450
    }
   ]
  }

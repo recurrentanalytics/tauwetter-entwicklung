@@ -500,6 +500,7 @@ footer a{color:var(--nachtink)}
 .godotspalten li{margin-bottom:9px}
 .godotnotiz{font-size:14px;opacity:.75;margin-top:18px}
 @media (max-width:720px){.godotspalten{grid-template-columns:1fr}.godotzahlen{grid-template-columns:1fr}.godotbilder{grid-template-columns:1fr}}
+.demohinweis{margin:14px 0 18px;padding:10px 14px;border-left:3px solid var(--thaw);background:color-mix(in srgb,var(--thaw) 12%,transparent);border-radius:4px}
 </style>
 </head>
 <body>
@@ -510,7 +511,7 @@ footer a{color:var(--nachtink)}
   <div class="links" id="navlinks">
     <a class="k" href="#anfang" hidden>Wie alles anfing</a><a class="k" href="#godot">Godot</a><a class="k" href="#hintergrund">Hintergrund</a><a class="k" href="#bilderbogen">Bilder</a><a class="k" href="#chronik">Chronik</a><a class="k" href="#galerie">Galerie</a><a class="k" href="#plan">Plan</a><a class="k" href="#technik">Technik</a><a class="k" href="#werkstatt">Wie wir bauen</a>
   </div>
-  <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html?ohneanflug">Spielen ▸</a>
+  <a class="knopf heiss" href="#godot">Demo bald ▸</a>
 </div><div class="taumeter" id="taumeter" aria-hidden="true"></div></nav>
 
 <header class="hero nacht gutter" id="start">
@@ -521,9 +522,9 @@ footer a{color:var(--nachtink)}
       <div class="eyebrow">Werkstattbuch eines Spiels · Hannover-List</div>
       <img class="logo" src="bilder/titel-tauwetter.png" alt="Tauwetter">
       <p class="lead">Hannover ist grau, eisig kalt, und vom Himmel fällt Papier. Doch auf einem kleinen Platz pocht unter dem Papier etwas, rot und warm wie ein Herz: ein Puck. Ein Kind findet ihn und bringt damit das Leben zurück. <b>Tauwetter – Das Hockeyherz von Hannover</b> ist ein Inlinehockey-Abenteuer am echten Bonifatiusplatz. Hier siehst du, wie es entsteht.</p>
+      <p class="demohinweis"><b>Das Spiel ist in Entwicklung.</b> Eine spielbare Demo kommt demnächst.</p>
       <div class="reihe">
-        <a class="knopf heiss" href="https://recurrentanalytics.github.io/Hockey/welt.html">Mit Anflug starten</a>
-        <a class="knopf" href="https://recurrentanalytics.github.io/Hockey/welt.html?ohneanflug">Auf dem Boni spielen</a>
+        <a class="knopf heiss" href="#godot">Was gerade passiert</a>
         <a class="knopf" href="https://github.com/recurrentanalytics/Hockey">Quellcode</a>
         <button class="knopf" type="button" id="herzKnopf" aria-pressed="false">♥ Herzschlag hören</button>
       </div>
@@ -709,7 +710,7 @@ footer a{color:var(--nachtink)}
   <div data-tab="Laufend">
   <h3 style="font:800 30px/1.1 var(--f-display)">Laufende Experimente</h3>
   <div class="laufend">
-    <div class="karte lauf-k"><b><span class="punkt-live"></span>Klanglabor</b><span>Die Musik wächst aus dem Herzschlag des Pucks: jede Farbe, die zurückkommt, bringt ein Instrument zurück. Zum Ausprobieren im Browser.</span><a href="https://recurrentanalytics.github.io/Hockey/labor/klang.html">Klanglabor öffnen ›</a></div>
+    <div class="karte lauf-k"><b><span class="punkt-live"></span>Klanglabor</b><span>Die Musik wächst aus dem Herzschlag des Pucks: jede Farbe, die zurückkommt, bringt ein Instrument zurück. Zum Hören kommt es mit der Demo.</span></div>
     <div class="karte lauf-k"><b><span class="punkt-live"></span>Leistungsprüfung bei jedem Push</b><span>Eine feste Kamerafahrt misst Bildzeiten; wird die Welt zu langsam, schlägt die CI an.</span><a href="https://github.com/recurrentanalytics/Hockey/actions">GitHub Actions ›</a></div>
     <div class="karte lauf-k"><b><span class="punkt-live"></span>Wetter-Sonden</b><span>Deterministische Tests fahren jede Wetterlage ab und vergleichen Grip, Tempo und Bremsweg mit Referenzwerten.</span><a href="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/tests/wetter.test.mjs">tests/wetter.test.mjs ›</a></div>
     <div class="karte lauf-k"><b><span class="punkt-live"></span>KI-Balance</b><span>36 Spiele KI gegen KI mit festen Seeds bei jedem Test: Die Tore pro Spiel müssen in einem Korridor bleiben.</span><a href="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hockey-game-v0a0yo/tests/simulation.test.mjs">tests/simulation.test.mjs ›</a></div>
@@ -725,7 +726,7 @@ footer a{color:var(--nachtink)}
     <div class="schritt"><h3>Aufgabe</h3><p>Erst nach einem Ja wird daraus ein Issue in Linear, mit Ziel, erlaubten Dateien und Abnahme.</p></div>
     <div class="schritt"><h3>Entwicklung</h3><p>Der Entwicklungs-Thread in Claude Code und seine Fach-Agenten (Rendering, Geodaten, Spiel, Welt, Geschichte, Klang, Oberfläche, Grafik, Tests) setzen um, jede Aufgabe in einem eigenen Arbeitsbaum.</p></div>
     <div class="schritt"><h3>Prüfung</h3><p>Asset-Prüfung, Offline-Liste, Hunderte Unit-Tests und Browser-Tests. Ein zweiter Agent liest den Diff gegen.</p></div>
-    <div class="schritt"><h3>Veröffentlichung</h3><p>Grüne Stände gehen auf GitHub und sind Minuten später spielbar. Diese Seite holt sich die Neuigkeiten stündlich.</p></div>
+    <div class="schritt"><h3>Veröffentlichung</h3><p>Grüne Stände gehen auf GitHub. Diese Seite holt sich die Neuigkeiten stündlich.</p></div>
     <div class="schritt"><h3>Aufsicht</h3><p>Ein eigener Governance-Thread hält Regeln, Kosten und dieses Werkstattbuch in Ordnung und fasst den Spielcode nicht an.</p></div>
   </div>
   <div class="regeln">
@@ -789,7 +790,7 @@ const SPIEL="https://github.com/recurrentanalytics/Hockey/blob/claude/inline-hoc
 (function nav(){
   const m=document.getElementById("taumeter"), links=[...document.querySelectorAll("#navlinks a")];
   /* the thaw meter shows how far through the chapters you are (see route) */
-  /* narrow windows: the chapters fold into a menu, so "Spielen" always stays visible */
+  /* narrow windows: the chapters fold into a menu, so the demo button always stays visible */
   const nav=document.querySelector("nav"), knopf=document.getElementById("navmenue");
   const zu=()=>{ nav.classList.remove("offen"); knopf.setAttribute("aria-expanded","false"); };
   knopf.onclick=e=>{ e.stopPropagation(); const auf=!nav.classList.contains("offen"); nav.classList.toggle("offen",auf); knopf.setAttribute("aria-expanded",String(auf)); if(auf) links.find(a=>!a.hidden)?.focus(); };

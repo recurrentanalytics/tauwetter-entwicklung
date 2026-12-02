@@ -2,7 +2,7 @@
 
 Die Entwicklungsseite von **Tauwetter – Das Hockeyherz von Hannover**: Chronik aller Commits, Galerie der freigegebenen Grafiken, Roadmap, Entscheidungen und wie das Spiel gebaut wird.
 
-- Spiel: https://recurrentanalytics.github.io/Hockey/welt.html · Quellcode: https://github.com/recurrentanalytics/Hockey
+- Spiel: in Entwicklung, eine spielbare Demo kommt demnächst · Quellcode: https://github.com/recurrentanalytics/Hockey
 - Die Seite ist reines HTML ohne Build-Schritt (`index.html`), die Daten liegen in `daten/` und `bilder/`.
 
 ## Aktualisierung

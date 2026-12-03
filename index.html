@@ -536,7 +536,7 @@ footer a{color:var(--nachtink)}
 .godotbilder figcaption{font-size:14px;margin-top:6px;opacity:.9}
 .godotbilder figcaption b{margin-right:6px}
 .godotbilder .breit{grid-column:1/-1}
-@media (min-width:1000px){.godotbilder{grid-template-columns:repeat(3,1fr)}.godotbilder .letzt{grid-column:span 2}.godotbilder .letzt img{aspect-ratio:32/9}}
+@media (min-width:1000px){.godotbilder{grid-template-columns:repeat(3,1fr)}.godotbilder .letzt{grid-column:span 2}.godotbilder .letzt img{aspect-ratio:32/9}.godotbilder.zwei{grid-template-columns:repeat(2,1fr)}}
 .godotbilder .breit img{aspect-ratio:auto}
 .godotblender{margin-top:0}
 .godotspalten{display:grid;grid-template-columns:3fr 2fr;gap:34px;margin-top:30px}
@@ -614,14 +614,12 @@ footer a{color:var(--nachtink)}
   <div data-tab="Kulisse aus Blender">
   <div class="kopf godotblender"><h3>Kulisse aus Blender</h3>
     <p>Seit dem 2. Dezember baut Tauwetter seine 3D-Kulisse auch in Blender, alles als Pappmodell: Fasen, Leimfugen, helle Schnittkanten. Die Quelle ist jeweils ein Skript, das das Modell erzeugt, keine Blender-Datei. Die Figuren bleiben Pixel-Kunst. Neu dabei: ein Stadtbahnwagen und ein Räumfahrzeug aus Pappe.</p></div>
-  <div class="godotbilder">
+  <div class="godotbilder zwei">
     <figure class="breit"><img src="medien/godot/blender-vergleich.jpg" alt="Vergleich: links eine Straße mit kastenförmigen Autos, rechts dieselbe Straße mit genaueren Blender-Autos" loading="lazy"><figcaption><b>Vorher, nachher</b> Links die alten Kisten, rechts die Autos aus Blender, dieselbe Straße im Spiel.</figcaption></figure>
     <figure><img src="medien/godot/blender-auto.jpg" alt="Blender: ein graues Auto aus Pappe mit Radkästen und Fensterrahmen" loading="lazy"><figcaption><b>Das Auto</b> 572 Dreiecke, steht 568-mal in der Stadt.</figcaption></figure>
     <figure><img src="medien/godot/blender-bus.jpg" alt="Blender: ein Linienbus aus Pappe" loading="lazy"><figcaption><b>Der Bus</b> 12 Meter, fährt auf echten Linien und hält an echten Haltestellen.</figcaption></figure>
     <figure><img src="medien/godot/blender-raeumer.jpg" alt="Godot: das Kind vor einem grünlich-grauen Räumfahrzeug aus Pappe mit Schild, daneben Laternen" loading="lazy"><figcaption><b>Der Räumer</b> Schiebt im Takt das Papier zu Haufen. Neu seit dem 2. Dezember.</figcaption></figure>
     <figure><img src="medien/godot/blender-bahn.jpg" alt="Godot: ein Stadtbahnwagen aus heller Pappe im Papiersturm" loading="lazy"><figcaption><b>Die Stadtbahn</b> Fährt auf den echten Linien von Hannover, gebaut aus Pappe.</figcaption></figure>
-    <figure><img src="medien/godot/blender-bagger.jpg" alt="Blender: ein Schaufelradbagger aus Karton mit Ausleger und Schaufelrad" loading="lazy"><figcaption><b>Der Bagger</b> Aus Karton und Papier, Kulisse für das Intro.</figcaption></figure>
-    <figure><img src="medien/godot/blender-tagebau.jpg" alt="Blender: Bagger, Förderbänder, Gerüste und kleine Restbäume aus Karton auf grauer Fläche" loading="lazy"><figcaption><b>Der Tagebau</b> Bänder, Gerüste und Restbäume dazu, alles aus Karton.</figcaption></figure>
   </div>
   <p class="quelle">Modelle: eigene Blender-Skripte (Blender 5.2). Kontrollbilder aus Blender, der Vergleich aus Godot.</p>
   </div>
@@ -1210,7 +1208,7 @@ function anfang(ar){
   const st=document.getElementById("startAnfang"); st.hidden=false; st.innerHTML=document.getElementById("anfangInhalt").innerHTML;
 }
 function streifen(){
-  const L=["erde","anflug","stadt","gasse","auto-kind","strasse","freunde","oben","fund","flieger","sturm","mittelkreis","daemmerung","blender-raeumer","blender-bahn","blender-bagger"];
+  const L=["erde","anflug","stadt","gasse","auto-kind","strasse","freunde","oben","fund","flieger","sturm","mittelkreis","daemmerung","blender-raeumer","blender-bahn"];
   const a=document.getElementById("streifen"), zug=neu("div",{className:"zug"});
   for(const runde of [0,1]) for(const n of L) zug.append(neu("img",{src:"medien/godot/"+n+".jpg",alt:"",loading:"lazy"}));
   a.append(zug); a.hidden=false;
@@ -1372,7 +1370,7 @@ function kacheln(ch,ga,sh,ar){
   const skater=G.find(a=>a.id==="character.skater.stride");
   const K=[
     {href:"#godot",klasse:"gross",img:"medien/godot/auto-kind.jpg",zahl:GODOT_COMMITS,heiss:true,titel:"Commits in Godot",klein:"Bilder aus dem Spiel, Beschlüsse, Plan"},
-    {href:"#godot",tab:"Kulisse aus Blender",klasse:"breit",img:"medien/godot/blender-raeumer.jpg",zahl:7,titel:"Modelle aus Blender",klein:"Auto, Bus, Bahn, Räumer, Tagebau"},
+    {href:"#godot",tab:"Kulisse aus Blender",klasse:"breit",img:"medien/godot/blender-raeumer.jpg",zahl:4,titel:"Fahrzeuge aus Blender",klein:"Auto, Bus, Stadtbahn, Räumer"},
     {href:"#hintergrund",img:ar?.artikel?.[0]?.foto,zahl:ar?.artikel?.length||0,titel:"Gedanken",klein:"Warum es Tauwetter gibt"},
     {href:"#werkstatt",img:"medien/godot/erde.jpg",zahl:6,titel:"Schritte bis ins Spiel",klein:"Mensch, Agenten, Regeln"},
     {href:"#bilderbogen",archiv:1,img:bild?.datei,zahl:sh?.length||0,titel:"Bilder",klein:"Heute und früher",nur:!!sh?.length},

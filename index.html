@@ -83,6 +83,8 @@ nav .marke{font:700 19px var(--f-pixel);text-decoration:none;color:var(--nachtin
 nav .marke i{width:12px;height:12px;border-radius:50%;background:var(--puck);box-shadow:0 0 12px var(--puck);display:inline-block}
 nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;margin-right:6px;min-width:0}
 nav .links::-webkit-scrollbar{display:none}
+nav .navarchiv{font:11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--nachtmuted);opacity:.6;align-self:center;padding:0 4px 0 12px;border-left:1px solid var(--nachtrule);margin-left:6px;white-space:nowrap}
+nav a.k.ark{opacity:.75}
 nav a.k{font:500 14px var(--f-pixel);text-decoration:none;color:var(--nachtmuted);padding:6px 10px;border-radius:4px;white-space:nowrap}
 nav a.k:hover{color:#fff} nav a.k.an{color:#fff;background:rgba(255,255,255,.08)}
 .taumeter{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:left;transform:scaleX(var(--tau,0));background:linear-gradient(90deg,var(--ice),var(--thaw),var(--puck))}
@@ -98,6 +100,7 @@ nav .menue[aria-expanded="true"]{background:rgba(255,255,255,.14)}
   nav .links{display:none;position:absolute;right:0;top:100%;margin:6px 0 0;flex-direction:column;gap:2px;min-width:220px;max-width:calc(100vw - 32px);padding:8px;background:var(--nacht);border:1px solid var(--nachtrule);border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.45);overflow:visible}
   nav.offen .links{display:flex}
   nav a.k{font-size:16px;padding:10px 12px}
+  nav .navarchiv{border-left:0;border-top:1px solid var(--nachtrule);margin:6px 0 0;padding:10px 12px 2px}
 }
 @media (max-width:640px){nav .knopf{padding:7px 12px;font-size:14px}nav .inner{gap:6px 10px}}
 @media (max-width:520px){nav .marke .lang{display:none}nav .marke{font-size:17px}}
@@ -127,6 +130,10 @@ nav .menue[aria-expanded="true"]{background:rgba(255,255,255,.14)}
 .kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px;position:relative;z-index:2}
 .startgeschichte{padding:56px 0 0}
 .kapitelkopf{margin:40px 0 12px}
+.archivkopf{margin-top:34px;opacity:.75}
+.kacheln.archiv{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:118px}
+.kacheln.archiv .kachel-ue b{font-size:clamp(24px,2.2vw,32px)}
+.kacheln.archiv .kachel-ue{filter:saturate(.75)}
 .filmstreifen{display:block;overflow:hidden;margin-top:40px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .filmstreifen .zug{display:flex;gap:10px;width:max-content;animation:zug 90s linear infinite}
 .filmstreifen:hover .zug{animation-play-state:paused}
@@ -145,7 +152,7 @@ nav .menue[aria-expanded="true"]{background:rgba(255,255,255,.14)}
 .kachel-ue.gross{grid-column:span 2;grid-row:span 2}
 .kachel-ue.breit{grid-column:span 2}
 .kachel-ue .zahl-heiss{color:var(--thaw)}
-@media (max-width:900px){.kacheln{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}.kachel-ue.gross{grid-row:span 2}}
+@media (max-width:900px){.kacheln.archiv{grid-template-columns:repeat(2,minmax(0,1fr))}.kacheln.archiv .kachel-ue:first-child{grid-column:span 2}.kacheln{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}.kachel-ue.gross{grid-row:span 2}}
 @media (max-width:520px){.kacheln{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:120px;gap:8px}.kachel-ue{padding:10px 11px}.kachel-ue.gross,.kachel-ue.breit{grid-column:auto;grid-row:auto}.kachel-ue.gross{grid-column:span 2;grid-row:span 1}
   .kachel-ue b{font-size:26px}.kachel-ue span{font-size:13.5px;line-height:1.2}.kachel-ue small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
@@ -529,11 +536,14 @@ footer a{color:var(--nachtink)}
 .godotbilder figcaption{font-size:14px;margin-top:6px;opacity:.9}
 .godotbilder figcaption b{margin-right:6px}
 .godotbilder .breit{grid-column:1/-1}
+@media (min-width:1000px){.godotbilder{grid-template-columns:repeat(3,1fr)}.godotbilder .letzt{grid-column:span 2}.godotbilder .letzt img{aspect-ratio:32/9}}
 .godotbilder .breit img{aspect-ratio:auto}
-.godotblender{margin-top:34px}
+.godotblender{margin-top:0}
 .godotspalten{display:grid;grid-template-columns:3fr 2fr;gap:34px;margin-top:30px}
 .godotspalten ul,.godotspalten ol{padding-left:20px;margin:10px 0 0}
 .godotspalten li{margin-bottom:9px}
+.archivhinweis{font:13px/1.5 var(--f-mono);border:1px dashed var(--rule);border-radius:6px;padding:8px 12px;margin:0 0 22px;opacity:.85}
+.nacht .archivhinweis{border-color:var(--nachtrule)}
 .godotnotiz{font-size:14px;opacity:.75;margin-top:18px}
 @media (max-width:720px){.godotspalten{grid-template-columns:1fr}.godotzahlen{grid-template-columns:1fr}.godotbilder{grid-template-columns:1fr}}
 .demohinweis{margin:14px 0 18px;padding:10px 14px;border-left:3px solid var(--thaw);background:color-mix(in srgb,var(--thaw) 12%,transparent);border-radius:4px}
@@ -545,7 +555,7 @@ footer a{color:var(--nachtink)}
   <a class="marke" href="#start"><i aria-hidden="true"></i><span><span class="lang">Tauwetter-</span>Werkstatt</span></a>
   <button class="menue" type="button" id="navmenue" aria-expanded="false" aria-controls="navlinks">Kapitel ▾</button>
   <div class="links" id="navlinks">
-    <a class="k" href="#anfang" hidden>Wie alles anfing</a><a class="k" href="#godot">Godot</a><a class="k" href="#hintergrund">Hintergrund</a><a class="k" href="#bilderbogen">Bilder</a><a class="k" href="#chronik">Chronik</a><a class="k" href="#galerie">Galerie</a><a class="k" href="#plan">Plan</a><a class="k" href="#technik">Technik</a><a class="k" href="#werkstatt">Wie wir bauen</a>
+    <a class="k" href="#anfang" hidden>Wie alles anfing</a><a class="k" href="#godot">Godot</a><a class="k" href="#hintergrund">Hintergrund</a><a class="k" href="#werkstatt">Wie wir bauen</a><span class="navarchiv" aria-hidden="true">Archiv</span><a class="k ark" href="#bilderbogen">Bilder</a><a class="k ark" href="#chronik">Chronik</a><a class="k ark" href="#galerie">Galerie</a><a class="k ark" href="#plan">Plan</a><a class="k ark" href="#technik">Technik</a>
   </div>
   <a class="knopf heiss" href="#godot">Demo bald ▸</a>
 </div><div class="taumeter" id="taumeter" aria-hidden="true"></div></nav>
@@ -570,18 +580,19 @@ footer a{color:var(--nachtink)}
 </header>
 
 <main>
-<section class="gutter nacht" id="ueberblick" aria-label="Überblick"><div class="inner"><div class="anfang startgeschichte" id="startAnfang" hidden></div><a class="filmstreifen" id="streifen" href="#bilderbogen" aria-label="Bilder aus dem Spiel ansehen" hidden></a><div class="eyebrow kapitelkopf">Kapitel</div><div class="kacheln" id="kacheln"></div><div class="ticker" id="ticker" aria-live="polite" hidden></div></div></section>
+<section class="gutter nacht" id="ueberblick" aria-label="Überblick"><div class="inner"><div class="anfang startgeschichte" id="startAnfang" hidden></div><a class="filmstreifen" id="streifen" href="#godot" aria-label="Bilder aus der Godot-Fassung ansehen" hidden></a><div class="eyebrow kapitelkopf">Jetzt · Godot, seit 1. Dezember 2026</div><div class="kacheln" id="kacheln"></div><div class="eyebrow kapitelkopf archivkopf">Archiv · Browser-Fassung bis 30. November 2026</div><div class="kacheln archiv" id="kachelnArchiv"></div><div class="ticker" id="ticker" aria-live="polite" hidden></div></div></section>
 
 <section class="band gutter" id="anfang" hidden><div class="inner"><div class="anfang" id="anfangInhalt"></div></div></section>
 
-<section class="band gutter nacht" id="godot"><div class="inner">
+<section class="band gutter nacht" id="godot"><div class="inner" data-reiter>
   <div class="kopf"><div class="eyebrow">Kurswechsel · seit 1. Dezember 2026</div><h2>Tauwetter zieht nach Godot um</h2>
     <p>Bis Ende November lief Tauwetter im Browser. Seit dem 1. Dezember wird das Spiel in der Spiel-Engine Godot 4.7 gebaut. Das Browserspiel ist eingefroren: Es bekommt nur noch Fehlerbehebungen und dient als Vorlage, an der sich die Godot-Fassung messen lassen muss.</p></div>
   <div class="godotzahlen">
-    <div><b>350</b><span>Commits in den ersten zwei Tagen in Godot</span></div>
+    <div><b>465</b><span>Commits in den ersten zwei Tagen in Godot</span></div>
     <div><b>≈ 90 %</b><span>des Browserspiels schon übertragen</span></div>
     <div><b>1</b><span>Ziel zuerst: ein Prolog, der richtig sitzt</span></div>
   </div>
+  <div data-tab="Bilder aus dem Spiel">
   <div class="godotbilder">
     <figure><img src="medien/godot/erde.jpg" alt="Godot: Nordwesteuropa aus dem All, Satellitenbild mit Küsten von Großbritannien bis Dänemark" loading="lazy"><figcaption><b>Vom All</b> Der Anflug beginnt über Europa und sinkt ohne Schnitt bis zum Boni.</figcaption></figure>
     <figure><img src="medien/godot/anflug.jpg" alt="Godot: Flug über das graue Hannover, Häuser aus dem 3D-Modell, darunter ein Untertitel" loading="lazy"><figcaption><b>Der Anflug</b> Unter den Wolken: das graue Luftbild von Hannover.</figcaption></figure>
@@ -596,19 +607,25 @@ footer a{color:var(--nachtink)}
     <figure><img src="medien/godot/sturm.jpg" alt="Godot: das Kind im Papiersturm, um es herum ein Schein in Rot" loading="lazy"><figcaption><b>Der Papiersturm</b> Draußen ist niemand mehr, nur das Kind und der rote Puck.</figcaption></figure>
     <figure><img src="medien/godot/mittelkreis.jpg" alt="Godot: auf dem Boni taut um das Kind ein großer Kreis, die Linien des Bolzplatzes kommen hervor" loading="lazy"><figcaption><b>Tauen auf dem Boni</b> Erst wenn der Puck gespielt ist, taut es. Die Linien des Bolzplatzes kommen zurück.</figcaption></figure>
     <figure><img src="medien/godot/daemmerung.jpg" alt="Godot: in der Dämmerung leuchten Fenster warm, das Kind trägt den Puck als Licht" loading="lazy"><figcaption><b>Heimweg</b> Die ersten Fenster leuchten, der Puck wärmt.</figcaption></figure>
-    <figure><img src="medien/godot/erster-versuch.jpg" alt="Erster Godot-Prototyp: eine Figur mit Schläger auf einer verschneiten Eisfläche mit Bande" loading="lazy"><figcaption><b>Der allererste Versuch</b> Mittags am 1. Dezember, nur ein Technik-Test: Eisfläche, Puck, Tauen. Mit Schnee, den es im Fluch gar nicht gibt.</figcaption></figure>
+    <figure class="letzt"><img src="medien/godot/erster-versuch.jpg" alt="Erster Godot-Prototyp: eine Figur mit Schläger auf einer verschneiten Eisfläche mit Bande" loading="lazy"><figcaption><b>Der allererste Versuch</b> Mittags am 1. Dezember, nur ein Technik-Test: Eisfläche, Puck, Tauen. Mit Schnee, den es im Fluch gar nicht gibt.</figcaption></figure>
   </div>
   <p class="quelle">Bilder aus der Godot-Fassung, Stand 1. und 2. Dezember 2026; das letzte aus dem ersten Prototyp. Luftbild: GeoBasis-DE / LGLN, CC BY 4.0. Satellitenbild: EOxCloudless (cloudless.eox.at) von EOX IT Services GmbH, enthält veränderte Copernicus-Sentinel-Daten 2016, CC BY 4.0. Stadtmodell LoD2, ALKIS: GeoBasis-DE / LGLN, CC BY 4.0. Straßen, Bäume: OpenStreetMap-Mitwirkende, ODbL.</p>
+  </div>
+  <div data-tab="Kulisse aus Blender">
   <div class="kopf godotblender"><h3>Kulisse aus Blender</h3>
-    <p>Seit dem 2. Dezember baut Tauwetter seine 3D-Kulisse auch in Blender, alles als Pappmodell: Fasen, Leimfugen, helle Schnittkanten. Die Quelle ist jeweils ein Skript, das das Modell erzeugt, keine Blender-Datei. Die Figuren bleiben Pixel-Kunst.</p></div>
+    <p>Seit dem 2. Dezember baut Tauwetter seine 3D-Kulisse auch in Blender, alles als Pappmodell: Fasen, Leimfugen, helle Schnittkanten. Die Quelle ist jeweils ein Skript, das das Modell erzeugt, keine Blender-Datei. Die Figuren bleiben Pixel-Kunst. Neu dabei: ein Stadtbahnwagen und ein Räumfahrzeug aus Pappe.</p></div>
   <div class="godotbilder">
     <figure class="breit"><img src="medien/godot/blender-vergleich.jpg" alt="Vergleich: links eine Straße mit kastenförmigen Autos, rechts dieselbe Straße mit genaueren Blender-Autos" loading="lazy"><figcaption><b>Vorher, nachher</b> Links die alten Kisten, rechts die Autos aus Blender, dieselbe Straße im Spiel.</figcaption></figure>
     <figure><img src="medien/godot/blender-auto.jpg" alt="Blender: ein graues Auto aus Pappe mit Radkästen und Fensterrahmen" loading="lazy"><figcaption><b>Das Auto</b> 572 Dreiecke, steht 568-mal in der Stadt.</figcaption></figure>
     <figure><img src="medien/godot/blender-bus.jpg" alt="Blender: ein Linienbus aus Pappe" loading="lazy"><figcaption><b>Der Bus</b> 12 Meter, fährt auf echten Linien und hält an echten Haltestellen.</figcaption></figure>
+    <figure><img src="medien/godot/blender-raeumer.jpg" alt="Godot: das Kind vor einem grünlich-grauen Räumfahrzeug aus Pappe mit Schild, daneben Laternen" loading="lazy"><figcaption><b>Der Räumer</b> Schiebt im Takt das Papier zu Haufen. Neu seit dem 2. Dezember.</figcaption></figure>
+    <figure><img src="medien/godot/blender-bahn.jpg" alt="Godot: ein Stadtbahnwagen aus heller Pappe im Papiersturm" loading="lazy"><figcaption><b>Die Stadtbahn</b> Fährt auf den echten Linien von Hannover, gebaut aus Pappe.</figcaption></figure>
     <figure><img src="medien/godot/blender-bagger.jpg" alt="Blender: ein Schaufelradbagger aus Karton mit Ausleger und Schaufelrad" loading="lazy"><figcaption><b>Der Bagger</b> Aus Karton und Papier, Kulisse für das Intro.</figcaption></figure>
     <figure><img src="medien/godot/blender-tagebau.jpg" alt="Blender: Bagger, Förderbänder, Gerüste und kleine Restbäume aus Karton auf grauer Fläche" loading="lazy"><figcaption><b>Der Tagebau</b> Bänder, Gerüste und Restbäume dazu, alles aus Karton.</figcaption></figure>
   </div>
   <p class="quelle">Modelle: eigene Blender-Skripte (Blender 5.2). Kontrollbilder aus Blender, der Vergleich aus Godot.</p>
+  </div>
+  <div data-tab="Beschlüsse und Plan">
   <div class="godotspalten">
     <div><h3>Was beschlossen ist</h3><ul>
       <li><b>Godot statt Browser.</b> Der Prolog wird in Godot fertig, alle weiteren Kapitel entstehen nur noch dort.</li>
@@ -621,6 +638,8 @@ footer a{color:var(--nachtink)}
       <li><b>Rot gehört allein dem Herzen.</b> Knöpfe und Farben im Spiel sind orange statt rot. Das eigene Haus schimmert in Weißgold.</li>
       <li><b>Spielen befreit.</b> Am Ende des Prologs schnipst das Kind den Puck ins Tor des Bolzplatzes. Erst dann taut es.</li>
       <li><b>Blender für die Kulisse.</b> Fahrzeuge und Bauten kommen als Pappmodell aus Blender, die Figuren bleiben Pixel.</li>
+      <li><b>Miniatur-Look.</b> Von oben wirkt die Stadt durch Tiefenschärfe wie ein Modell auf dem Tisch.</li>
+      <li><b>Tauen in Ringen.</b> Das Papier löst sich Ring für Ring vom wachsenden Taukreis. Darunter kommen Klinker und Dachziegel zurück.</li>
       <li><b>Ein Klang-Konzept.</b> Gleich laut über alle Stationen, und beim Fund eine echte Stille.</li>
       <li><b>Jugendliche bleiben bunt wie Kinder.</b> Grau sind im Fluch nur die Erwachsenen.</li>
     </ul></div>
@@ -630,7 +649,8 @@ footer a{color:var(--nachtink)}
       <li><b>Android.</b> Eine erste Test-App, gemessen auf dem Handy.</li>
       <li><b>Trailer.</b> Mit ihm wird auch der Godot-Code öffentlich. Bis dahin bleibt er privat.</li>
     </ol>
-    <p class="godotnotiz">Die Abschnitte darunter (Bilder, Chronik, Galerie, Plan, Technik) zeigen noch die Browser-Fassung bis Ende November.</p></div>
+    <p class="godotnotiz">Die Kapitel unter „Archiv“ (Bilder, Chronik, Galerie, Plan, Technik) zeigen die Browser-Fassung bis Ende November.</p></div>
+  </div>
   </div>
 </div></section>
 
@@ -643,9 +663,55 @@ footer a{color:var(--nachtink)}
   <div class="karussell"><div class="spur" id="artikelspur" style="--spalte:minmax(270px,31%)"></div><div class="punkte" data-fuer="artikelspur"></div></div>
 </div></section>
 
-<section class="band nacht gutter" id="bilderbogen" hidden><div class="inner">
+<section class="band gutter taut kalt" id="werkstatt"><div class="inner">
+  <div class="kopf" style="margin-bottom:30px"><div class="eyebrow">Wie wir bauen</div><h2>Ein Mensch, ein paar Agenten, klare Regeln</h2>
+    <p>Tauwetter entwickelt eine Person zusammen mit KI-Agenten. Die Agenten schreiben Code, Tests und Doku. Was ins Spiel kommt und wie es aussieht, entscheidet der Mensch.</p></div>
+  <div class="fluss">
+    <div class="schritt"><h3>Idee</h3><p>Einfälle aus Gesprächen, vom Platz oder aus dem Chat landen mit Quelle im Notizbuch.</p></div>
+    <div class="schritt"><h3>Aufgabe</h3><p>Erst nach einem Ja wird daraus ein Issue in Linear, mit Ziel und Abnahme. Beschlüsse stehen mit Datum und Grund in einem eigenen Register.</p></div>
+    <div class="schritt"><h3>Entwicklung</h3><p>Eine Hauptsitzung in Claude Code führt die Stränge: Prolog, Hockey, Rendering, Geodaten, Oberfläche, Geschichte, Grafik, Klang. Jeder baut in Godot 4.7 in seinem eigenen Arbeitsbaum, zusammengeführt wird an einer Stelle.</p></div>
+    <div class="schritt"><h3>Prüfung</h3><p>Ein Qualitätstor mit statischer Prüfung, Unit-Tests, Neustart- und Exporttest und einem Datenschutz-Prüfer. Läufe mit Spielfenster gehen nacheinander durch ein gemeinsames Testfenster.</p></div>
+    <div class="schritt"><h3>Abnahme</h3><p>Neue Looks kommen als Vergleichsblatt zur Wahl, der Prolog wird in Spielrunden mit Bewertungsbogen abgenommen. Der Godot-Code bleibt bis zum Trailer privat.</p></div>
+    <div class="schritt"><h3>Aufsicht</h3><p>Ein eigener Governance-Thread hält Regeln, Kosten und dieses Werkstattbuch in Ordnung und fasst den Spielcode nicht an.</p></div>
+  </div>
+  <div class="regeln">
+    <div class="regel"><b>Grafik nur mit Wahl</b><span>SpriteCook liefert Entwürfe. Ins Spiel kommt nur, was gewählt und freigegeben ist.</span></div>
+    <div class="regel"><b>Keine echten Namen</b><span>Die Kinder heißen im Code „Kind A“ und „Kind B“. Echte Namen bleiben auf dem Gerät.</span></div>
+    <div class="regel"><b>Erst grün, dann hoch</b><span>Ohne bestandene Prüfungen wird nichts veröffentlicht.</span></div>
+    <div class="regel"><b>Echter Ort</b><span>Häuser, Bäume, Laternen und Bänke stammen aus offenen Daten von Land und Stadt (LGLN, OpenStreetMap).</span></div>
+  </div>
+  <div class="fuss" id="fussabdruck" hidden>
+    <div class="kopf"><div class="eyebrow">Fußabdruck</div><h3>Was die Entwicklung mit Claude an Strom, Wasser und CO₂ kostet</h3>
+      <p>Jede Antwort eines KI-Modells läuft in einem Rechenzentrum. Wie viel Strom das genau braucht, veröffentlicht Anthropic nicht. Darum steht hier eine Schätzung mit Spanne: der dicke Wert ist die beste Schätzung, klein darunter steht, wie weit es realistisch danebenliegen kann.</p></div>
+    <div class="fusskacheln" id="fussKacheln"></div>
+    <div class="fusskurve"><div class="fusstitel">Strom pro Tag <span>Linie = beste Schätzung, Fläche = Spanne, schraffiert = geschätzt, * = Tag läuft noch</span></div><svg id="fussKurve" role="img" aria-label="Strom pro Tag"></svg></div>
+    <div class="fussluecke" id="fussLuecke"><b>Lücke vor dem 27.11.2026</b> Die ersten Commits entstanden in einer Cloud-Sitzung auf claude.ai. Dafür gibt es keine Messdaten.</div>
+    <table class="fussmodelle" id="fussModelle"></table>
+    <details class="fussmethode"><summary>Wie gerechnet wird</summary>
+      <p><b>Zählen.</b> Ein Skript liest am Mac die Protokolle von Claude Code und zählt je Tag und Modell die Token: was das Modell liest (Eingabe, Cache) und was es schreibt (Ausgabe). Auf diese Seite kommen nur diese Tagessummen, keine Inhalte.</p>
+      <p><b>Gewichten.</b> Ein geschriebenes Token kostet am meisten Rechenzeit, ein aus dem Cache gelesenes sehr wenig. Die Token werden darum nach dem Preisverhältnis gewichtet (Ausgabe 1, Cache schreiben 0,25, Eingabe 0,2, Cache lesen 0,02) und nach Modellgröße (Fable 2, Opus 1, Sonnet 0,5, Haiku 0,025). Das ergibt „Opus-Ausgabe-Äquivalente“.</p>
+      <p><b>Umrechnen.</b> Strom 0,5 bis 3 mWh je Äquivalent (beste Schätzung 1,5), Kühlung im Rechenzentrum eingerechnet. Wasser im Rechenzentrum 0,2 bis 1,8 l je kWh (1), für die Stromerzeugung noch einmal 1 bis 4 l je kWh (2,5). CO₂ 0,1 bis 0,4 kg je kWh (0,35).</p>
+      <p><b>Woher die Werte kommen.</b> Hochgerechnet von veröffentlichten Messungen für kleinere Modelle: Google (August 2025) nennt für eine mittlere Gemini-Anfrage 0,24 Wh und 0,26 ml Wasser, Epoch AI (2025) schätzt etwa 0,3 Wh für eine GPT-4o-Anfrage. Eine Programmier-Sitzung mit langen Texten im Gedächtnis ist viel größer als so eine Anfrage, darum die weite Spanne.</p>
+      <p><b>Die Zeit davor.</b> Die ersten Commits entstanden in einer Cloud-Sitzung auf claude.ai, für die es keine Token-Zahlen gibt. Geschätzt wird sie über die Commits: Verbrauch der gemessenen Zeit geteilt durch die Commits in dieser Zeit (Spiel-Repo mit allen Zweigen und Godot-Repo), mal die Commits davor. Angenommen wird dieselbe Mischung der Modelle. Weil das grob ist, ist die Spanne doppelt so weit.</p>
+      <p><b>Nicht enthalten.</b> Das Training der Modelle (lässt sich nicht einem Projekt zurechnen), die SpriteCook-Bilder (unter 1 kWh), GitHub Actions (wenige kWh) und der Mac selbst (1 bis 2 kWh).</p>
+      <p><b>Vergleiche.</b> Eine Handyladung etwa 15 Wh, eine Kanne Tee (1 l Wasser kochen) etwa 0,1 kWh. Eine Gießkanne 10 l, eine Toilettenspülung 6 l, eine Badewanne 150 l, ein Gießgang für einen jungen Straßenbaum etwa 100 l. Ein Stadtbaum bindet etwa 10 bis 20 kg CO₂ im Jahr, ein Benziner stößt etwa 170 g je km aus. Die Vergleiche nutzen die beste Schätzung.</p>
+      <p class="quelle" id="fussStand"></p>
+    </details>
+    <details class="fussmethode fussideen"><summary>Ideen zum Ausgleichen</summary>
+      <p>Nur Anregungen, kein Versprechen. Ein Fußabdruck lässt sich nicht wegzaubern, aber man kann an anderer Stelle etwas Gutes tun.</p>
+      <ul>
+        <li><b>Wasser:</b> eine <a href="https://www.hannover.de/Kultur-Freizeit/Naherholung/Infos,-Projekte,-Termine/Mitmachen/Baumpatenschaften-in-Hannover">Baumpatenschaft</a> für einen Straßenbaum in Hannover übernehmen und ihn im Sommer gießen.</li>
+        <li><b>CO₂:</b> einen jungen Stadtbaum stiften, über <a href="https://www.hannover.de/Leben-in-der-Region-Hannover/Verwaltungen-Kommunen/Die-Verwaltung-der-Landeshauptstadt-Hannover/Dezernate-und-Fachbereiche-der-LHH/Wirtschaft-und-Umwelt/Fachbereich-Umwelt-und-Stadtgrün/Initiativen-und-Veranstaltungen/Mein-Baum-für-Hannover">„Mein Baum für Hannover“</a>.</li>
+        <li><b>CO₂ genau:</b> EU-Emissionszertifikate kaufen und stilllegen lassen, bei etwa 80 bis 90 € je Tonne. <span id="fussIdeeZert"></span></li>
+        <li><b>Strom:</b> eigener Solarstrom, ein Balkonkraftwerk mit 800 W liefert in Hannover grob 600 bis 700 kWh im Jahr. <span id="fussIdeeSolar"></span> Oder mitmachen bei der <a href="https://www.hannover.de/Leben-in-der-Region-Hannover/Umwelt-Nachhaltigkeit/Klimaschutz-Energie/Klimaschutz-konkret/Regionsweite-B%c3%bcrgerenergiegenossenschaft">Bürgerenergie in der Region</a>, die gerade geplant wird.</li>
+      </ul>
+    </details>
+  </div>
+</div></section>
+
+<section class="band nacht gutter" id="bilderbogen" data-archiv hidden><div class="inner"><p class="archivhinweis"><b>Archiv.</b> Dieses Kapitel zeigt die Browser-Fassung bis 30. November 2026. Was jetzt passiert, steht unter <a href="#godot">Godot</a>.</p>
   <div class="kopfzeile">
-    <div class="kopf"><div class="eyebrow">Aus der Werkstatt</div><h2>So sah es aus, so sieht es aus</h2>
+    <div class="kopf"><div class="eyebrow">Archiv · Browser-Fassung · Bilder</div><h2>So sah es aus, so sieht es aus</h2>
       <p>Bilder aus dem Spiel, quer durch Ansichten, Tageszeiten und Jahreszeiten, und aus früheren Ständen.</p></div>
     <div class="pfeile" data-fuer="diaspur"></div>
   </div>
@@ -654,8 +720,8 @@ footer a{color:var(--nachtink)}
   <div class="karussell"><div class="spur" id="diaspur"></div><div class="punkte" data-fuer="diaspur"></div></div>
 </div></section>
 
-<section class="band nacht gutter taut kalt" id="chronik"><div class="inner">
-  <div class="kopf" style="margin-bottom:22px"><div class="eyebrow">Chronik</div><h2>Fünf Tage, alles taut</h2>
+<section class="band nacht gutter taut kalt" id="chronik" data-archiv><div class="inner"><p class="archivhinweis"><b>Archiv.</b> Dieses Kapitel zeigt die Browser-Fassung bis 30. November 2026. Was jetzt passiert, steht unter <a href="#godot">Godot</a>.</p>
+  <div class="kopf" style="margin-bottom:22px"><div class="eyebrow">Archiv · Browser-Fassung · Chronik</div><h2>Fünf Tage, alles taut</h2>
     <p>Jeder Punkt ist eine Änderung am Spiel, einsortiert in Themen. Die Farbe taut mit der Zeit von Eisgrau zu Puckrot. Spiel die Entwicklung ab oder tippe einen Punkt an.</p></div>
   <div class="steuer">
     <button class="knopf heiss" id="abspielen" type="button">▶ Alles in 20 Sekunden</button>
@@ -671,16 +737,16 @@ footer a{color:var(--nachtink)}
   <div class="unten"><div class="karte detail" id="detail" aria-live="polite"></div><div class="karte liste" id="liste"></div></div>
 </div></section>
 
-<section class="band gutter taut kalt" id="galerie"><div class="inner">
-  <div class="kopf" style="margin-bottom:22px"><div class="eyebrow">Galerie</div><h2>Jede Figur ist ausgesucht</h2>
+<section class="band gutter taut kalt" id="galerie" data-archiv><div class="inner"><p class="archivhinweis"><b>Archiv.</b> Dieses Kapitel zeigt die Browser-Fassung bis 30. November 2026. Was jetzt passiert, steht unter <a href="#godot">Godot</a>.</p>
+  <div class="kopf" style="margin-bottom:22px"><div class="eyebrow">Archiv · Browser-Fassung · Galerie</div><h2>Jede Figur ist ausgesucht</h2>
     <p>Die Grafiken entstehen mit SpriteCook. Für jedes Bild gibt es mehrere Entwürfe; ins Spiel kommt nur, was der Besitzer gewählt und freigegeben hat. Originalpixel, nur vergrößert.</p></div>
   <div class="parade" id="parade" aria-hidden="true"><div class="wand" id="wand"></div></div>
   <div id="regale" data-reiter></div>
 </div></section>
 
-<section class="band gutter taut kalt" id="plan"><div class="inner" data-reiter>
+<section class="band gutter taut kalt" id="plan" data-archiv><div class="inner" data-reiter><p class="archivhinweis"><b>Archiv.</b> Dieses Kapitel zeigt die Browser-Fassung bis 30. November 2026. Was jetzt passiert, steht unter <a href="#godot">Godot</a>.</p>
   <div class="kopfzeile">
-    <div class="kopf"><div class="eyebrow">Plan</div><h2>Was entschieden ist, was offen ist</h2>
+    <div class="kopf"><div class="eyebrow">Archiv · Browser-Fassung · Plan</div><h2>Was entschieden ist, was offen ist</h2>
       <p>Das Entscheidungsregister und die Roadmap kommen unverändert aus dem Spiel-Repo. Grün ist entschieden, Orange wartet noch.</p></div>
     <div class="pfeile" data-fuer="entspur"></div>
   </div>
@@ -695,8 +761,8 @@ footer a{color:var(--nachtink)}
   </div>
 </div></section>
 
-<section class="band nacht gutter" id="technik"><div class="inner" data-reiter>
-  <div class="kopf" style="margin-bottom:24px"><div class="eyebrow">Technik</div><h2>Unter der Haube: Experimente am Spielgefühl</h2>
+<section class="band nacht gutter" id="technik" data-archiv><div class="inner" data-reiter><p class="archivhinweis"><b>Archiv.</b> Dieses Kapitel zeigt die Browser-Fassung bis 30. November 2026. Was jetzt passiert, steht unter <a href="#godot">Godot</a>.</p>
+  <div class="kopf" style="margin-bottom:24px"><div class="eyebrow">Archiv · Browser-Fassung · Technik</div><h2>Unter der Haube: Experimente am Spielgefühl</h2>
     <p>Wie fühlt sich Inlinehockey auf nassem Asphalt an, warum fielen plötzlich weniger Tore, und wie wurde aus 5 Bildern pro Sekunde 110? Hier sind die echten Experimente, mit den Formeln und Messwerten aus dem Spiel.</p></div>
 
   <div class="labor" data-tab="Fahrlabor">
@@ -774,51 +840,6 @@ footer a{color:var(--nachtink)}
 </div>
 </div></section>
 
-<section class="band gutter taut kalt" id="werkstatt"><div class="inner">
-  <div class="kopf" style="margin-bottom:30px"><div class="eyebrow">Wie wir bauen</div><h2>Ein Mensch, ein paar Agenten, klare Regeln</h2>
-    <p>Tauwetter entwickelt eine Person zusammen mit KI-Agenten. Die Agenten schreiben Code, Tests und Doku. Was ins Spiel kommt und wie es aussieht, entscheidet der Mensch.</p></div>
-  <div class="fluss">
-    <div class="schritt"><h3>Idee</h3><p>Einfälle aus Gesprächen, vom Platz oder aus dem Chat landen mit Quelle im Notizbuch.</p></div>
-    <div class="schritt"><h3>Aufgabe</h3><p>Erst nach einem Ja wird daraus ein Issue in Linear, mit Ziel und Abnahme. Beschlüsse stehen mit Datum und Grund in einem eigenen Register.</p></div>
-    <div class="schritt"><h3>Entwicklung</h3><p>Eine Hauptsitzung in Claude Code führt die Stränge: Prolog, Hockey, Rendering, Geodaten, Oberfläche, Geschichte, Grafik, Klang. Jeder baut in Godot 4.7 in seinem eigenen Arbeitsbaum, zusammengeführt wird an einer Stelle.</p></div>
-    <div class="schritt"><h3>Prüfung</h3><p>Ein Qualitätstor mit statischer Prüfung, Unit-Tests, Neustart- und Exporttest und einem Datenschutz-Prüfer. Läufe mit Spielfenster gehen nacheinander durch ein gemeinsames Testfenster.</p></div>
-    <div class="schritt"><h3>Abnahme</h3><p>Neue Looks kommen als Vergleichsblatt zur Wahl, der Prolog wird in Spielrunden mit Bewertungsbogen abgenommen. Der Godot-Code bleibt bis zum Trailer privat.</p></div>
-    <div class="schritt"><h3>Aufsicht</h3><p>Ein eigener Governance-Thread hält Regeln, Kosten und dieses Werkstattbuch in Ordnung und fasst den Spielcode nicht an.</p></div>
-  </div>
-  <div class="regeln">
-    <div class="regel"><b>Grafik nur mit Wahl</b><span>SpriteCook liefert Entwürfe. Ins Spiel kommt nur, was gewählt und freigegeben ist.</span></div>
-    <div class="regel"><b>Keine echten Namen</b><span>Die Kinder heißen im Code „Kind A“ und „Kind B“. Echte Namen bleiben auf dem Gerät.</span></div>
-    <div class="regel"><b>Erst grün, dann hoch</b><span>Ohne bestandene Prüfungen wird nichts veröffentlicht.</span></div>
-    <div class="regel"><b>Echter Ort</b><span>Häuser, Bäume, Laternen und Bänke stammen aus offenen Daten von Land und Stadt (LGLN, OpenStreetMap).</span></div>
-  </div>
-  <div class="fuss" id="fussabdruck" hidden>
-    <div class="kopf"><div class="eyebrow">Fußabdruck</div><h3>Was die Entwicklung mit Claude an Strom, Wasser und CO₂ kostet</h3>
-      <p>Jede Antwort eines KI-Modells läuft in einem Rechenzentrum. Wie viel Strom das genau braucht, veröffentlicht Anthropic nicht. Darum steht hier eine Schätzung mit Spanne: der dicke Wert ist die beste Schätzung, klein darunter steht, wie weit es realistisch danebenliegen kann.</p></div>
-    <div class="fusskacheln" id="fussKacheln"></div>
-    <div class="fusskurve"><div class="fusstitel">Strom pro Tag <span>Linie = beste Schätzung, Fläche = Spanne, schraffiert = geschätzt, * = Tag läuft noch</span></div><svg id="fussKurve" role="img" aria-label="Strom pro Tag"></svg></div>
-    <div class="fussluecke" id="fussLuecke"><b>Lücke vor dem 27.11.2026</b> Die ersten Commits entstanden in einer Cloud-Sitzung auf claude.ai. Dafür gibt es keine Messdaten.</div>
-    <table class="fussmodelle" id="fussModelle"></table>
-    <details class="fussmethode"><summary>Wie gerechnet wird</summary>
-      <p><b>Zählen.</b> Ein Skript liest am Mac die Protokolle von Claude Code und zählt je Tag und Modell die Token: was das Modell liest (Eingabe, Cache) und was es schreibt (Ausgabe). Auf diese Seite kommen nur diese Tagessummen, keine Inhalte.</p>
-      <p><b>Gewichten.</b> Ein geschriebenes Token kostet am meisten Rechenzeit, ein aus dem Cache gelesenes sehr wenig. Die Token werden darum nach dem Preisverhältnis gewichtet (Ausgabe 1, Cache schreiben 0,25, Eingabe 0,2, Cache lesen 0,02) und nach Modellgröße (Fable 2, Opus 1, Sonnet 0,5, Haiku 0,025). Das ergibt „Opus-Ausgabe-Äquivalente“.</p>
-      <p><b>Umrechnen.</b> Strom 0,5 bis 3 mWh je Äquivalent (beste Schätzung 1,5), Kühlung im Rechenzentrum eingerechnet. Wasser im Rechenzentrum 0,2 bis 1,8 l je kWh (1), für die Stromerzeugung noch einmal 1 bis 4 l je kWh (2,5). CO₂ 0,1 bis 0,4 kg je kWh (0,35).</p>
-      <p><b>Woher die Werte kommen.</b> Hochgerechnet von veröffentlichten Messungen für kleinere Modelle: Google (August 2025) nennt für eine mittlere Gemini-Anfrage 0,24 Wh und 0,26 ml Wasser, Epoch AI (2025) schätzt etwa 0,3 Wh für eine GPT-4o-Anfrage. Eine Programmier-Sitzung mit langen Texten im Gedächtnis ist viel größer als so eine Anfrage, darum die weite Spanne.</p>
-      <p><b>Die Zeit davor.</b> Die ersten Commits entstanden in einer Cloud-Sitzung auf claude.ai, für die es keine Token-Zahlen gibt. Geschätzt wird sie über die Commits: Verbrauch der gemessenen Zeit geteilt durch die Commits in dieser Zeit (Spiel-Repo mit allen Zweigen und Godot-Repo), mal die Commits davor. Angenommen wird dieselbe Mischung der Modelle. Weil das grob ist, ist die Spanne doppelt so weit.</p>
-      <p><b>Nicht enthalten.</b> Das Training der Modelle (lässt sich nicht einem Projekt zurechnen), die SpriteCook-Bilder (unter 1 kWh), GitHub Actions (wenige kWh) und der Mac selbst (1 bis 2 kWh).</p>
-      <p><b>Vergleiche.</b> Eine Handyladung etwa 15 Wh, eine Kanne Tee (1 l Wasser kochen) etwa 0,1 kWh. Eine Gießkanne 10 l, eine Toilettenspülung 6 l, eine Badewanne 150 l, ein Gießgang für einen jungen Straßenbaum etwa 100 l. Ein Stadtbaum bindet etwa 10 bis 20 kg CO₂ im Jahr, ein Benziner stößt etwa 170 g je km aus. Die Vergleiche nutzen die beste Schätzung.</p>
-      <p class="quelle" id="fussStand"></p>
-    </details>
-    <details class="fussmethode fussideen"><summary>Ideen zum Ausgleichen</summary>
-      <p>Nur Anregungen, kein Versprechen. Ein Fußabdruck lässt sich nicht wegzaubern, aber man kann an anderer Stelle etwas Gutes tun.</p>
-      <ul>
-        <li><b>Wasser:</b> eine <a href="https://www.hannover.de/Kultur-Freizeit/Naherholung/Infos,-Projekte,-Termine/Mitmachen/Baumpatenschaften-in-Hannover">Baumpatenschaft</a> für einen Straßenbaum in Hannover übernehmen und ihn im Sommer gießen.</li>
-        <li><b>CO₂:</b> einen jungen Stadtbaum stiften, über <a href="https://www.hannover.de/Leben-in-der-Region-Hannover/Verwaltungen-Kommunen/Die-Verwaltung-der-Landeshauptstadt-Hannover/Dezernate-und-Fachbereiche-der-LHH/Wirtschaft-und-Umwelt/Fachbereich-Umwelt-und-Stadtgrün/Initiativen-und-Veranstaltungen/Mein-Baum-für-Hannover">„Mein Baum für Hannover“</a>.</li>
-        <li><b>CO₂ genau:</b> EU-Emissionszertifikate kaufen und stilllegen lassen, bei etwa 80 bis 90 € je Tonne. <span id="fussIdeeZert"></span></li>
-        <li><b>Strom:</b> eigener Solarstrom, ein Balkonkraftwerk mit 800 W liefert in Hannover grob 600 bis 700 kWh im Jahr. <span id="fussIdeeSolar"></span> Oder mitmachen bei der <a href="https://www.hannover.de/Leben-in-der-Region-Hannover/Umwelt-Nachhaltigkeit/Klimaschutz-Energie/Klimaschutz-konkret/Regionsweite-B%c3%bcrgerenergiegenossenschaft">Bürgerenergie in der Region</a>, die gerade geplant wird.</li>
-      </ul>
-    </details>
-  </div>
-</div></section>
 </main>
 
 <footer class="nacht gutter"><div class="inner">
@@ -864,8 +885,10 @@ function reiter(){
     if(tabs.length<2) return;
     const leiste=neu("div",{className:"reiterleiste",role:"tablist"}); tabs[0].before(leiste);
     const zeig=i=>{ tabs.forEach((t,k)=>t.hidden=k!==i); leiste.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",String(k===i))); tabs[i].querySelectorAll(".spur").forEach(s=>s.dispatchEvent(new Event("scroll"))); };
-    tabs.forEach((t,i)=>{ const b=neu("button",{type:"button",role:"tab",textContent:t.dataset.tab}); b.onclick=()=>zeig(i); leiste.append(b); }); zeig(0); });
+    tabs.forEach((t,i)=>{ const b=neu("button",{type:"button",role:"tab",textContent:t.dataset.tab}); b.onclick=()=>zeig(i); leiste.append(b); }); zeig(0); box._zeig=name=>{ const i=tabs.findIndex(t=>t.dataset.tab===name); if(i>=0) zeig(i); }; });
 }
+function zeigeReiter(href,name){ const box=document.querySelector(href+" [data-reiter]"); box?._zeig?.(name); }
+const GODOT_COMMITS=465;
 
 
 /* ---------- tuning: the hockey overhaul, stage by stage (data: docs/hockey/verlauf.json of the game) ---------- */
@@ -1186,10 +1209,10 @@ function anfang(ar){
   document.getElementById("anfangInhalt").append(neu("div",{},neu("div",{className:"eyebrow",textContent:a.zeile||"Wie alles anfing"}),neu("h2",{textContent:a.titel||"Wie alles anfing"}),lauf),...(a.bild?[neu("figure",{style:{margin:0}},neu("img",{src:a.bild,alt:a.bild_alt||""}),...(a.nachweis?[neu("figcaption",{className:"quelle",textContent:a.nachweis})]:[]))]:[]));
   const st=document.getElementById("startAnfang"); st.hidden=false; st.innerHTML=document.getElementById("anfangInhalt").innerHTML;
 }
-function streifen(liste){
-  const L=(liste||[]).filter(b=>b.art!=="frueher").concat((liste||[]).filter(b=>b.art==="frueher")); if(L.length<4) return;
+function streifen(){
+  const L=["erde","anflug","stadt","gasse","auto-kind","strasse","freunde","oben","fund","flieger","sturm","mittelkreis","daemmerung","blender-raeumer","blender-bahn","blender-bagger"];
   const a=document.getElementById("streifen"), zug=neu("div",{className:"zug"});
-  for(const runde of [0,1]) for(const b of L) zug.append(neu("img",{src:b.klein||b.datei,alt:runde?"":b.titel||"",loading:"lazy"}));
+  for(const runde of [0,1]) for(const n of L) zug.append(neu("img",{src:"medien/godot/"+n+".jpg",alt:"",loading:"lazy"}));
   a.append(zug); a.hidden=false;
 }
 
@@ -1348,16 +1371,19 @@ function kacheln(ch,ga,sh,ar){
   const bild=sh?.find(b=>b.datei.includes("winter-abend"))||sh?.[0], alt=sh?.find(b=>b.art==="frueher");
   const skater=G.find(a=>a.id==="character.skater.stride");
   const K=[
-    {href:"#bilderbogen",klasse:"gross",img:bild?.datei,zahl:sh?.length||0,titel:"Bilder aus dem Spiel",klein:"Heute und früher, alle Jahreszeiten",nur:!!sh?.length},
-    {href:"#chronik",klasse:"breit",img:sh?.find(b=>b.datei.includes("cesium"))?.datei||alt?.datei,zahl:C.length,heiss:true,titel:"Commits in der Chronik",klein:`bis Stand ${maxSt} · zum Abspielen`},
+    {href:"#godot",klasse:"gross",img:"medien/godot/auto-kind.jpg",zahl:GODOT_COMMITS,heiss:true,titel:"Commits in Godot",klein:"Bilder aus dem Spiel, Beschlüsse, Plan"},
+    {href:"#godot",tab:"Kulisse aus Blender",klasse:"breit",img:"medien/godot/blender-raeumer.jpg",zahl:7,titel:"Modelle aus Blender",klein:"Auto, Bus, Bahn, Räumer, Tagebau"},
     {href:"#hintergrund",img:ar?.artikel?.[0]?.foto,zahl:ar?.artikel?.length||0,titel:"Gedanken",klein:"Warum es Tauwetter gibt"},
-    {href:"#galerie",sprite:skater,zahl:zeigen().length,titel:"Grafiken aus dem Spiel",klein:"Figuren, Bäume, Möbel"},
-    {href:"#plan",klasse:"breit",img:sh?.find(b=>b.datei.includes("weisse-stadt"))?.datei,zahl:E.length,titel:"Entscheidungen",klein:`${offen} noch offen · Roadmap in Phasen`},
-    {href:"#technik",img:"technik/breaksituation-beim-inline-skaterhockey.jpg",zahl:"110",heiss:true,titel:"Bilder/s nach dem Umzug",klein:"Fahrlabor, Balance, Leistung"},
-    {href:"#werkstatt",img:sh?.find(b=>b.datei.includes("halle-tor"))?.datei,zahl:6,titel:"Schritte bis ins Spiel",klein:"Mensch, Agenten, Regeln"},
+    {href:"#werkstatt",img:"medien/godot/erde.jpg",zahl:6,titel:"Schritte bis ins Spiel",klein:"Mensch, Agenten, Regeln"},
+    {href:"#bilderbogen",archiv:1,img:bild?.datei,zahl:sh?.length||0,titel:"Bilder",klein:"Heute und früher",nur:!!sh?.length},
+    {href:"#chronik",archiv:1,img:sh?.find(b=>b.datei.includes("cesium"))?.datei||alt?.datei,zahl:C.length,titel:"Commits",klein:`bis Stand ${maxSt}`},
+    {href:"#galerie",archiv:1,sprite:skater,zahl:zeigen().length,titel:"Grafiken",klein:"Figuren, Bäume, Möbel"},
+    {href:"#plan",archiv:1,img:sh?.find(b=>b.datei.includes("weisse-stadt"))?.datei,zahl:E.length,titel:"Entscheidungen",klein:`${offen} offen · Roadmap`},
+    {href:"#technik",archiv:1,img:"technik/breaksituation-beim-inline-skaterhockey.jpg",zahl:"110",titel:"Bilder/s",klein:"Fahrlabor, Leistung"},
   ];
-  const box=document.getElementById("kacheln"); box.textContent="";
-  for(const k of K){ if(k.nur===false) continue; const a=neu("a",{className:"kachel-ue "+(k.klasse||""),href:k.href});
+  const box1=document.getElementById("kacheln"), box2=document.getElementById("kachelnArchiv"); box1.textContent=""; box2.textContent="";
+  for(const k of K){ if(k.nur===false) continue; const box=k.archiv?box2:box1; const a=neu("a",{className:"kachel-ue "+(k.klasse||""),href:k.href});
+    if(k.tab) a.addEventListener("click",()=>setTimeout(()=>zeigeReiter(k.href,k.tab),60));
     if(k.img) a.append(neu("img",{src:k.img,alt:"",loading:"lazy"}));
     else if(k.sprite){ const sp=sprite(k.sprite,3,"sprite lauf"); Object.assign(sp.style,{position:"absolute",right:"16px",top:"12px",zIndex:-2}); a.append(sp); a.style.background="linear-gradient(180deg,#bcd3e6,#e4eef6 62%,#f7fbfd 62%)"; }
     else a.style.background="radial-gradient(circle at 80% 20%,#2a3c5e,#121c2e 70%)";
@@ -1524,7 +1550,7 @@ async function ticker(){
     const ci=(rs.workflow_runs||[]).find(r=>r.name==="CI"); const ciT=ci?(ci.status!=="completed"?["laeuft","Tests laufen"]:ci.conclusion==="success"?["gruen","Tests grün"]:["rot","Tests rot"]):null;
     const lauf=neu("span",{className:"lauf2"}); const eintraege=cs.map(c=>neu("a",{href:c.html_url},neu("small",{textContent:vor(c.commit.author.date)+" · "}),c.commit.message.split("\n")[0].slice(0,110)));
     lauf.append(...eintraege,...eintraege.map(e=>e.cloneNode(true)));
-    box.textContent=""; box.append(neu("span",{className:"marke"},neu("span",{className:"punkt-live"}),"Live"),...(ciT?[neu("a",{className:"ci "+ciT[0],href:ci.html_url,textContent:ciT[1]})]:[]),neu("div",{className:"band2"},lauf)); box.hidden=false;
+    box.textContent=""; box.append(neu("span",{className:"marke"},neu("span",{className:"punkt-live"}),"Browser-Repo"),...(ciT?[neu("a",{className:"ci "+ciT[0],href:ci.html_url,textContent:ciT[1]})]:[]),neu("div",{className:"band2"},lauf)); box.hidden=false;
   }catch(e){ /* offline or rate limited: no ticker */ }
 }
 

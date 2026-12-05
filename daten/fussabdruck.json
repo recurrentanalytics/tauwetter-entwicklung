@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T22:30:11.785Z",
+ "stand": "2026-12-05T22:30:15.501Z",
  "hinweis": "Schätzung mit Spannen. Nur Tagessummen aus den lokalen Claude-Code-Transkripten; Arbeit vor dem 27.11.2026 lief in der claude.ai-Cloud und fehlt.",
  "annahmen": {
   "gewichte": {
@@ -229,25 +229,55 @@
      "aequivalente": 33141173
     }
    }
+  },
+  {
+   "tag": "2026-12-05",
+   "aequivalente": 66706753,
+   "modelle": {
+    "opus": {
+     "anfragen": 7180,
+     "eingabe": 15298,
+     "cache_schreiben": 30587780,
+     "cache_lesen": 2658492032,
+     "ausgabe": 5593040,
+     "aequivalente": 66412885
+    },
+    "sonnet": {
+     "anfragen": 138,
+     "eingabe": 280,
+     "cache_schreiben": 907940,
+     "cache_lesen": 14393941,
+     "ausgabe": 72454,
+     "aequivalente": 293687
+    },
+    "haiku": {
+     "anfragen": 2,
+     "eingabe": 4,
+     "cache_schreiben": 15683,
+     "cache_lesen": 4683,
+     "ausgabe": 3212,
+     "aequivalente": 181
+    }
+   }
   }
  ],
  "schaetzung": {
   "hinweis": "geschätzt aus der Zahl der Commits, Cloud-Sitzung ohne Messdaten",
   "bis": "2026-11-27T10:08:05.121Z",
   "commits": 81,
-  "commits_gemessen": 1728,
-  "aequivalente_je_commit": 149261,
+  "commits_gemessen": 1927,
+  "aequivalente_je_commit": 168464,
   "spanne_doppelt": true,
   "tage": [
    {
     "tag": "2026-11-26",
     "commits": 43,
-    "aequivalente": 6418211
+    "aequivalente": 7243933
    },
    {
     "tag": "2026-11-27",
     "commits": 38,
-    "aequivalente": 5671907
+    "aequivalente": 6401615
    }
   ]
  }

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T22:30:16.300Z",
+ "stand": "2026-12-24T22:30:16.751Z",
  "hinweis": "Schätzung mit Spannen. Nur Tagessummen aus den lokalen Claude-Code-Transkripten; Arbeit vor dem 27.11.2026 lief in der claude.ai-Cloud und fehlt.",
  "annahmen": {
   "gewichte": {
@@ -387,6 +387,20 @@
      "aequivalente": 66528
     }
    }
+  },
+  {
+   "tag": "2026-12-24",
+   "aequivalente": 368303,
+   "modelle": {
+    "fable": {
+     "anfragen": 8,
+     "eingabe": 16,
+     "cache_schreiben": 281268,
+     "cache_lesen": 2012321,
+     "ausgabe": 73585,
+     "aequivalente": 368303
+    }
+   }
   }
  ],
  "schaetzung": {
@@ -394,18 +408,18 @@
   "bis": "2026-11-27T10:08:05.121Z",
   "commits": 81,
   "commits_gemessen": 2021,
-  "aequivalente_je_commit": 198150,
+  "aequivalente_je_commit": 198332,
   "spanne_doppelt": true,
   "tage": [
    {
     "tag": "2026-11-26",
     "commits": 43,
-    "aequivalente": 8520458
+    "aequivalente": 8528294
    },
    {
     "tag": "2026-11-27",
     "commits": 38,
-    "aequivalente": 7529707
+    "aequivalente": 7536632
    }
   ]
  }

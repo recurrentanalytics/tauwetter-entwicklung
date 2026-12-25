@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T22:30:16.751Z",
+ "stand": "2026-12-25T22:30:14.241Z",
  "hinweis": "Schätzung mit Spannen. Nur Tagessummen aus den lokalen Claude-Code-Transkripten; Arbeit vor dem 27.11.2026 lief in der claude.ai-Cloud und fehlt.",
  "annahmen": {
   "gewichte": {
@@ -390,15 +390,61 @@
   },
   {
    "tag": "2026-12-24",
-   "aequivalente": 368303,
+   "aequivalente": 2564996,
    "modelle": {
+    "sonnet": {
+     "anfragen": 460,
+     "eingabe": 924,
+     "cache_schreiben": 2517862,
+     "cache_lesen": 25517676,
+     "ausgabe": 518248,
+     "aequivalente": 829126
+    },
+    "opus": {
+     "anfragen": 128,
+     "eingabe": 268,
+     "cache_schreiben": 1487072,
+     "cache_lesen": 9935182,
+     "ausgabe": 329200,
+     "aequivalente": 899725
+    },
     "fable": {
-     "anfragen": 8,
-     "eingabe": 16,
-     "cache_schreiben": 281268,
-     "cache_lesen": 2012321,
-     "ausgabe": 73585,
-     "aequivalente": 368303
+     "anfragen": 33,
+     "eingabe": 66,
+     "cache_schreiben": 588363,
+     "cache_lesen": 3930293,
+     "ausgabe": 191455,
+     "aequivalente": 834330
+    },
+    "haiku": {
+     "anfragen": 10,
+     "eingabe": 20,
+     "cache_schreiben": 128224,
+     "cache_lesen": 705908,
+     "ausgabe": 26405,
+     "aequivalente": 1815
+    }
+   }
+  },
+  {
+   "tag": "2026-12-25",
+   "aequivalente": 327228,
+   "modelle": {
+    "sonnet": {
+     "anfragen": 85,
+     "eingabe": 178,
+     "cache_schreiben": 332713,
+     "cache_lesen": 5575696,
+     "ausgabe": 114850,
+     "aequivalente": 154789
+    },
+    "opus": {
+     "anfragen": 30,
+     "eingabe": 82,
+     "cache_schreiben": 85858,
+     "cache_lesen": 6281461,
+     "ausgabe": 25329,
+     "aequivalente": 172439
     }
    }
   }
@@ -408,18 +454,18 @@
   "bis": "2026-11-27T10:08:05.121Z",
   "commits": 81,
   "commits_gemessen": 2021,
-  "aequivalente_je_commit": 198332,
+  "aequivalente_je_commit": 199581,
   "spanne_doppelt": true,
   "tage": [
    {
     "tag": "2026-11-26",
     "commits": 43,
-    "aequivalente": 8528294
+    "aequivalente": 8581995
    },
    {
     "tag": "2026-11-27",
     "commits": 38,
-    "aequivalente": 7536632
+    "aequivalente": 7584088
    }
   ]
  }
